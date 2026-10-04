@@ -106,6 +106,94 @@
       ]
     },
     {
+      year: 2026,
+      type: "Conference (IEEE)",
+      title: "An Intelligent Recruitment System using Retrieval-Augmented Generation and Cross-Encoder Reranking for Automated Resume Screening",
+      titleUrl: "https://ieeexplore.ieee.org/document/11666312",
+      authors: "Eric Julianto, Dian Alhusari, Safrizal Ardana Ardiyansa, Muhammad Fazly Qusyairy, Giri Purnama, Imron Rizki Maulana, Ali Muhammad, Miri Ardiansyah, Amalan Fadil Gaib, Fauzan Ihza Fajar, Nurhikam",
+      venue: "2026 IEEE INFINITYS",
+      venueUrl: "https://ieeexplore.ieee.org/document/11666312",
+      date: "2026",
+      volumeIssue: "DOI: 10.1109/INFINITYS69204.2026.11666312",
+      links: [
+        { label: "IEEE Xplore", url: "https://ieeexplore.ieee.org/document/11666312", icon: "bi-link-45deg", cls: "publication-btn-pdf" },
+        { label: "Google Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=id&user=HqgguLkAAAAJ&citation_for_view=HqgguLkAAAAJ:0EnyYjriUFMC", icon: "bi-google", cls: "publication-btn-scholar" }
+      ]
+    },
+    {
+      year: 2026,
+      type: "Jurnal Nasional",
+      title: "Comparative Evaluation Of Sparse, Dense, And Hybrid Retrieval Models On Indonesian Wikipedia",
+      titleUrl: "https://jutif.if.unsoed.ac.id/index.php/jurnal/article/view/5776",
+      authors: "Tino Saputra, Eric Julianto, Ari Widjonarko, Budi Tjahjono",
+      venue: "Jurnal Teknik Informatika (JUTIF)",
+      venueUrl: "https://jutif.if.unsoed.ac.id/index.php/jurnal/article/view/5776",
+      date: "Juni 2026",
+      volumeIssue: "Vol. 7, No. 3, pp. 2920–2934",
+      links: [
+        { label: "PDF", url: "https://jutif.if.unsoed.ac.id/index.php/jurnal/article/view/5776/1302", icon: "bi-file-earmark-pdf-fill", cls: "publication-btn-pdf" },
+        { label: "Google Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=id&user=HqgguLkAAAAJ&citation_for_view=HqgguLkAAAAJ:LkGwnXOMwfcC", icon: "bi-google", cls: "publication-btn-scholar" }
+      ]
+    },
+    {
+      year: 2026,
+      type: "Conference (IEEE)",
+      title: "GA-Driven Recurrent Modeling for Indonesian Banking Stocks Forecasting: LSTM and Bi-LSTM with Explainable AI and Statistical Validation",
+      titleUrl: "https://ieeexplore.ieee.org/document/11621262",
+      authors: "Eric Julianto, Safrizal Ardana Ardiyansa, Dian Alhusari",
+      venue: "2026 SIML",
+      venueUrl: "https://ieeexplore.ieee.org/document/11621262",
+      date: "2026",
+      volumeIssue: "DOI: 10.1109/SIML69834.2026.11621262",
+      links: [
+        { label: "IEEE Xplore", url: "https://ieeexplore.ieee.org/document/11621262", icon: "bi-link-45deg", cls: "publication-btn-pdf" },
+        { label: "Google Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=id&user=HqgguLkAAAAJ&citation_for_view=HqgguLkAAAAJ:hqOjcs7Dif8C", icon: "bi-google", cls: "publication-btn-scholar" }
+      ]
+    },
+    {
+      year: 2026,
+      type: "Conference (IEEE)",
+      title: "Foundational Text-to-SQL Pipeline: Modular Design and Inference Benchmarking",
+      titleUrl: "https://ieeexplore.ieee.org/document/11621422",
+      authors: "Eric Julianto, Dian Alhusari, Safrizal Ardana Ardiyansa, Vitri Tundjungsari, Tino Saputra",
+      venue: "2026 SIML",
+      venueUrl: "https://ieeexplore.ieee.org/document/11621422",
+      date: "2026",
+      volumeIssue: "DOI: 10.1109/SIML69834.2026.11621422",
+      links: [
+        { label: "IEEE Xplore", url: "https://ieeexplore.ieee.org/document/11621422", icon: "bi-link-45deg", cls: "publication-btn-pdf" },
+        { label: "Google Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=id&user=HqgguLkAAAAJ&citation_for_view=HqgguLkAAAAJ:UebtZRa9Y70C", icon: "bi-google", cls: "publication-btn-scholar" }
+      ]
+    },
+    {
+      year: 2026,
+      type: "Jurnal Nasional",
+      title: "Enhancing Malaria Diagnosis for Sustainable Development Goal 3: A Comparative Study of Image Denoising Techniques",
+      titleUrl: "https://scholar.google.com/citations?view_op=view_citation&hl=id&user=HqgguLkAAAAJ&citation_for_view=HqgguLkAAAAJ:ufrVoPGSRksC",
+      authors: "Wahyu Purnama Magribi, Haikal Akbar, Muhammad Fazly Qusyairy, Tino Saputra, Eric Julianto, Daffa Ryansyah",
+      venue: "Jurnal Penelitian Pendidikan IPA",
+      venueUrl: null,
+      date: "April 2026",
+      volumeIssue: "Vol. 12, No. 4, pp. 730–745",
+      links: [
+        { label: "Google Scholar", url: "https://scholar.google.com/citations?view_op=view_citation&hl=id&user=HqgguLkAAAAJ&citation_for_view=HqgguLkAAAAJ:ufrVoPGSRksC", icon: "bi-google", cls: "publication-btn-scholar" }
+      ]
+    },
+    {
+      year: 2026,
+      type: "Conference (IEEE)",
+      title: "A Hybrid CNN-Random Forest Architecture for Automated Pneumonia Classification from Chest X-Ray Radiographs",
+      titleUrl: "https://ieeexplore.ieee.org/document/11709713",
+      authors: "Dian Alhusari, Eric Julianto, Safrizal Ardana Ardiyansa",
+      venue: "2026 International Conference on Smart Science and Technology (IncoSST)",
+      venueUrl: "https://ieeexplore.ieee.org/document/11709713",
+      date: "2026",
+      volumeIssue: "DOI: 10.1109/IncoSST69426.2026.11709713",
+      links: [
+        { label: "IEEE Xplore", url: "https://ieeexplore.ieee.org/document/11709713", icon: "bi-link-45deg", cls: "publication-btn-pdf" }
+      ]
+    },
+    {
       year: 2025,
       type: "Jurnal Nasional",
       title: "Segmentasi Citra Daun Tomat Berpenyakit dengan Metode K-Means Clustering pada Ruang Warna HSV",
