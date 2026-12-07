@@ -10,3 +10,29 @@
   to = "https://braincore.id/:splat"
   status = 301
   force = true
+
+# Images recompressed from PNG to JPEG: keep the old URLs working.
+[[redirects]]
+  from = "/static/images/blog/computer-vision-dalam-penginderaan-medis-diagnosa-yang-cepat-dan-akurat.png"
+  to = "/static/images/blog/computer-vision-dalam-penginderaan-medis-diagnosa-yang-cepat-dan-akurat.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/static/images/blog/computer-vision-untuk-analisis-data-geospasial-membuka-wawasan-dari-gambar-satelit.png"
+  to = "/static/images/blog/computer-vision-untuk-analisis-data-geospasial-membuka-wawasan-dari-gambar-satelit.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/static/images/blog/penerapan-computer-vision-dalam-kendaraan-otonom-visi-masa-depan-transportasi.png"
+  to = "/static/images/blog/penerapan-computer-vision-dalam-kendaraan-otonom-visi-masa-depan-transportasi.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/static/images/blog/pengantar-ke-natural-language-processing-komputer-dan-bahasa-manusia.png"
+  to = "/static/images/blog/pengantar-ke-natural-language-processing-komputer-dan-bahasa-manusia.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/static/publication/braincore_rnd.png"
+  to = "/static/publication/braincore_rnd.jpg"
+  status = 301
