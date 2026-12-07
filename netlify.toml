@@ -3,3 +3,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Only braincore.id serves the site: send the free Netlify subdomain there.
+[[redirects]]
+  from = "https://braincore.netlify.app/*"
+  to = "https://braincore.id/:splat"
+  status = 301
+  force = true
