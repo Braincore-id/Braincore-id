@@ -1,0 +1,39 @@
+# Braincore.id
+
+> Konsultan AI dan jasa machine learning, computer vision, NLP, dan IoT untuk bisnis dan riset di Indonesia.
+
+## Layanan
+
+- [Konsultasi AI](https://braincore.id/consultation): Konsultasi proyek AI lewat chat atau konferensi video.
+- [Jasa Machine Learning](https://braincore.id/jasa-machine-learning): Pembuatan model, deployment, dan proyek khusus.
+- [Jasa Pengembangan IoT](https://braincore.id/jasa-pengembangan-iot): Perakitan dan pemeliharaan perangkat IoT serta proyek khusus.
+
+## Halaman penting
+
+- [Beranda](https://braincore.id/)
+- [Publikasi dan riset](https://braincore.id/publication)
+- [Water Meter Dashboard](https://braincore.id/portfolio/water-meter-dashboard)
+- [Blog](https://braincore.id/blog)
+
+## Artikel blog
+
+- [Apa itu AI?](https://braincore.id/blog/apa-itu-ai)
+- [Pemanfaatan Machine Learning Dalam Marketing](https://braincore.id/blog/pemanfaatan-machine-learning-dalam-marketing)
+- [Meningkatkan Daya Saing UMKM dengan Kecerdasan Buatan (AI)](https://braincore.id/blog/meningkatkan-daya-saing-umkm-dengan-kecerdasan-buatan-ai)
+- [Ethical AI: Tantangan dan Solusi](https://braincore.id/blog/ethical-ai-tantangan-dan-solusi)
+- [Prediksi dan Peramalan Bisnis dengan Machine Learning](https://braincore.id/blog/prediksi-dan-peramalan-bisnis-dengan-machine-learning)
+- [Kecerdasan Buatan dan Keamanan Siber](https://braincore.id/blog/kecerdasan-buatan-dan-keamanan-siber)
+- [AI dalam Pertanian: Meningkatkan Hasil dan Efisiensi](https://braincore.id/blog/ai-dalam-pertanian-meningkatkan-hasil-dan-efisiensi)
+- [Bagaimana Recommendation System berfungsi dalam memberikan rekomendasi kepada pengguna?](https://braincore.id/blog/bagaimana-recommendation-system-berfungsi-dalam-memberikan-rekomendasi-kepada-pengguna)
+- [Tools Seorang Data Scientist](https://braincore.id/blog/tools-seorang-data-scientist)
+- [Bagaimana AI Melihat dan Memahami Gambar](https://braincore.id/blog/bagaimana-ai-melihat-dan-memahami-gambar)
+- [Bagaimana AI Melihat dan Memahami Gambar](https://braincore.id/blog/menerapkan-computer-vision-dalam-pengenalan-wajah-teknologi-dan-kasus-penggunaan)
+- [Computer Vision dalam Penginderaan Medis: Diagnosa yang Cepat dan Akurat](https://braincore.id/blog/computer-vision-dalam-penginderaan-medis-diagnosa-yang-cepat-dan-akurat)
+- [Computer Vision untuk Analisis Data Geospasial: Membuka Wawasan dari Gambar Satelit](https://braincore.id/blog/computer-vision-untuk-analisis-data-geospasial-membuka-wawasan-dari-gambar-satelit)
+- [Keamanan Visual: Bagaimana Computer Vision Meningkatkan Pengawasan dan Keamanan Fisik](https://braincore.id/blog/keamanan-visual-bagaimana-computer-vision-meningkatkan-pengawasan-dan-keamanan-fisik)
+- [Kecerdasan Visual dalam Manufaktur: Bagaimana Computer Vision Mengubah Proses Produksi](https://braincore.id/blog/kecerdasan-visual-dalam-manufaktur-bagaimana-computer-vision-mengubah-proses-produksi)
+- [Mendeteksi Anomali dengan Computer Vision: Solusi Keamanan dan Kualitas Modern](https://braincore.id/blog/mendeteksi-anomali-dengan-computer-vision)
+- [Pencitraan Komputer Dalam Otomatisasi Produksi Untuk Perusahaan](https://braincore.id/blog/pencitraan-komputer-dalam-otomatisasi-produksi-untuk-perusahaan)
+- [Penerapan Computer Vision dalam Kendaraan Otonom: Visi Masa Depan Transportasi](https://braincore.id/blog/penerapan-computer-vision-dalam-kendaraan-otonom-visi-masa-depan-transportasi)
+- [Pengantar ke Natural Language Processing: Komputer dan Bahasa Manusia](https://braincore.id/blog/pengantar-ke-natural-language-processing-komputer-dan-bahasa-manusia)
+- [Revolusi Belanja Online: Pengalaman Belanja yang Dipersonalisasi dengan Computer Vision](https://braincore.id/blog/revolusi-belanja-online-pengalaman-belanja-yang-dipersonalisasi-dengan-computer-vision)

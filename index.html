@@ -27,7 +27,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": "https://braincore.id/#organization",
         "name": "Braincore.id",
         "legalName": "PT. Algonacci Sobat Nusantara",
@@ -46,6 +46,7 @@
           "addressCountry": "ID"
         },
         "areaServed": "ID",
+        "parentOrganization": { "@id": "https://algonetwork.id/#organization" },
         "sameAs": ["https://www.instagram.com/braincore.id/"]
       },
       {
