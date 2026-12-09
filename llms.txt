@@ -27,7 +27,7 @@
 - [Bagaimana Recommendation System berfungsi dalam memberikan rekomendasi kepada pengguna?](https://braincore.id/blog/bagaimana-recommendation-system-berfungsi-dalam-memberikan-rekomendasi-kepada-pengguna)
 - [Tools Seorang Data Scientist](https://braincore.id/blog/tools-seorang-data-scientist)
 - [Bagaimana AI Melihat dan Memahami Gambar](https://braincore.id/blog/bagaimana-ai-melihat-dan-memahami-gambar)
-- [Bagaimana AI Melihat dan Memahami Gambar](https://braincore.id/blog/menerapkan-computer-vision-dalam-pengenalan-wajah-teknologi-dan-kasus-penggunaan)
+- [Menerapkan Computer Vision dalam Pengenalan Wajah: Teknologi dan Kasus Penggunaan](https://braincore.id/blog/menerapkan-computer-vision-dalam-pengenalan-wajah-teknologi-dan-kasus-penggunaan)
 - [Computer Vision dalam Penginderaan Medis: Diagnosa yang Cepat dan Akurat](https://braincore.id/blog/computer-vision-dalam-penginderaan-medis-diagnosa-yang-cepat-dan-akurat)
 - [Computer Vision untuk Analisis Data Geospasial: Membuka Wawasan dari Gambar Satelit](https://braincore.id/blog/computer-vision-untuk-analisis-data-geospasial-membuka-wawasan-dari-gambar-satelit)
 - [Keamanan Visual: Bagaimana Computer Vision Meningkatkan Pengawasan dan Keamanan Fisik](https://braincore.id/blog/keamanan-visual-bagaimana-computer-vision-meningkatkan-pengawasan-dan-keamanan-fisik)
