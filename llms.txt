@@ -4,6 +4,7 @@
 
 ## Layanan
 
+- [Forward Deployed Engineering (FDE)](https://braincore.id/fde): Engineer Braincore bekerja bersama tim klien untuk membangun perangkat lunak, mengintegrasikan AI, dan mendampingi rilis.
 - [Konsultasi AI](https://braincore.id/consultation): Konsultasi proyek AI lewat chat atau konferensi video.
 - [Jasa Machine Learning](https://braincore.id/jasa-machine-learning): Pembuatan model, deployment, dan proyek khusus.
 - [Jasa Pengembangan IoT](https://braincore.id/jasa-pengembangan-iot): Perakitan dan pemeliharaan perangkat IoT serta proyek khusus.

@@ -1,0 +1,341 @@
+.fde-page {
+  --fde-navy: #37517e;
+  --fde-ink: #223a61;
+  --fde-on-navy: #e4edf9;
+  --fde-accent: #8bd8f3;
+  --fde-line: #c9d7e8;
+  --fde-link: #175b85;
+}
+
+.fde-page :focus-visible {
+  outline: 3px solid var(--fde-link);
+  outline-offset: 4px;
+}
+
+.fde-header,
+.fde-hero,
+.fde-contact,
+.fde-footer {
+  --fde-link: #b8ecfc;
+  background-color: var(--fde-navy);
+  color: #fff;
+}
+
+#header.fde-header {
+  padding: 0;
+  border-bottom: 1px solid #5b739a;
+}
+
+.fde-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+.fde-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  font: 600 1.5rem/1 "Jost", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fde-brand:hover,
+.fde-menu a:hover,
+.fde-menu [aria-current="page"] {
+  color: var(--fde-link);
+}
+
+.fde-menu-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #8ea5c6;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.fde-menu a {
+  display: block;
+  padding: 0.7rem 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.fde-menu a:hover,
+.fde-menu [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.fde-skip-link {
+  position: absolute;
+  z-index: 1030;
+  top: 0.5rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #fff;
+  color: var(--fde-ink);
+}
+
+#konten {
+  scroll-margin-top: 72px;
+}
+
+.fde-hero {
+  padding: 1.5rem 0 clamp(3rem, 7vw, 6rem);
+}
+
+.fde-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--fde-on-navy);
+  font-size: 0.875rem;
+}
+
+.fde-breadcrumb a {
+  color: var(--fde-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.fde-breadcrumb i {
+  font-size: 0.7rem;
+}
+
+.fde-hero-row {
+  padding-top: clamp(1rem, 4vw, 3.75rem);
+}
+
+.fde-hero h1 {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: clamp(2.55rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+}
+
+.fde-promise {
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font: 600 clamp(1.3rem, 2vw, 1.65rem)/1.35 "Jost", sans-serif;
+}
+
+.fde-hero-copy,
+.fde-contact p {
+  max-width: 52ch;
+  color: var(--fde-on-navy);
+  line-height: 1.7;
+}
+
+.fde-hero-copy {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+}
+
+.fde-cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 50px;
+  background: var(--fde-accent);
+  color: #142d4c;
+  font-weight: 700;
+}
+
+.fde-cta:hover {
+  background: #bcf0ff;
+  color: #142d4c;
+}
+
+.fde-cta i {
+  font-size: 1.1rem;
+}
+
+.fde-hero-image {
+  display: block;
+  width: min(100%, 490px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.fde-section {
+  padding: clamp(3.25rem, 6vw, 5.5rem) 0;
+}
+
+.fde-section-heading {
+  margin-bottom: 1.75rem;
+}
+
+.fde-section h2,
+.fde-contact h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.13;
+}
+
+.fde-section h2,
+.fde-section h3 {
+  color: var(--fde-ink);
+}
+
+.fde-section h3 {
+  font-size: 1.43rem;
+  font-weight: 600;
+}
+
+.fde-section p,
+.fde-section li {
+  line-height: 1.65;
+}
+
+.fde-section-heading p,
+.fde-offer :last-child,
+.fde-steps p,
+.fde-project p,
+.fde-contact p {
+  margin-bottom: 0;
+}
+
+.fde-offer {
+  height: 100%;
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  border-left: 3px solid var(--fde-accent);
+}
+
+.fde-offer ul {
+  padding-left: 1.15rem;
+}
+
+.fde-offer li + li {
+  margin-top: 0.3rem;
+}
+
+.fde-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: decimal-leading-zero inside;
+}
+
+.fde-steps li {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--fde-line);
+}
+
+.fde-steps li::marker {
+  color: var(--fde-link);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.fde-steps h3 {
+  margin-top: 0.55rem;
+}
+
+.fde-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.45rem;
+}
+
+.fde-project h3 {
+  margin-top: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.fde-project a:hover h3,
+.fde-project i {
+  color: var(--fde-link);
+}
+
+.fde-project i {
+  margin-left: 0.3rem;
+  font-size: 0.8em;
+}
+
+.fde-faq details {
+  border-block-start: 1px solid var(--fde-line);
+}
+
+.fde-faq details:last-child {
+  border-block-end: 1px solid var(--fde-line);
+}
+
+.fde-faq summary {
+  padding: 1rem 0;
+  color: var(--fde-ink);
+  font-weight: 700;
+}
+
+.fde-faq summary:hover {
+  color: var(--fde-link);
+}
+
+.fde-faq p {
+  padding-left: 1rem;
+}
+
+.fde-contact {
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+}
+
+.fde-contact p {
+  max-width: 60ch;
+}
+
+.fde-footer {
+  padding: 1.4rem 0;
+  border-top: 1px solid #5b739a;
+  font-size: 0.9rem;
+}
+
+.fde-footer a {
+  color: var(--fde-on-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 575.98px) {
+  .fde-hero-image {
+    width: min(100%, 320px);
+  }
+}
+
+@media (min-width: 576px) {
+  .fde-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .fde-menu {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .fde-menu {
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .fde-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

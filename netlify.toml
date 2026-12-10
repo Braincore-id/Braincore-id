@@ -11,6 +11,11 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/fde"
+  to = "/fde.html"
+  status = 200
+
 # Images recompressed from PNG to JPEG: keep the old URLs working.
 [[redirects]]
   from = "/static/images/blog/computer-vision-dalam-penginderaan-medis-diagnosa-yang-cepat-dan-akurat.png"
