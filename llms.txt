@@ -40,6 +40,7 @@
 - [Revolusi Belanja Online: Pengalaman Belanja yang Dipersonalisasi dengan Computer Vision](https://braincore.id/blog/revolusi-belanja-online-pengalaman-belanja-yang-dipersonalisasi-dengan-computer-vision)
 - [Tahapan dan Durasi Proyek Machine Learning](https://braincore.id/blog/tahapan-proyek-machine-learning)
 - [Cara Memilih Konsultan AI untuk Bisnis](https://braincore.id/blog/cara-memilih-konsultan-ai)
+- [Contoh Penerapan IoT di Industri dan Cara Memulainya](https://braincore.id/blog/penerapan-iot-di-industri)
 
 ## Profil resmi
 
