@@ -46,3 +46,43 @@
   from = "/static/publication/braincore_rnd.png"
   to = "/static/publication/braincore_rnd.jpg"
   status = 301
+
+[[headers]]
+  for = "/static/publication/2024-deepface-analisis-ekspresi-wajah-debat.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2024-deepface-analisis-ekspresi-wajah-debat.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2024-heart-attack-rf-bat-greedy.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2024-heart-attack-rf-bat-greedy.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2024-network-attack-classification-nn-imputation.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2024-network-attack-classification-nn-imputation.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2024-speech-recognition-whisper-debat.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2024-speech-recognition-whisper-debat.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2025-bgiwoa-svm-diabetes-barekeng.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2025-bgiwoa-svm-diabetes-barekeng.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2025-explainable-brain-tumor-mobilenet-gradcam.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2025-explainable-brain-tumor-mobilenet-gradcam.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2025-kmeans-segmentasi-daun-tomat-hsv.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2025-kmeans-segmentasi-daun-tomat-hsv.pdf>; rel="canonical"'
+
+[[headers]]
+  for = "/static/publication/2026-optimizing-decentralization.pdf"
+  [headers.values]
+    Link = '<https://braincore.id/static/publication/2026-optimizing-decentralization.pdf>; rel="canonical"'
