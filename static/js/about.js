@@ -174,9 +174,7 @@
   /**
    * Initiate  glightbox
    */
-  const glightbox = GLightbox({
-    selector: ".glightbox",
-  });
+  if (select(".glightbox")) GLightbox({ selector: ".glightbox" });
 
   /**
    * Skills animation
@@ -263,14 +261,12 @@
   /**
    * Initiate portfolio lightbox
    */
-  const portfolioLightbox = GLightbox({
-    selector: ".portfolio-lightbox",
-  });
+  if (select(".portfolio-lightbox")) GLightbox({ selector: ".portfolio-lightbox" });
 
   /**
    * Portfolio details slider
    */
-  new Swiper(".portfolio-details-slider", {
+  if (select(".portfolio-details-slider")) new Swiper(".portfolio-details-slider", {
     speed: 400,
     loop: true,
     autoplay: {
@@ -288,6 +284,7 @@
    * Animation on scroll
    */
   window.addEventListener("load", () => {
+    if (!select("[data-aos]")) return;
     AOS.init({
       duration: 1000,
       easing: "ease-in-out",
