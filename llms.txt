@@ -39,6 +39,7 @@
 - [Pengantar ke Natural Language Processing: Komputer dan Bahasa Manusia](https://braincore.id/blog/pengantar-ke-natural-language-processing-komputer-dan-bahasa-manusia)
 - [Revolusi Belanja Online: Pengalaman Belanja yang Dipersonalisasi dengan Computer Vision](https://braincore.id/blog/revolusi-belanja-online-pengalaman-belanja-yang-dipersonalisasi-dengan-computer-vision)
 - [Tahapan dan Durasi Proyek Machine Learning](https://braincore.id/blog/tahapan-proyek-machine-learning)
+- [Cara Memilih Konsultan AI untuk Bisnis](https://braincore.id/blog/cara-memilih-konsultan-ai)
 
 ## Profil resmi
 
