@@ -12,6 +12,11 @@
   force = true
 
 [[redirects]]
+  from = "/backup-index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
   from = "/fde"
   to = "/fde.html"
   status = 200
