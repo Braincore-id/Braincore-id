@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != "dataLayer" ? "&l=" + l : "";
+            j.async = true;
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "GTM-WGN3M4N");
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <!-- Favicons -->
+    <link href="/static/images/favicon.png" rel="icon" />
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Jost:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+        rel="stylesheet" />
+
+    <!-- Vendor CSS Files -->
+    <link href="/static/vendor/aos/aos.css" rel="stylesheet" />
+    <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/static/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
+    <link href="/static/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+    <link href="/static/vendor/remixicon/remixicon.css" rel="stylesheet" />
+    <link href="/static/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+
+    <!-- Template Main CSS File -->
+    <link href="/static/css/about.css" rel="stylesheet" />
+    <link href="/static/css/blog-article.css" rel="stylesheet" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://braincore.id/blog/forecasting-arima-untuk-skripsi" />
+
+    <!-- Meta Robot -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="forecasting skripsi, arima untuk skripsi, contoh python forecasting, metode forecasting skripsi" />
+
+    <!-- Primary Meta Tags -->
+    <title>Forecasting dengan ARIMA untuk Skripsi: Contoh Python</title>
+    <meta name="title" content="Forecasting dengan ARIMA untuk Skripsi: Contoh Python" />
+    <meta name="description" content="Contoh forecasting dengan ARIMA untuk skripsi: memeriksa stasioneritas, membagi data waktu, mengevaluasi MAE dan RMSE, serta membaca hasil ramalan Python." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://braincore.id/blog/forecasting-arima-untuk-skripsi" />
+    <meta property="og:title" content="Forecasting dengan ARIMA untuk Skripsi: Contoh Python" />
+    <meta property="og:description" content="Contoh forecasting dengan ARIMA untuk skripsi: memeriksa stasioneritas, membagi data waktu, mengevaluasi MAE dan RMSE, serta membaca hasil ramalan Python." />
+    <meta property="og:image" content="https://braincore.id/static/images/blog/forecasting-arima-untuk-skripsi.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://braincore.id/blog/forecasting-arima-untuk-skripsi" />
+    <meta name="twitter:title" content="Forecasting dengan ARIMA untuk Skripsi: Contoh Python" />
+    <meta name="twitter:description" content="Contoh forecasting dengan ARIMA untuk skripsi: memeriksa stasioneritas, membagi data waktu, mengevaluasi MAE dan RMSE, serta membaca hasil ramalan Python." />
+    <meta name="twitter:image" content="https://braincore.id/static/images/blog/forecasting-arima-untuk-skripsi.webp" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://braincore.id/blog/forecasting-arima-untuk-skripsi#article",
+          "headline": "Forecasting dengan ARIMA untuk Skripsi: Contoh Python",
+          "description": "Contoh forecasting dengan ARIMA untuk skripsi: memeriksa stasioneritas, membagi data waktu, mengevaluasi MAE dan RMSE, serta membaca hasil ramalan Python.",
+          "url": "https://braincore.id/blog/forecasting-arima-untuk-skripsi",
+          "mainEntityOfPage": "https://braincore.id/blog/forecasting-arima-untuk-skripsi",
+          "image": "https://braincore.id/static/images/blog/forecasting-arima-untuk-skripsi.webp",
+          "datePublished": "2026-12-20",
+          "dateModified": "2026-12-20",
+          "inLanguage": "id-ID",
+          "author": {
+            "@id": "https://braincore.id/#organization"
+          },
+          "publisher": {
+            "@id": "https://braincore.id/#organization"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://braincore.id/blog/forecasting-arima-untuk-skripsi#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Beranda",
+              "item": "https://braincore.id/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://braincore.id/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Forecasting dengan ARIMA untuk Skripsi: Contoh Python",
+              "item": "https://braincore.id/blog/forecasting-arima-untuk-skripsi"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://braincore.id/#organization",
+      "name": "Braincore.id",
+      "legalName": "PT. Algonacci Sobat Nusantara",
+      "url": "https://braincore.id/",
+      "logo": "https://braincore.id/static/images/favicon.png",
+      "image": "https://braincore.id/static/images/banner.webp",
+      "description": "Konsultan AI dan jasa machine learning, computer vision, NLP, dan IoT untuk bisnis dan riset di Indonesia.",
+      "telephone": "+6281299851170",
+      "email": "braincore.id@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Letjen S. Parman No.28, Grogol Petamburan",
+        "addressLocality": "Kota Jakarta Barat",
+        "addressRegion": "DKI Jakarta",
+        "postalCode": "11470",
+        "addressCountry": "ID"
+      },
+      "areaServed": "ID",
+      "parentOrganization": {
+        "@id": "https://algonetwork.id/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/braincore.id/",
+        "https://www.linkedin.com/company/braincore-id"
+      ]
+    }
+  </script>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGN3M4N" height="0" width="0"
+            style="display: none; visibility: hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- ======= Header ======= -->
+    <header id="header-blog" class="fixed-top header-blog-scrolled">
+        <div class="container d-flex align-items-center">
+            <a href="/"><img style="margin-right: 0.75rem; width: 45px" src="/static/images/braincore.png"
+                    alt="Braincore" /></a>
+            <h2 class="logo me-auto"><a href="/">Braincore.id</a></h2>
+
+            <nav id="navbar" class="navbar">
+                <ul>
+                    <li>
+                        <a class="nav-link scrollto" href="/#hero">Beranda</a>
+                    </li>
+                    <li><a class="nav-link scrollto" href="/#about">Tentang</a></li>
+                    <li><a class="nav-link scrollto" href="/#services">Layanan</a></li>
+                    <li>
+                        <a class="nav-link scrollto" href="/#portfolio">Portfolio</a>
+                    </li>
+                    <li>
+                        <a class="nav-link scrollto" href="/consultation"
+                            target="_blank">Konsultasi</a>
+                    </li>
+                    <li><a class="nav-link scrollto" href="/#team">Tim</a></li>
+                    <li>
+                        <a class="nav-link scrollto" href="/#achievements">Pencapaian</a>
+                    </li>
+
+                    <li><a class="nav-link scrollto" href="/#contact">Kontak</a></li>
+                    <li><a class="nav-link scrollto" href="/blog">Blog</a></li>
+                </ul>
+                <i class="bi bi-list mobile-nav-toggle"></i>
+            </nav>
+            <!-- .navbar -->
+        </div>
+    </header>
+    <!-- End Header -->
+
+    <main id="main">
+        <section class="container mt-5">
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Blog Post -->
+                    <article class="card mb-4 article-content">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <div class="card-img text-center">
+                                    <img src="/static/images/blog/forecasting-arima-untuk-skripsi.webp"
+                                        alt="Infografik grafik deret waktu dengan garis histori dan garis ramalan ARIMA" width="1200" height="630" class="img-fluid mb-4 mt-5" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title">Forecasting dengan ARIMA untuk Skripsi: Contoh Python</h1>
+                            <p>Forecasting adalah metode untuk memperkirakan nilai di masa depan berdasarkan data yang tercatat secara berurutan. Dalam skripsi, forecasting cocok untuk pertanyaan penelitian tentang tren penjualan, jumlah kunjungan, konsumsi energi, atau indikator lain yang diukur berkala. ARIMA menjadi salah satu metode klasik untuk data deret waktu yang memiliki autokorelasi.</p>
+                            <p>ARIMA adalah singkatan dari AutoRegressive Integrated Moving Average. Artikel ini memakai contoh data CO2 bulanan yang disertakan paket statsmodels untuk menunjukkan alur forecasting dengan ARIMA untuk skripsi. Data ini hanya bahan latihan. Ganti dengan data penelitian Anda setelah memahami urutan pemeriksaan dan evaluasinya.</p>
+                            <h2 class="h4 mt-4">Mengenal orde ARIMA</h2>
+                            <p>ARIMA(p, d, q) memiliki tiga komponen. p adalah jumlah lag nilai sebelumnya dalam model autoregresif, d adalah jumlah differencing untuk membuat data lebih stasioner, dan q adalah jumlah lag kesalahan perkiraan dalam komponen moving average. Orde musiman dapat ditambahkan bila pola berulang setiap 12 bulan, seperti pada data bulanan. Dalam kode di bawah, seasonal_order=(1, 1, 1, 12) menandai pola tahunan.</p>
+                            <p>ARIMA mengasumsikan hubungan antarnilai dari waktu ke waktu. Model ini tidak secara otomatis menangkap perubahan kebijakan atau kejadian luar biasa yang tidak tercermin di data historis. Jika data memiliki heteroskedastisitas atau outlier besar, transformasi atau model lain mungkin lebih tepat.</p>
+                            <h2 class="h4 mt-4">Urutan kerja forecasting yang dapat dipertanggungjawabkan</h2>
+                            <ol>
+                            <li>Tentukan target, frekuensi data, dan horizon ramalan. Ramalan 12 bulan dari data bulanan tidak sama dengan 12 hari dari data harian.</li>
+                            <li>Periksa grafik dan nilai hilang. Jangan mengisi semua nilai hilang tanpa menjelaskan alasannya.</li>
+                            <li>Uji stasioneritas, misalnya dengan augmented Dickey-Fuller (ADF). Jika p-value tinggi, differencing dapat diperlukan. Uji dilakukan pada data latih, bukan seluruh data.</li>
+                            <li>Pilih orde p, d, q menggunakan ACF, PACF, informasi AIC, atau pencarian grid pada data latih. Jangan memilih orde berdasarkan skor data uji.</li>
+                            <li>Periksa residual melalui grafik, autokorelasi, dan uji yang relevan. Residual yang masih berpola menunjukkan model belum menangkap informasi.</li>
+                            <li>Bagi data secara kronologis. Data terakhir menjadi data uji. Hitung MAE, RMSE, dan bandingkan dengan baseline seperti naive musiman.</li>
+                            </ol>
+                            <h2 class="h4 mt-4">Contoh kode forecasting dengan ARIMA</h2>
+                            <p>Pasang paket yang diperlukan di lingkungan Python Anda.</p>
+                            <pre class="article-code" tabindex="0" role="region" aria-label="Perintah pemasangan scikit-learn dan statsmodels"><code>python -m pip install scikit-learn statsmodels
+</code></pre>
+
+                            <p>Kode berikut meresample data CO2 mingguan menjadi bulanan, menginterpolasi bulan yang kosong, lalu memakai 24 bulan terakhir sebagai data uji. Data latih dipakai untuk melatih model dan data uji hanya dipakai untuk evaluasi akhir.</p>
+                            <pre class="article-code" tabindex="0" role="region" aria-label="Contoh kode Python forecasting dengan ARIMA"><code>import numpy as np
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+from statsmodels.datasets import co2
+from statsmodels.tsa.arima.model import ARIMA
+from statsmodels.tsa.stattools import adfuller
+
+seri = (
+    co2.load_pandas()
+    .data["co2"]
+    .resample("MS")
+    .mean()
+    .interpolate()
+)
+
+p_value = adfuller(seri, result_object=False)[1]
+print("p-value ADF (data asli):", round(p_value, 3))
+
+train, test = seri.iloc[:-24], seri.iloc[-24:]
+model = ARIMA(
+    train,
+    order=(1, 1, 1),
+    seasonal_order=(1, 1, 1, 12),
+)
+fit = model.fit()
+pred = fit.forecast(steps=len(test))
+
+naive = np.tile(train.iloc[-12:].to_numpy(), 2)
+rmse_naive = np.sqrt(mean_squared_error(test, naive))
+print("RMSE naive musiman:", round(rmse_naive, 2))
+
+mae = mean_absolute_error(test, pred)
+rmse = np.sqrt(mean_squared_error(test, pred))
+print("MAE:", round(mae, 2))
+print("RMSE:", round(rmse, 2))
+print("Ramalan 3 bulan pertama:")
+print(pred.head(3).round(1).to_string())
+</code></pre>
+
+                            <p>Hasil yang kami dapatkan saat menjalankan kode dengan Python 3.13.18, scikit-learn 1.10.0, dan statsmodels 0.15.0:</p>
+                            <pre class="article-code article-output" tabindex="0" role="region" aria-label="Output contoh forecasting dengan ARIMA"><code>p-value ADF (data asli): 0.999
+RMSE naive musiman: 2.07
+MAE: 0.33
+RMSE: 0.41
+Ramalan 3 bulan pertama:
+2000-01-01    369.0
+2000-02-01    369.8
+2000-03-01    370.7
+Freq: MS
+</code></pre>
+
+                            <h2 class="h4 mt-4">Membaca hasil dan membandingkan baseline</h2>
+                            <p>p-value ADF data asli 0,999 berarti data bulanan CO2 belum stasioner pada bentuk aslinya. Nilai ini konsisten dengan adanya tren naik. Differencing d=1 dan D=1 dipakai agar model bekerja pada perubahan data. Keputusan itu tidak cukup hanya dari satu uji; grafik dan perilaku residual tetap perlu diperiksa.</p>
+                            <p>Pada data uji 24 bulan, MAE 0,33 dan RMSE 0,41. RMSE naive musiman 2,07 dihitung dengan mengulang pola 12 bulan terakhir data latih. ARIMA menghasilkan kesalahan lebih kecil pada pembagian data contoh ini, tetapi bukan bukti bahwa metode itu selalu lebih baik. Hasil dapat berubah bila periode latih, orde, atau versi pustaka berbeda.</p>
+                            <p>MAE mudah dibaca karena memiliki satuan yang sama dengan data. RMSE memberi bobot lebih besar pada kesalahan besar. Laporkan keduanya bila relevan dan jelaskan mengapa keduanya dipakai. Jika nilai aktual dekat nol, MAPE dapat meledak sehingga tidak selalu cocok. Tampilkan juga grafik ramalan beserta interval kepercayaan bila tersedia.</p>
+                            <h2 class="h4 mt-4">Menghindari kesalahan yang sering muncul</h2>
+                            <p>Jangan mengacak data waktu saat membagi latih dan uji. Jika data bulan terakhir masuk ke data latih dan bulan sebelumnya masuk ke uji, model mendapat informasi dari masa depan. Kesalahan ini membuat evaluasi terlalu tinggi dan tidak mewakili penggunaan nyata.</p>
+                            <p>Jangan memilih orde ARIMA berulang kali berdasarkan skor data uji. Data uji sebaiknya disimpan untuk evaluasi akhir setelah kandidat dipilih melalui data latih dan validasi. Untuk skripsi, catat semua kandidat dan alasan pemilihannya agar proses dapat direproduksi.</p>
+                            <p>Jika pola musiman kuat tetapi orde musiman belum cukup, pertimbangkan SARIMA atau model lain. LSTM dapat menjadi alternatif, terutama untuk data besar dan pola non-linear, tetapi memerlukan arsitektur, normalisasi, dan tuning yang lebih panjang. LSTM tidak otomatis lebih baik dari ARIMA.</p>
+                            <p>Untuk label kategori yang tidak terikat urutan waktu, baca <a href="/blog/klasifikasi-random-forest-untuk-skripsi">contoh klasifikasi Random Forest untuk skripsi</a>. Pilih metode berdasarkan pertanyaan penelitian dan struktur data, bukan karena satu model sedang populer.</p>
+                            <h2 class="h4 mt-4">Pendampingan olah data dan metode</h2>
+                            <p>Braincore membantu pendampingan olah data dan metode penelitian, termasuk penyusunan evaluasi model forecasting. Kami tidak mengerjakan skripsi atas nama mahasiswa. Jika Anda perlu membahas data penelitian dan rencana analisisnya, gunakan layanan konsultasi Braincore untuk mendiskusikan ruang lingkup pendampingan.</p>
+                            <p><a class="article-cta" href="/consultation">Diskusikan pendampingan forecasting skripsi</a></p>
+                        </div>
+                        <div class="card-footer text-muted">
+                            Dipost <time datetime="2026-12-20">20 Desember 2026</time> oleh
+                            <a href="/">Braincore.id</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+        <div class="footer-newsletter">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <h4>Dapatkan Notifikasi Pembaruan</h4>
+                        <p>
+                            Langganan untuk mendapatkan informasi dan promo menarik dari
+                            Braincore!
+                        </p>
+                        <form action="" method="post" netlify>
+                            <input type="email" name="email" placeholder="Masukkan Alamat Email" /><input type="submit"
+                                value="Langganan" />
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 footer-contact">
+                        <h6>Braincore.id</h6>
+                        <p>
+                            <span>Jl. Letjen S. Parman No.28</span> <br />
+                            Grogol Petamburan <br />
+                            Kota Jakarta Barat <br />
+                            Daerah Khusus Ibukota Jakarta 11470<br /><br />
+                            <strong>Phone:</strong> +62 812 9985 1170<br />
+                            <strong>Email:</strong> braincore.id@gmail.com<br />
+                        </p>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 footer-links">
+                        <h4>Pintasan</h4>
+                        <ul>
+                            <li>
+                                <i class="bx bx-chevron-right"></i> <a href="/">Beranda</a>
+                            </li>
+                            <li>
+                                <i class="bx bx-chevron-right"></i>
+                                <a href="/#about">Tentang</a>
+                            </li>
+                            <li>
+                                <i class="bx bx-chevron-right"></i>
+                                <a href="/#services">Layanan</a>
+                            </li>
+                            <li>
+                                <i class="bx bx-chevron-right"></i> <a href="/#team">Tim</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 footer-links">
+                        <h4>Layanan Kami</h4>
+                        <ul>
+                            <li>
+                                <i class="bx bx-chevron-right"></i>
+                                <a href="/jasa-machine-learning">Data Science</a>
+                            </li>
+                            <li>
+                                <i class="bx bx-chevron-right"></i>
+                                <a href="/jasa-machine-learning">Machine Learning</a>
+                            </li>
+                            <li><i class="bx bx-chevron-right"></i> <a href="/consultation">AI</a></li>
+                            <li><i class="bx bx-chevron-right"></i> <a href="/jasa-pengembangan-iot">IoT</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 footer-links">
+                        <h4>Media Sosial Kami</h4>
+                        <p>Temukan kami di platform berikut</p>
+                        <div class="social-links mt-3">
+                            <a href="https://www.instagram.com/braincore.id/" class="instagram"><i
+                                    class="bx bxl-instagram"></i></a>
+                            <a href="https://www.linkedin.com/company/braincore-id" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom clearfix">
+            <div class="copyright">
+                &copy; Copyright 2026 <strong><span>Braincore.id</span></strong>. All Rights Reserved
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer -->
+
+    <div id="preloader"></div>
+
+    <!-- Template Main JS File -->
+    <script defer src="/static/js/about.js"></script>
+</body>
+
+</html>

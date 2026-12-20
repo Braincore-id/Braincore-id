@@ -4,7 +4,7 @@
 
 ## Layanan
 
-- [Forward Deployed Engineering (FDE)](https://braincore.id/fde): Engineer Braincore bekerja bersama tim klien untuk membangun perangkat lunak, mengintegrasikan AI, dan mendampingi rilis.
+- [Forward Deployed Engineer (FDE)](https://braincore.id/fde): Forward Deployed Engineer Braincore bekerja bersama tim klien untuk membangun perangkat lunak, mengintegrasikan AI, dan mendampingi rilis.
 - [Konsultasi AI](https://braincore.id/consultation): Konsultasi proyek AI lewat chat atau konferensi video.
 - [Jasa Machine Learning](https://braincore.id/jasa-machine-learning): Pembuatan model, deployment, dan proyek khusus.
 - [Jasa Pengembangan IoT](https://braincore.id/jasa-pengembangan-iot): Perakitan dan pemeliharaan perangkat IoT serta proyek khusus.
@@ -41,6 +41,9 @@
 - [Tahapan dan Durasi Proyek Machine Learning](https://braincore.id/blog/tahapan-proyek-machine-learning)
 - [Cara Memilih Konsultan AI untuk Bisnis](https://braincore.id/blog/cara-memilih-konsultan-ai)
 - [Contoh Penerapan IoT di Industri dan Cara Memulainya](https://braincore.id/blog/penerapan-iot-di-industri)
+- [Forward Deployed Engineer adalah: Peran dan Tugasnya](https://braincore.id/blog/forward-deployed-engineer-adalah)
+- [Klasifikasi dengan Random Forest untuk Skripsi: Contoh Python](https://braincore.id/blog/klasifikasi-random-forest-untuk-skripsi)
+- [Forecasting dengan ARIMA untuk Skripsi: Contoh Python](https://braincore.id/blog/forecasting-arima-untuk-skripsi)
 
 ## Profil resmi
 
