@@ -95,8 +95,26 @@
    </url>
    <url>
       <loc>https://braincore.id/blog</loc>
-      <lastmod>2026-12-15T00:00:00+00:00</lastmod>
+      <lastmod>2026-12-20T00:00:00+00:00</lastmod>
       <changefreq>daily</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://braincore.id/blog/forward-deployed-engineer-adalah</loc>
+      <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://braincore.id/blog/klasifikasi-random-forest-untuk-skripsi</loc>
+      <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://braincore.id/blog/forecasting-arima-untuk-skripsi</loc>
+      <lastmod>2026-12-20T00:00:00+00:00</lastmod>
+      <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
