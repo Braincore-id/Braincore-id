@@ -1,6 +1,7 @@
 import { cpSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { satteri } from "@astrojs/markdown-satteri";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 // The old site published the whole repo root, so these docs stayed reachable by URL.
@@ -24,4 +25,5 @@ export default defineConfig({
   // Straight quotes and "--" stay as written in the original articles.
   markdown: { syntaxHighlight: false, processor: satteri({ features: { smartPunctuation: false } }) },
   integrations: [publishRepoDocs],
+  vite: { plugins: [tailwindcss()] },
 });
