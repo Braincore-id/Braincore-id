@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import Footer from "../components/Footer.astro";
-import Navbar from "../components/Navbar.astro";
-import { publicationFooter } from "../data/footer";
-import { publicationNav } from "../data/navigation";
+import LineArt from "../components/LineArt.astro";
+import Workflow, { type Step } from "../components/service/Workflow.astro";
 import type { SeoProps } from "../components/Seo.astro";
+import { publicationFooter } from "../data/footer";
+import { publications } from "../data/publications";
+import { publicationHero } from "../lib/compositions";
 
 const seo: SeoProps = {
   title: "Braincore.id - Publication & Research",
@@ -45,235 +46,166 @@ const jsonLd = [
   },
 ];
 
-const styles = [
-  "static/vendor/aos/aos.css",
-  "static/vendor/bootstrap/css/bootstrap.min.css",
-  "static/vendor/bootstrap-icons/bootstrap-icons.css",
-  "static/vendor/boxicons/css/boxicons.min.css",
-  "static/vendor/glightbox/css/glightbox.min.css",
-  "static/vendor/remixicon/remixicon.css",
-  "static/vendor/swiper/swiper-bundle.min.css",
-  "static/css/about.css",
-  "static/css/publication.css",
+const art = publicationHero();
+const years = [...new Set(publications.map((pub) => pub.year))].map((year) => ({ year, items: publications.filter((pub) => pub.year === year) }));
+
+const signals = ["Computer Vision", "NLP", "Information Retrieval", "Machine Learning"];
+
+const packaged = [
+  "Formulasi problem dan objective metric yang tegas.",
+  "Strategi kurasi data, labeling, dan quality control.",
+  "Perbandingan baseline, eksperimen utama, dan ablation.",
+  "Implikasi deployment, keterbatasan, dan peluang lanjutan.",
+];
+
+const areas = [
+  { tag: "Visual intelligence", title: "Computer Vision", text: "Deteksi objek, klasifikasi citra medis, analisis ekspresi wajah, segmentasi, dan ekstraksi warna dominan untuk berbagai aplikasi industri dan riset." },
+  { tag: "Language systems", title: "NLP & Information Retrieval", text: "Speech recognition, semantic search, hybrid retrieval (dense + sparse), dan multi-criteria re-ranking untuk koleksi dokumen kaya metadata." },
+  { tag: "Decision support", title: "Machine Learning & Optimization", text: "Feature selection dengan metaheuristic, klasifikasi data medis, imputasi berbasis neural network, dan optimasi model untuk akurasi tinggi." },
+  { tag: "Applied research", title: "Riset Lintas Domain", text: "Publikasi kami juga mencakup riset terapan di luar AI, seperti kebijakan publik dan administrasi pemerintahan, membuktikan fleksibilitas metodologi RnD Braincore." },
+];
+
+const process: Step[] = [
+  { title: "Problem Framing", text: "Merumuskan pertanyaan riset, hipotesis, ruang lingkup, dan ukuran keberhasilan." },
+  { title: "Data Curation", text: "Menyiapkan data, anotasi, split evaluasi, dan kontrol kualitas yang cukup ketat." },
+  { title: "Experimentation", text: "Menjalankan baseline, model utama, ablation, serta analisis kesalahan untuk memperkuat argumen." },
+  { title: "Writing & Review", text: "Merangkum metode, hasil, limitasi, dan implikasi menjadi naskah yang runtut dan dapat dibaca." },
+  { title: "Diseminasi", text: "Mempublikasikan, mempresentasikan, dan menerjemahkan temuan ke format yang berguna bagi partner." },
 ];
 ---
 
-<Base seo={seo} styles={styles} jsonLd={jsonLd} bodyClass="publication-page">
-  <Navbar {...publicationNav} />
-
-  <!-- End Header -->
-
-  <main id="main">
-    <section id="publication-hero" class="publication-hero">
-      <div class="container">
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
-            <span class="publication-eyebrow">
-              <i class="bi bi-journal-richtext"></i>
-              Braincore Research & Development
-            </span>
-            <h1>Riset yang jadi paper, bukan cuma prototype.</h1>
-            <p>
-              Divisi RnD Braincore mengubah eksperimen AI menjadi publikasi ilmiah yang bisa diakses
-              akademisi, industri, dan komunitas.
-            </p>
-            <div class="publication-actions">
-              <a href="#publication-list" class="btn-get-started scrollto">Lihat Publikasi</a>
-              <a href="https://api.whatsapp.com/send?phone=6281299851170&text=Halo, saya ingin berdiskusi tentang kolaborasi riset dan publikasi bersama Braincore."
-                target="_blank" class="btn-get-started">Kolaborasi Riset</a>
-            </div>
-          </div>
-
-            <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="180">
-              <div class="publication-console">
-                <div class="publication-console-logo">
-                  <img src="static/publication/braincore_rnd.jpg" width="1080" height="1080" alt="Braincore RnD" />
-                </div>
-                <div class="publication-console-title">
-                  <small>Research signals</small>
-                  <h2>Area riset yang sudah kami publikasikan</h2>
-                </div>
-                <div class="publication-pill-group">
-                  <span>Computer Vision</span>
-                  <span>NLP</span>
-                  <span>Information Retrieval</span>
-                  <span>Machine Learning</span>
-                </div>
-              </div>
-            </div>
+<Base seo={seo} jsonLd={jsonLd} footer={publicationFooter} current="/publication">
+  <section id="publication-hero" aria-labelledby="publication-title" class="on-dark relative isolate overflow-hidden bg-navy text-white">
+    <LineArt art={art.narrow} class="block h-auto w-full md:hidden" />
+    <div class="wrap grid-12 md:min-h-[36rem]">
+      <div class="col-span-4 flex flex-col justify-end pt-8 pb-14 md:col-span-7 md:py-20">
+        <p class="kicker">Braincore Research & Development</p>
+        <h1 id="publication-title" class="mt-5 max-w-[15ch] text-display">Riset yang jadi paper, bukan cuma prototype.</h1>
+        <p class="mt-5 max-w-[34rem] font-serif text-lg leading-relaxed text-haze md:text-xl">
+          Divisi RnD Braincore mengubah eksperimen AI menjadi publikasi ilmiah yang bisa diakses akademisi, industri, dan komunitas.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#publication-list" class="btn">Lihat Publikasi</a>
+          <a href="https://api.whatsapp.com/send?phone=6281299851170&text=Halo, saya ingin berdiskusi tentang kolaborasi riset dan publikasi bersama Braincore." target="_blank" rel="noopener" class="btn-line">Kolaborasi Riset</a>
         </div>
       </div>
-    </section>
+    </div>
+    <LineArt art={art.wide} class="absolute inset-y-0 right-0 -z-10 hidden h-full w-[46%] md:block" align="xMaxYMax meet" />
+  </section>
 
-    <section class="publication-story">
-      <div class="container">
-        <div class="row g-4 align-items-stretch">
-          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
-            <div class="publication-story-card">
-              <div class="section-title text-start pb-0">
-                <h2>Kenapa kami serius dengan publikasi</h2>
-              </div>
-              <p>
-                Salah satu misi Braincore adalah mengedukasi masyarakat tentang pemanfaatan teknologi kecerdasan buatan.
-                Publikasi ilmiah menjadi jalur konkret untuk mewujudkan misi tersebut — menuangkan hasil riset ke dalam
-                paper yang bisa diakses oleh akademisi, mahasiswa, dan praktisi.
-              </p>
-              <p>
-                Buat kami, menulis paper bukan sekadar dokumentasi akhir. Proses ini memaksa tim untuk merapikan asumsi,
-                membandingkan baseline dengan jujur, dan menyampaikan temuan secara lebih akuntabel — skill yang
-                langsung terpakai saat menjembatani kebutuhan partner, engineer, dan stakeholder.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-5" data-aos="fade-left" data-aos-delay="160">
-            <div class="publication-note-card">
-              <h3>Yang biasanya kami kemas ke dalam publikasi</h3>
-              <ul class="publication-list">
-                <li><i class="bi bi-check-circle-fill"></i>Formulasi problem dan objective metric yang tegas.</li>
-                <li><i class="bi bi-check-circle-fill"></i>Strategi kurasi data, labeling, dan quality control.</li>
-                <li><i class="bi bi-check-circle-fill"></i>Perbandingan baseline, eksperimen utama, dan ablation.</li>
-                <li><i class="bi bi-check-circle-fill"></i>Implikasi deployment, keterbatasan, dan peluang lanjutan.</li>
-              </ul>
-            </div>
-          </div>
+  <section aria-labelledby="signals-title" class="border-b border-rule py-10 md:py-12">
+    <div class="wrap grid-12 items-end gap-y-6">
+      <div class="col-span-4 md:col-span-5">
+        <p class="text-2xs text-brand">Research signals</p>
+        <h2 id="signals-title" class="mt-1 text-xl">Area riset yang sudah kami publikasikan</h2>
+      </div>
+      <ul class="col-span-4 grid grid-cols-2 gap-x-6 gap-y-3 font-serif text-lg md:col-span-7 md:grid-cols-4">
+        {signals.map((signal) => <li class="border-t border-navy pt-2">{signal}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="story-title" class="py-section">
+    <div class="wrap grid-12 gap-y-12">
+      <div class="col-span-4 md:col-span-7">
+        <h2 id="story-title" class="text-title">Kenapa kami serius dengan publikasi</h2>
+        <div class="mt-6 max-w-prose space-y-5 font-serif text-lg leading-relaxed">
+          <p>
+            Salah satu misi Braincore adalah mengedukasi masyarakat tentang pemanfaatan teknologi kecerdasan buatan.
+            Publikasi ilmiah menjadi jalur konkret untuk mewujudkan misi tersebut — menuangkan hasil riset ke dalam
+            paper yang bisa diakses oleh akademisi, mahasiswa, dan praktisi.
+          </p>
+          <p>
+            Buat kami, menulis paper bukan sekadar dokumentasi akhir. Proses ini memaksa tim untuk merapikan asumsi,
+            membandingkan baseline dengan jujur, dan menyampaikan temuan secara lebih akuntabel — skill yang
+            langsung terpakai saat menjembatani kebutuhan partner, engineer, dan stakeholder.
+          </p>
         </div>
       </div>
-    </section>
+      <aside class="col-span-4 md:col-span-4 md:col-start-9 md:pt-2">
+        <h3 class="text-lg">Yang biasanya kami kemas ke dalam publikasi</h3>
+        <ol class="rule-list mt-5 border-t border-navy text-[0.95rem]">
+          {packaged.map((item, i) => (
+            <li class="flex gap-4 py-3"><span class="font-serif text-brand" aria-hidden="true">{i + 1}</span><span>{item}</span></li>
+          ))}
+        </ol>
+      </aside>
+    </div>
+  </section>
 
-    <section id="research-areas" class="publication-section">
-      <div class="container" data-aos="fade-up">
-        <div class="section-title">
-          <h2>Topik yang sering kami teliti</h2>
-          <p>Area publikasi kami tumbuh dari kebutuhan nyata yang paling sering muncul pada proyek AI dan analitik.</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="70">
-            <div class="publication-area-card">
-              <span class="publication-tag">Visual intelligence</span>
-              <h3>Computer Vision</h3>
-              <p>Deteksi objek, klasifikasi citra medis, analisis ekspresi wajah, segmentasi, dan ekstraksi warna dominan untuk berbagai aplikasi industri dan riset.</p>
-            </div>
-          </div>
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="110">
-            <div class="publication-area-card">
-              <span class="publication-tag">Language systems</span>
-              <h3>NLP & Information Retrieval</h3>
-              <p>Speech recognition, semantic search, hybrid retrieval (dense + sparse), dan multi-criteria re-ranking untuk koleksi dokumen kaya metadata.</p>
-            </div>
-          </div>
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="150">
-            <div class="publication-area-card">
-              <span class="publication-tag">Decision support</span>
-              <h3>Machine Learning & Optimization</h3>
-              <p>Feature selection dengan metaheuristic, klasifikasi data medis, imputasi berbasis neural network, dan optimasi model untuk akurasi tinggi.</p>
-            </div>
-          </div>
-          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="190">
-            <div class="publication-area-card">
-              <span class="publication-tag">Applied research</span>
-              <h3>Riset Lintas Domain</h3>
-              <p>Publikasi kami juga mencakup riset terapan di luar AI, seperti kebijakan publik dan administrasi pemerintahan, membuktikan fleksibilitas metodologi RnD Braincore.</p>
-            </div>
-          </div>
-        </div>
+  <section id="research-areas" aria-labelledby="research-areas-title" class="border-t border-rule py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-3">
+        <h2 id="research-areas-title" class="col-span-4 text-title md:col-span-5">Topik yang sering kami teliti</h2>
+        <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">Area publikasi kami tumbuh dari kebutuhan nyata yang paling sering muncul pada proyek AI dan analitik.</p>
       </div>
-    </section>
-
-    <section id="publication-process" class="publication-section pt-0">
-      <div class="container" data-aos="fade-up">
-        <div class="section-title">
-          <h2>Dari ide sampai layak dipublikasikan</h2>
-          <p>Kami menjaga agar riset tidak liar. Setiap paper berangkat dari alur kerja yang disiplin dan bisa
-            dipertanggungjawabkan.</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="60">
-            <div class="publication-process-card">
-              <span class="publication-step">1</span>
-              <h3>Problem Framing</h3>
-              <p>Merumuskan pertanyaan riset, hipotesis, ruang lingkup, dan ukuran keberhasilan.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="publication-process-card">
-              <span class="publication-step">2</span>
-              <h3>Data Curation</h3>
-              <p>Menyiapkan data, anotasi, split evaluasi, dan kontrol kualitas yang cukup ketat.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="140">
-            <div class="publication-process-card">
-              <span class="publication-step">3</span>
-              <h3>Experimentation</h3>
-              <p>Menjalankan baseline, model utama, ablation, serta analisis kesalahan untuk memperkuat argumen.</p>
-            </div>
-          </div>
-
-          <div class="col-lg-4 offset-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="180">
-            <div class="publication-process-card">
-              <span class="publication-step">4</span>
-              <h3>Writing & Review</h3>
-              <p>Merangkum metode, hasil, limitasi, dan implikasi menjadi naskah yang runtut dan dapat dibaca.</p>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="220">
-            <div class="publication-process-card">
-              <span class="publication-step">5</span>
-              <h3>Diseminasi</h3>
-              <p>Mempublikasikan, mempresentasikan, dan menerjemahkan temuan ke format yang berguna bagi partner.</p>
-            </div>
-          </div>
-        </div>
+      <div class="mt-10 grid gap-x-16 md:mt-14 md:grid-cols-2">
+        {areas.map((area) => (
+          <article class="border-t border-rule py-7">
+            <p class="text-2xs text-brand">{area.tag}</p>
+            <h3 class="mt-1 text-xl">{area.title}</h3>
+            <p class="mt-3 max-w-prose leading-relaxed">{area.text}</p>
+          </article>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="publication-list" class="publication-section pt-0">
-      <div class="container" data-aos="fade-up">
-        <div class="section-title">
-          <h2>Daftar Publikasi</h2>
-          <p>Kumpulan publikasi ilmiah dari tim Research & Development Braincore (2024&ndash;2026).</p>
-        </div>
+  <Workflow
+    id="publication-process"
+    title="Dari ide sampai layak dipublikasikan"
+    text="Kami menjaga agar riset tidak liar. Setiap paper berangkat dari alur kerja yang disiplin dan bisa dipertanggungjawabkan."
+    steps={process}
+  />
 
-        <div class="row g-4" id="publication-row"></div>
+  <section id="publication-list" aria-labelledby="publication-list-title" class="py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-3">
+        <h2 id="publication-list-title" class="col-span-4 text-title md:col-span-5">Daftar Publikasi</h2>
+        <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">Kumpulan publikasi ilmiah dari tim Research & Development Braincore (2024&ndash;2026).</p>
       </div>
-    </section>
-
-    <section class="publication-section pt-0">
-      <div class="container" data-aos="zoom-in">
-        <div class="publication-cta-panel">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-8">
-              <div class="section-title text-start pb-0">
-                <h2>Bangun riset bersama Braincore</h2>
-              </div>
-              <p class="mb-0">
-                Jika Anda sedang menyiapkan penelitian terapan, pilot project AI, atau kolaborasi publikasi, tim kami
-                siap membantu dari perumusan problem sampai penyusunan insight yang layak dipresentasikan.
-              </p>
-            </div>
-            <div class="col-lg-4">
-              <div class="publication-cta-actions justify-content-lg-end">
-                <a href="https://braincore.id/consultation" target="_blank" class="btn-get-started">Mulai Diskusi</a>
-                <a href="/#portfolio" class="btn-get-started">Lihat Portfolio</a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="mt-10 md:mt-14">
+        {years.map(({ year, items }) => (
+          <section aria-label={`Publikasi ${year}`} class="grid-12 border-t border-navy pt-5 pb-8 md:pb-12">
+            <h3 class="col-span-4 font-serif text-2xl text-brand md:col-span-2 md:text-3xl">{year}</h3>
+            <ol class="rule-list col-span-4 md:col-span-10">
+              {items.map((pub) => (
+                <li class="py-6 first:pt-1 md:first:pt-0">
+                  <p class="text-2xs text-brand">{pub.type}</p>
+                  <h4 class="mt-1 max-w-[52rem] font-serif text-xl leading-snug font-normal md:text-[1.375rem]">
+                    <a href={pub.titleUrl} target="_blank" rel="noopener" class="hover:text-brand hover:underline">{pub.title}</a>
+                  </h4>
+                  <p class="mt-2 max-w-[52rem] text-[0.95rem] leading-snug">{pub.authors}</p>
+                  <p class="mt-1 text-[0.95rem] text-brand">
+                    {pub.venueUrl ? <a href={pub.venueUrl} target="_blank" rel="noopener" class="link">{pub.venue}</a> : pub.venue}
+                    <span aria-hidden="true"> · </span>{pub.date}
+                    {pub.volumeIssue && <><span aria-hidden="true"> · </span>{pub.volumeIssue}</>}
+                  </p>
+                  <ul class="mt-1 flex flex-wrap gap-x-6 text-2xs">
+                    {pub.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center">{link.label}</a></li>)}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
       </div>
-    </section>
-  </main>
-  <Footer {...publicationFooter} />
-  <!-- End Footer -->
+    </div>
+  </section>
 
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script is:inline defer src="static/vendor/aos/aos.js"></script>
-
-  <!-- Template Main JS File -->
-  <script is:inline defer src="static/js/about.js"></script>
-  <!-- Publication List Renderer -->
-  <script is:inline defer src="static/js/publication.js"></script>
+  <section aria-labelledby="research-cta-title" class="on-dark bg-navy py-section-sm text-white">
+    <div class="wrap grid-12 items-end gap-y-8">
+      <div class="col-span-4 md:col-span-8">
+        <h2 id="research-cta-title" class="text-title">Bangun riset bersama Braincore</h2>
+        <p class="mt-4 max-w-2xl text-haze">
+          Jika Anda sedang menyiapkan penelitian terapan, pilot project AI, atau kolaborasi publikasi, tim kami
+          siap membantu dari perumusan problem sampai penyusunan insight yang layak dipresentasikan.
+        </p>
+      </div>
+      <div class="col-span-4 flex flex-wrap gap-3 md:justify-self-end">
+        <a href="/consultation" target="_blank" class="btn">Mulai Diskusi</a>
+        <a href="/#portfolio" class="btn-line">Lihat Portfolio</a>
+      </div>
+    </div>
+  </section>
 </Base>

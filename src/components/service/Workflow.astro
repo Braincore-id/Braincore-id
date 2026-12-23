@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { id = "servicess", title = "Our Workflow", text = "Berikut adalah cara kerja kami dalam membangun solusi untuk Anda", steps, titleId = `${id}-title` } = Astro.props;
-const columns = steps.length % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-4";
+const columns = steps.length % 3 === 0 ? "md:grid-cols-3" : steps.length === 5 ? "md:grid-cols-3 lg:grid-cols-5" : "md:grid-cols-4";
 ---
 
 <section id={id} aria-labelledby={titleId} class="bg-mist py-section">
