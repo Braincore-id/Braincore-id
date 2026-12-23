@@ -2,7 +2,7 @@
 
 | ID | Aturan | Verifikasi |
 | --- | --- | --- |
-| REF-001 | Beranda menampilkan kelima unit setelah Layanan dengan tautan langsung ke situs masing-masing. | Periksa tautan dan urutan bagian di browser. |
+| REF-001 | Beranda menampilkan keenam unit setelah Layanan dengan tautan langsung ke situs masing-masing. | Periksa tautan dan urutan bagian di browser. |
 | REF-002 | Bagian rujukan `/fde` muncul setelah CTA WhatsApp terakhir dan memuat Orvix, Omniflow, dan Revolta. | Periksa urutan, tautan, dan kedua CTA WhatsApp di browser. |
 | REF-003 | Footer beranda dan `/fde` masing-masing memiliki satu tautan yang membawa pengunjung ke `https://algonetwork.id/`. | Periksa elemen footer dan tujuan tautan. |
 | REF-004 | Rujukan menggunakan `utm_source=braincore.id`, `utm_medium=referral`, dan `utm_campaign=algo_network`, dengan `utm_content` sesuai penempatan. | Parse URL yang disajikan halaman. |
