@@ -1,216 +1,93 @@
-<!DOCTYPE html>
-<html lang="id">
-  <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-WGN3M4N");
-    </script>
-    <!-- End Google Tag Manager -->
+---
+import Base from "../layouts/Base.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import { consultationFooter } from "../data/footer";
+import { consultationNav } from "../data/navigation";
+import type { SeoProps } from "../components/Seo.astro";
 
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+const seo: SeoProps = {
+  title: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+  metaTitle: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+  description: "Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda.",
+  robots: "index, follow",
+  keywords: "Proyek Data science, Machine Learning, Computer Vision, Natural Language Processing, Konsultasi Proyek AI",
+  canonical: "https://braincore.id/consultation",
+  og: {
+    type: "website",
+    url: "https://braincore.id/consultation",
+    title: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+    description: "Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda.",
+    image: "https://braincore.id/static/images/banner_consultation.webp",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Proyek AI buntu? Bahas dengan Braincore",
+  },
+  twitter: {
+    card: "summary_large_image",
+    url: "https://braincore.id/consultation",
+    title: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+    description: "Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda.",
+    image: "https://braincore.id/static/images/banner_consultation.webp",
+  },
+};
 
-    <title>Konsultan AI untuk Proyek Bisnis &amp; Riset | Braincore.id</title>
-    <link rel="canonical" href="https://braincore.id/consultation" />
-
-    <!-- Favicons -->
-    <link href="/static/images/favicon.png" rel="icon" />
-
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Jost:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
-      rel="stylesheet"
-    />
-
-    <!-- Vendor CSS Files -->
-    <link href="static/vendor/aos/aos.css" rel="stylesheet" />
-    <link
-      href="static/vendor/bootstrap/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="static/vendor/bootstrap-icons/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <link href="static/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
-    <link
-      href="static/vendor/glightbox/css/glightbox.min.css"
-      rel="stylesheet"
-    />
-    <link href="static/vendor/remixicon/remixicon.css" rel="stylesheet" />
-    <link href="static/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
-
-    <!-- Template Main CSS File -->
-    <link href="static/css/about.css" rel="stylesheet" />
-
-    <!-- Meta Robot -->
-    <meta name="robots" content="index, follow" />
-
-    <!-- Meta Keywords -->
-    <meta
-      name="keywords"
-      content="Proyek Data science, Machine Learning, Computer Vision, Natural Language Processing, Konsultasi Proyek AI"
-    />
-
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Konsultan AI untuk Proyek Bisnis &amp; Riset | Braincore.id" />
-    <meta name="description" content="Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda." />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://braincore.id/consultation" />
-    <meta property="og:title" content="Konsultan AI untuk Proyek Bisnis &amp; Riset | Braincore.id" />
-    <meta property="og:description" content="Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda." />
-    <meta
-      property="og:image"
-      content="https://braincore.id/static/images/banner_consultation.webp"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Proyek AI buntu? Bahas dengan Braincore" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://braincore.id/consultation" />
-    <meta name="twitter:title" content="Konsultan AI untuk Proyek Bisnis &amp; Riset | Braincore.id" />
-    <meta name="twitter:description" content="Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda." />
-    <meta name="twitter:image"
-      content="https://braincore.id/static/images/banner_consultation.webp"
-    />
-    <script type="application/ld+json">
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
       {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Apa yang bisa saya konsultasikan dengan Braincore?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Anda bisa membahas proyek kecerdasan buatan dan kebutuhan penerapan AI bersama tim Braincore."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Bagaimana cara memulai konsultasi AI?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Hubungi tim Braincore, ceritakan proyek Anda, lalu atur jadwal konsultasi."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Apa saja pilihan format konsultasinya?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Halaman konsultasi menyediakan pilihan konsultasi lewat chat dan konferensi video."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Apakah Braincore menangani kebutuhan proyek khusus?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ya. Braincore menyediakan opsi Custom Project untuk kebutuhan yang dibahas langsung bersama tim."
-            }
-          }
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
+        "@type": "Question",
+        name: "Apa yang bisa saya konsultasikan dengan Braincore?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Anda bisa membahas proyek kecerdasan buatan dan kebutuhan penerapan AI bersama tim Braincore.",
+        },
+      },
       {
-        "@context": "https://schema.org",
-        "@type": [
-          "Organization",
-          "ProfessionalService"
-        ],
-        "@id": "https://braincore.id/#organization",
-        "name": "Braincore.id",
-        "legalName": "PT. Algonacci Sobat Nusantara",
-        "url": "https://braincore.id/",
-        "logo": "https://braincore.id/static/images/favicon.png",
-        "image": "https://braincore.id/static/images/banner.webp",
-        "description": "Konsultan AI dan jasa machine learning, computer vision, NLP, dan IoT untuk bisnis dan riset di Indonesia.",
-        "telephone": "+6281299851170",
-        "email": "braincore.id@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. Letjen S. Parman No.28, Grogol Petamburan",
-          "addressLocality": "Kota Jakarta Barat",
-          "addressRegion": "DKI Jakarta",
-          "postalCode": "11470",
-          "addressCountry": "ID"
+        "@type": "Question",
+        name: "Bagaimana cara memulai konsultasi AI?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Hubungi tim Braincore, ceritakan proyek Anda, lalu atur jadwal konsultasi.",
         },
-        "areaServed": "ID",
-        "parentOrganization": {
-          "@id": "https://algonetwork.id/#organization"
+      },
+      {
+        "@type": "Question",
+        name: "Apa saja pilihan format konsultasinya?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Halaman konsultasi menyediakan pilihan konsultasi lewat chat dan konferensi video.",
         },
-        "sameAs": [
-          "https://www.instagram.com/braincore.id/",
-          "https://www.linkedin.com/company/braincore-id"
-        ]
-      }
-    </script>
-  </head>
+      },
+      {
+        "@type": "Question",
+        name: "Apakah Braincore menangani kebutuhan proyek khusus?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ya. Braincore menyediakan opsi Custom Project untuk kebutuhan yang dibahas langsung bersama tim.",
+        },
+      },
+    ],
+  },
+];
 
-  <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-WGN3M4N"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+const styles = [
+  "static/vendor/aos/aos.css",
+  "static/vendor/bootstrap/css/bootstrap.min.css",
+  "static/vendor/bootstrap-icons/bootstrap-icons.css",
+  "static/vendor/boxicons/css/boxicons.min.css",
+  "static/vendor/glightbox/css/glightbox.min.css",
+  "static/vendor/remixicon/remixicon.css",
+  "static/vendor/swiper/swiper-bundle.min.css",
+  "static/css/about.css",
+];
+---
 
-    <!-- ======= Header ======= -->
-    <header id="header" class="fixed-top">
-      <div class="container d-flex align-items-center">
-        <a href="/index.html"
-          ><img
-            style="margin-right: 0.75rem; width: 45px"
-            src="static/images/braincore.png" width="3748" height="3752"
-            alt="Braincore"
-        /></a>
-        <div class="logo me-auto"><a href="/">Braincore.id</a></div>
+<Base seo={seo} styles={styles} jsonLd={jsonLd}>
+  <Navbar {...consultationNav} />
 
-        <nav id="navbar" class="navbar">
-          <ul>
-            <li>
-              <a class="nav-link scrollto" href="/#hero">Beranda</a>
-            </li>
-            <li><a class="nav-link" href="/#about">Tentang</a></li>
-            <li><a class="nav-link" href="/#services">Layanan</a></li>
-            <li>
-              <a class="nav-link" href="/#portfolio">Portfolio</a>
-            </li>
-            <li>
-              <a class="nav-link active" href="#">Konsultasi</a>
-            </li>
-            <li><a class="nav-link" href="/#team">Tim</a></li>
-            <li>
-              <a class="nav-link" href="/#achievements">Pencapaian</a>
-            </li>
-            <li><a class="nav-link" href="/publication.html">Publikasi</a></li>
-            <li><a class="nav-link" href="/affiliate.html">Afiliasi</a></li>
-            <li><a class="nav-link" href="#contact">Kontak</a></li>
-          </ul>
-          <i class="bi bi-list mobile-nav-toggle"></i>
-        </nav>
-        <!-- .navbar -->
-      </div>
-    </header>
     <!-- End Header -->
 
     <main id="main">
@@ -567,117 +444,16 @@
     </main>
 
     <!-- ======= Footer ======= -->
-    <footer id="footer">
-      <div class="footer-newsletter">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-lg-6">
-              <h2>Dapatkan Notifikasi Pembaruan</h2>
-              <p>
-                Langganan untuk mendapatkan informasi dan promo menarik dari
-                Braincore!
-              </p>
-              <form action="" method="post" netlify>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Masukkan Alamat Email"
-                /><input type="submit" value="Langganan" />
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-top">
-        <div class="container">
-          <div class="row">
-            <div class="col-lg-3 col-md-6 footer-contact">
-              <h3>Braincore.id</h3>
-              <p>
-                <span>Jl. Letjen S. Parman No.28</span> <br />
-                Grogol Petamburan <br />
-                Kota Jakarta Barat <br />
-                Daerah Khusus Ibukota Jakarta 11470<br /><br />
-                <strong>Phone:</strong> +62 812 9985 1170<br />
-                <strong>Email:</strong> braincore.id@gmail.com<br />
-              </p>
-            </div>
-
-            <div class="col-lg-3 col-md-6 footer-links">
-              <h3>Pintasan</h3>
-              <ul>
-                <li>
-                  <i class="bx bx-chevron-right"></i> <a href="#">Beranda</a>
-                </li>
-                <li>
-                  <i class="bx bx-chevron-right"></i>
-                  <a href="#about">Tentang</a>
-                </li>
-                <li>
-                  <i class="bx bx-chevron-right"></i>
-                  <a href="#services">Layanan</a>
-                </li>
-                <li>
-                  <i class="bx bx-chevron-right"></i> <a href="#team">Tim</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="col-lg-3 col-md-6 footer-links">
-              <h3>Layanan Kami</h3>
-              <ul>
-                <li>
-                  <i class="bx bx-chevron-right"></i>
-                  <a href="#">Data Science</a>
-                </li>
-                <li>
-                  <i class="bx bx-chevron-right"></i>
-                  <a href="#">Machine Learning</a>
-                </li>
-                <li><i class="bx bx-chevron-right"></i> <a href="#">AI</a></li>
-                <li><i class="bx bx-chevron-right"></i> <a href="#">IoT</a></li>
-                <li>
-                  <i class="bx bx-chevron-right"></i> <a href="#">Robotika</a>
-                </li>
-              </ul>
-            </div>
-
-            <div class="col-lg-3 col-md-6 footer-links">
-              <h3>Media Sosial Kami</h3>
-              <p>Kami dapat ditermukan di beberapa platform berikut</p>
-              <div class="social-links mt-3">
-                <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
-                <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
-                <a
-                  href="https://www.instagram.com/braincore.id/"
-                  class="instagram"
-                  ><i class="bx bxl-instagram"></i
-                ></a>
-                <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container footer-bottom clearfix">
-        <div class="copyright">
-          &copy; Copyright 2026 <strong><span>Braincore.id</span></strong
-          >. All Rights Reserved
-        </div>
-      </div>
-    </footer>
-    <!-- End Footer -->
+  <Footer {...consultationFooter} />
+  <!-- End Footer -->
 
     <div id="preloader"></div>
 
     <!-- Vendor JS Files -->
-    <script defer src="static/vendor/aos/aos.js"></script>
+    <script is:inline defer src="static/vendor/aos/aos.js"></script>
 
     <!-- Template Main JS File -->
-    <script defer src="static/js/about.js"></script>
-    <script>
+    <script is:inline defer src="static/js/about.js"></script>
+    <script is:inline>
     </script>
-  </body>
-</html>
+</Base>

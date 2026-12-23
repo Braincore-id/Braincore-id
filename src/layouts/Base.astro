@@ -1,0 +1,51 @@
+---
+import Analytics from "../components/Analytics.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Seo, { type SeoProps } from "../components/Seo.astro";
+import { organization } from "../data/organization";
+
+export type Stylesheet = string | Record<string, string>;
+
+interface Props {
+  seo: SeoProps;
+  jsonLd?: object[];
+  organization?: boolean;
+  styles: Stylesheet[];
+  fonts?: string;
+  viewport?: string;
+  analytics?: "legacy" | "fde" | false;
+  bodyClass?: string;
+}
+
+const {
+  seo,
+  jsonLd = [],
+  organization: withOrganization = true,
+  styles,
+  fonts = "https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Jost:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i",
+  viewport = "width=device-width, initial-scale=1.0",
+  analytics = "legacy",
+  bodyClass,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    {analytics && <Analytics part="head" variant={analytics} />}
+    <meta charset="utf-8" />
+    <meta name="viewport" content={viewport} />
+    <link href="/static/images/favicon.png" rel="icon" />
+    <slot name="preconnect" />
+    <link href={fonts} rel="stylesheet" />
+    {styles.map((style) => (typeof style === "string" ? <link href={style} rel="stylesheet" /> : <link rel="stylesheet" {...style} />))}
+    <Seo {...seo} />
+    {jsonLd.map((data) => <JsonLd data={data} />)}
+    {withOrganization && <JsonLd data={organization} />}
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    {analytics && <Analytics part="body" variant={analytics} />}
+    <slot />
+  </body>
+</html>

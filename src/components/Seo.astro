@@ -1,0 +1,23 @@
+---
+export interface SeoProps {
+  title: string;
+  metaTitle?: string;
+  description?: string;
+  canonical?: string;
+  robots?: string;
+  keywords?: string;
+  og?: Record<string, string>;
+  twitter?: Record<string, string>;
+}
+
+const { title, metaTitle, description, canonical, robots, keywords, og = {}, twitter = {} } = Astro.props as SeoProps;
+---
+
+<title>{title}</title>
+{metaTitle !== undefined && <meta name="title" content={metaTitle} />}
+{description !== undefined && <meta name="description" content={description} />}
+{canonical !== undefined && <link rel="canonical" href={canonical} />}
+{robots !== undefined && <meta name="robots" content={robots} />}
+{keywords !== undefined && <meta name="keywords" content={keywords} />}
+{Object.entries(og).map(([key, value]) => <meta property={`og:${key}`} content={value} />)}
+{Object.entries(twitter).map(([key, value]) => <meta name={`twitter:${key}`} content={value} />)}

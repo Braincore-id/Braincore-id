@@ -1,93 +1,94 @@
-<!DOCTYPE html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Forward Deployed Engineer (FDE) Indonesia | Braincore.id</title>
-    <meta name="description" content="Forward Deployed Engineer Braincore bekerja bersama tim Anda untuk membangun software, mengintegrasikan AI, dan mendampingi rilis. Diskusikan proyek FDE Anda." />
-    <link rel="canonical" href="https://braincore.id/fde" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="id_ID" />
-    <meta property="og:site_name" content="Braincore.id" />
-    <meta property="og:url" content="https://braincore.id/fde" />
-    <meta property="og:title" content="Forward Deployed Engineer (FDE) Indonesia | Braincore.id" />
-    <meta property="og:description" content="Forward Deployed Engineer Braincore bekerja bersama tim Anda untuk membangun software, mengintegrasikan AI, dan mendampingi rilis. Diskusikan proyek FDE Anda." />
-    <meta property="og:image" content="https://braincore.id/static/images/banner.webp" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jasa konsultasi dan pengerjaan proyek AI Braincore" />
-    <meta name="twitter:card" content="summary_large_image" />
+---
+import Base from "../layouts/Base.astro";
+import FdeFooter from "../components/FdeFooter.astro";
+import FdeHeader from "../components/FdeHeader.astro";
+import type { SeoProps } from "../components/Seo.astro";
 
-    <link rel="icon" href="/static/images/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;family=Open+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/static/vendor/bootstrap/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/static/vendor/bootstrap-icons/bootstrap-icons.css" />
-    <link rel="stylesheet" href="/static/css/about.css" />
-    <link rel="stylesheet" href="/static/css/fde.css" />
-    <link rel="stylesheet" href="/static/css/algo-network.css" />
+const seo: SeoProps = {
+  title: "Forward Deployed Engineer (FDE) Indonesia | Braincore.id",
+  description: "Forward Deployed Engineer Braincore bekerja bersama tim Anda untuk membangun software, mengintegrasikan AI, dan mendampingi rilis. Diskusikan proyek FDE Anda.",
+  robots: "index, follow, max-image-preview:large",
+  canonical: "https://braincore.id/fde",
+  og: {
+    type: "website",
+    locale: "id_ID",
+    site_name: "Braincore.id",
+    url: "https://braincore.id/fde",
+    title: "Forward Deployed Engineer (FDE) Indonesia | Braincore.id",
+    description: "Forward Deployed Engineer Braincore bekerja bersama tim Anda untuk membangun software, mengintegrasikan AI, dan mendampingi rilis. Diskusikan proyek FDE Anda.",
+    image: "https://braincore.id/static/images/banner.webp",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Jasa konsultasi dan pengerjaan proyek AI Braincore",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+};
 
-    <script type="application/ld+json">
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@context": "https://schema.org",
-        "@graph": [
+        "@type": "Service",
+        "@id": "https://braincore.id/fde#service",
+        name: "Forward Deployed Engineer (FDE) Braincore",
+        serviceType: ["Forward Deployed Engineer", "Implementasi AI", "Software Engineering"],
+        description: "Forward Deployed Engineer Braincore bekerja bersama tim klien untuk membangun software, mengintegrasikan AI ke alur kerja, dan mendampingi rilis.",
+        url: "https://braincore.id/fde",
+        areaServed: {
+          "@type": "Country",
+          name: "Indonesia",
+        },
+        provider: {
+          "@type": "Organization",
+          "@id": "https://braincore.id/#organization",
+          name: "Braincore.id",
+          url: "https://braincore.id/",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
           {
-            "@type": "Service",
-            "@id": "https://braincore.id/fde#service",
-            "name": "Forward Deployed Engineer (FDE) Braincore",
-            "serviceType": ["Forward Deployed Engineer", "Implementasi AI", "Software Engineering"],
-            "description": "Forward Deployed Engineer Braincore bekerja bersama tim klien untuk membangun software, mengintegrasikan AI ke alur kerja, dan mendampingi rilis.",
-            "url": "https://braincore.id/fde",
-            "areaServed": { "@type": "Country", "name": "Indonesia" },
-            "provider": { "@type": "Organization", "@id": "https://braincore.id/#organization", "name": "Braincore.id", "url": "https://braincore.id/" }
+            "@type": "ListItem",
+            position: 1,
+            name: "Layanan",
+            item: "https://braincore.id/#services",
           },
           {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Layanan", "item": "https://braincore.id/#services" },
-              { "@type": "ListItem", "position": 2, "name": "Forward Deployed Engineer", "item": "https://braincore.id/fde" }
-            ]
-          }
-        ]
-      }
-    </script>
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var firstScript = d.getElementsByTagName(s)[0];
-        var tag = d.createElement(s);
-        tag.async = true;
-        tag.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
-        firstScript.parentNode.insertBefore(tag, firstScript);
-      })(window, document, "script", "dataLayer", "GTM-WGN3M4N");
-    </script>
-    <script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-  </head>
+            "@type": "ListItem",
+            position: 2,
+            name: "Forward Deployed Engineer",
+            item: "https://braincore.id/fde",
+          },
+        ],
+      },
+    ],
+  },
+];
 
-  <body class="fde-page">
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGN3M4N" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
-    <a class="visually-hidden-focusable fde-skip-link" href="#konten">Ke konten utama</a>
+const styles = [
+  "/static/vendor/bootstrap/css/bootstrap.min.css",
+  "/static/vendor/bootstrap-icons/bootstrap-icons.css",
+  "/static/css/about.css",
+  "/static/css/fde.css",
+  "/static/css/algo-network.css",
+];
+---
 
-    <header id="header" class="fde-header sticky-top">
-      <nav class="container fde-nav" aria-label="Navigasi utama">
-        <a class="fde-brand" href="/">
-          <img src="/static/images/braincore.png" width="42" height="42" alt="" />
-          <span>Braincore.id</span>
-        </a>
-        <button class="fde-menu-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#fde-menu" aria-controls="fde-menu" aria-expanded="false" aria-label="Menu navigasi">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
-        <div class="collapse d-lg-flex fde-menu" id="fde-menu">
-          <a href="/#services">Layanan</a>
-          <a href="/#portfolio">Portofolio</a>
-          <a href="/consultation">Konsultasi</a>
-          <a href="/fde" aria-current="page">FDE</a>
-        </div>
-      </nav>
-    </header>
+<Base seo={seo} styles={styles} jsonLd={jsonLd} organization={false} fonts="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" viewport="width=device-width, initial-scale=1" analytics="fde" bodyClass="fde-page">
+  <Fragment slot="preconnect">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </Fragment>
+  <Fragment slot="head">
+    <script is:inline src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  </Fragment>
+  <a class="visually-hidden-focusable fde-skip-link" href="#konten">Ke konten utama</a>
+  <FdeHeader />
+
 
     <main id="konten">
       <section class="fde-hero" aria-labelledby="fde-title">
@@ -273,16 +274,5 @@
         </div>
       </section>
     </main>
-
-    <footer class="fde-footer">
-      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
-        <a href="/">Braincore.id</a>
-        <a class="algo-network-parent" href="https://algonetwork.id/?utm_source=braincore.id&amp;utm_medium=referral&amp;utm_campaign=algo_network&amp;utm_content=fde_footer">
-          <img src="/static/images/algo-network/algo-network-white.svg" width="20" height="20" alt="" loading="lazy" />
-          Bagian dari Algo Network
-        </a>
-        <a href="mailto:braincore.id@gmail.com">braincore.id@gmail.com</a>
-      </div>
-    </footer>
-  </body>
-</html>
+  <FdeFooter />
+</Base>

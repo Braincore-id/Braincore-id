@@ -1,0 +1,399 @@
+---
+import Base from "../layouts/Base.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import { machineLearningFooter } from "../data/footer";
+import { serviceNav } from "../data/navigation";
+import type { SeoProps } from "../components/Seo.astro";
+
+const seo: SeoProps = {
+  title: "Jasa Machine Learning & Data Science | Braincore.id",
+  metaTitle: "Jasa Machine Learning & Data Science | Braincore.id",
+  description: "Jasa pembuatan program dan mentoring proyek machine learning dan data science oleh tim berpengalaman, untuk tugas, riset, hingga proyek bisnis.",
+  robots: "index, follow",
+  keywords: "Proyek Data science, Machine Learning, Computer Vision, Natural Language Processing, Konsultasi Proyek AI",
+  canonical: "https://braincore.id/jasa-machine-learning",
+  og: {
+    type: "website",
+    url: "https://braincore.id/jasa-machine-learning",
+    title: "Jasa Machine Learning & Data Science | Braincore.id",
+    description: "Jasa pembuatan program dan mentoring proyek machine learning dan data science oleh tim berpengalaman, untuk tugas, riset, hingga proyek bisnis.",
+    image: "https://braincore.id/static/images/banner_ml_jasa.webp",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Jasa machine learning dan data science Braincore",
+  },
+  twitter: {
+    card: "summary_large_image",
+    url: "https://braincore.id/jasa-machine-learning",
+    title: "Jasa Machine Learning & Data Science | Braincore.id",
+    description: "Jasa pembuatan program dan mentoring proyek machine learning dan data science oleh tim berpengalaman, untuk tugas, riset, hingga proyek bisnis.",
+    image: "https://braincore.id/static/images/banner_ml_jasa.webp",
+  },
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Apa saja yang ditawarkan dalam jasa machine learning Braincore?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Braincore menawarkan pembuatan model machine learning, deployment, dan pengerjaan proyek khusus.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Apakah Braincore bisa membantu deployment model?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Ya. Deployment tersedia sebagai salah satu opsi layanan di halaman jasa machine learning.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Bagaimana cara memulai proyek machine learning?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Hubungi tim Braincore untuk menjelaskan proyek dan mendiskusikan kebutuhan machine learning Anda.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Bisakah saya mengajukan proyek machine learning dengan kebutuhan khusus?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Bisa. Pilih opsi Custom Project untuk membahas pekerjaan yang sesuai dengan kebutuhan proyek Anda.",
+        },
+      },
+    ],
+  },
+];
+
+const styles = [
+  "static/vendor/aos/aos.css",
+  "static/vendor/bootstrap/css/bootstrap.min.css",
+  "static/vendor/bootstrap-icons/bootstrap-icons.css",
+  "static/vendor/boxicons/css/boxicons.min.css",
+  "static/vendor/glightbox/css/glightbox.min.css",
+  "static/vendor/remixicon/remixicon.css",
+  "static/vendor/swiper/swiper-bundle.min.css",
+  {
+    href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css",
+    integrity: "sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==",
+    crossorigin: "anonymous",
+    referrerpolicy: "no-referrer",
+  },
+  "static/css/about.css",
+];
+---
+
+<Base seo={seo} styles={styles} jsonLd={jsonLd}>
+  <Navbar {...serviceNav} />
+
+    <!-- End Header -->
+
+    <main id="main">
+    <!-- ======= Hero Section ======= -->
+    <section id="hero" class="d-flex align-items-center">
+      <div class="container">
+        <div class="row">
+          <div
+            class="col-lg-6 d-flex flex-column justify-content-center pt-4 pt-lg-0 order-2 order-lg-1"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <h1>Jasa Machine Learning</h1>
+            <p class="lead">Braincore.id menyediakan jasa pengembangan model machine learning dan deployment. Tim Braincore juga menerima proyek machine learning dengan kebutuhan khusus.</p>
+            <h2>
+              Jasa Bantuan Pembuatan Program & Mentoring Proyek Machine Learning
+              dan Data Science
+            </h2>
+            <div class="d-flex justify-content-center justify-content-lg-start">
+              <a href="#about" class="btn-get-started scrollto"
+                >Mulai Cari Tahu</a
+              >
+            </div>
+          </div>
+          <div
+            class="col-lg-6 order-1 order-lg-2 hero-img"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <img
+              src="static/images/machine_learning.png" width="602" height="506"
+              class="img-fluid animated"
+              alt="Konsultasi AI"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Hero -->
+
+    <section id="skills" class="skills">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>Jasa Machine Learning</h2>
+          <p>Serahkan proyek Machine Learning Anda kepada Braincore</p>
+        </div>
+        <div class="row">
+          <div
+            class="col-lg-6 d-flex align-items-center"
+            data-aos="fade-right"
+            data-aos-delay="100"
+          >
+            <img loading="lazy" decoding="async"
+              src="static/images/skills.png" width="1024" height="630"
+              class="img-fluid"
+              alt="Solusi Kecerdasan Buatan"
+            />
+          </div>
+          <div
+            class="col-lg-6 pt-4 pt-lg-0 content"
+            data-aos="fade-left"
+            data-aos-delay="100"
+          >
+            <h3>
+              Sebutkan tugas Anda, kami akan membantu sebagai teman yang selalu
+              siap.
+            </h3>
+            <p>
+              Braincore.id siap mengerjakan proyek Machine Learning Anda.
+              Dikerjakan oleh tim ahli yang berpengalaman, kami menyediakan jasa
+              pengerjaan proyek Machine Learning yang akan membantu Anda.
+              Konsultasikan sekarang dan rasakan manfaat dari Machine Learning
+              untuk pekerjaan Anda
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Skills Section -->
+
+    <!-- ======= Services Section ======= -->
+    <section id="servicess" class="services section-bg">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>Our Workflow</h2>
+          <p>
+            Berikut adalah cara kerja kami dalam membangun solusi untuk Anda
+          </p>
+        </div>
+
+        <div class="row text-center">
+          <div
+            class="col-xl-4 col-md-6 d-flex align-items-stretch mt-5 mt-md-0 py-3"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div class="icon-box">
+              <div class="icon">
+                <i class="far fa-comments text-white fs-1"></i>
+              </div>
+              <h3><a href="">Hubungi Tim Kami</a></h3>
+              <p>
+                Ceritakan proyek Anda dan atur jadwal konsultasi bersama kami
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="col-xl-4 col-md-6 d-flex align-items-stretch mt-5 mt-md-0 py-3"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="icon-box">
+              <div class="icon">
+                <i class="fas fa-database text-white"></i>
+              </div>
+              <h3><a href="">Pengerjaan Model</a></h3>
+              <p>Proses pengerjaan proyek Machine Learning Anda</p>
+            </div>
+          </div>
+
+          <div
+            class="col-xl-4 col-md-6 d-flex align-items-stretch mt-5 mt-xl-0 py-3"
+            data-aos="zoom-in"
+            data-aos-delay="300"
+          >
+            <div class="icon-box">
+              <div class="icon">
+                <i class="fas fa-chalkboard-teacher text-white"></i>
+              </div>
+              <h3><a href="">Konsultasi dan Revisi</a></h3>
+              <p>
+                Sesi konsultasi dan revisi serta penjelasan terkait proyek
+                Machine Learning jika diperlukan
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Services Section -->
+
+    <section id="pricing" class="pricing">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>Pricing</h2>
+          <p>
+            Kami menawarkan jasa Machine Learning dengan harga yang terjangkau
+            dan dijamin termurah di pasaran
+          </p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="box">
+              <h3>Pembuatan Model Machine Learning</h3>
+              <h4><sup>Rp</sup>1.000.000<span>per proyek</span></h4>
+              <ul>
+                <li>
+                  <i class="bx bx-check"></i> Ceritakan kebutuhan proyek Anda
+                </li>
+                <li>
+                  <i class="bx bx-check"></i> Bersama AI Consultant
+                  berpengalaman
+                </li>
+                <li><i class="bx bx-check"></i> Tanya jawab selama 24 jam</li>
+                <li>
+                  <i class="bx bx-check"></i>
+                  <span>Codingan Jupyter Notebook / Google Colab</span>
+                </li>
+                <li>
+                  <i class="bx bx-check"></i>
+                  <span>File Model</span>
+                </li>
+              </ul>
+              <a
+                href="https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin dibuatkan model Machine Learning"
+                class="buy-btn"
+                target="_blank"
+                >Pilih Paket Ini</a
+              >
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 mt-4 mt-lg-0"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="box featured">
+              <h3>Deployment</h3>
+              <h4><sup>Rp</sup>1.500.000<span>per aplikasi</span></h4>
+              <ul>
+                <li><i class="bx bx-check"></i> Bebas Konsultasi</li>
+                <li><i class="bx bx-check"></i> Menggunakan Framework Flask</li>
+                <li>
+                  <i class="bx bx-check"></i> Saran terkait proyek Machine
+                  Learning
+                </li>
+                <li>
+                  <i class="bx bx-check"></i> Best practice mendeploy aplikasi
+                  Machine Learning
+                </li>
+                <li><i class="bx bx-check"></i> Diajarkan cara step-by-step</li>
+                <li>
+                  <i class="bx bx-check"></i> Integrasi dengan server dan custom
+                  domain
+                </li>
+              </ul>
+              <a
+                href="https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal proyek AI saya via Video Conference."
+                class="buy-btn"
+                target="_blank"
+                >Pilih Paket Ini</a
+              >
+            </div>
+          </div>
+
+          <div
+            class="col-lg-4 mt-4 mt-lg-0"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="box">
+              <h3>Custom Project</h3>
+              <h4>
+                <sup><strong>Harga Spesial</strong></sup
+                ><span>hubungi tim kami</span>
+              </h4>
+              <ul>
+                <li><i class="bx bx-check"></i> Rancang bangun sistem AI</li>
+                <li><i class="bx bx-check"></i> Dokumentasi proyek</li>
+                <li>
+                  <i class="bx bx-check"></i> Pembuatan arsitektur aplikasi
+                </li>
+                <li><i class="bx bx-check"></i> Diajarkan cara ngodingnya</li>
+                <li>
+                  <i class="bx bx-check"></i> Pengerjaan deployment ke Cloud
+                </li>
+                <li><i class="bx bx-check"></i> Revisi minor 3x</li>
+              </ul>
+              <a
+                href="https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal custom project AI milik saya."
+                class="buy-btn"
+                target="_blank"
+                >Hubungi Tim Kami</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="row text-center">
+          <h3>Jaminan Harga Termurah</h3>
+          <p>
+            Layanan jasa Machine Learning kami tidak hanya memberikan solusi
+            terbaik untuk pekerjaan dan proyek Anda, tapi juga dengan harga yang
+            terjangkau. Kami dijamin memberikan harga termurah di pasaran, jadi
+            jangan ragu untuk bertanya kepada kami tentang harga jasa Machine
+            Learning kami
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- End Pricing Section -->
+
+    <section id="faq" aria-labelledby="service-faq-title">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="service-faq-title">Pertanyaan umum</h2>
+        </div>
+        <div class="mb-4">
+          <h3 class="h5">Apa saja yang ditawarkan dalam jasa machine learning Braincore?</h3>
+          <p>Braincore menawarkan pembuatan model machine learning, deployment, dan pengerjaan proyek khusus.</p>
+        </div>
+        <div class="mb-4">
+          <h3 class="h5">Apakah Braincore bisa membantu deployment model?</h3>
+          <p>Ya. Deployment tersedia sebagai salah satu opsi layanan di halaman jasa machine learning.</p>
+        </div>
+        <div class="mb-4">
+          <h3 class="h5">Bagaimana cara memulai proyek machine learning?</h3>
+          <p>Hubungi tim Braincore untuk menjelaskan proyek dan mendiskusikan kebutuhan machine learning Anda.</p>
+        </div>
+        <div class="mb-4">
+          <h3 class="h5">Bisakah saya mengajukan proyek machine learning dengan kebutuhan khusus?</h3>
+          <p>Bisa. Pilih opsi Custom Project untuk membahas pekerjaan yang sesuai dengan kebutuhan proyek Anda.</p>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <!-- ======= Footer ======= -->
+  <Footer {...machineLearningFooter} />
+  <!-- End Footer -->
+
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script is:inline defer src="static/vendor/aos/aos.js"></script>
+
+    <!-- Template Main JS File -->
+    <script is:inline defer src="static/js/about.js"></script>
+    <script is:inline>
+    </script>
+</Base>

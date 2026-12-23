@@ -1,0 +1,22 @@
+---
+import type { NavbarProps } from "../data/navigation";
+
+const { id, class: className, logo, brand, items } = Astro.props as NavbarProps;
+const { href: logoHref, linkClass, ...image } = logo;
+const Brand = brand?.tag ?? "p";
+---
+
+<header id={id} class={className}>
+  <div class="container d-flex align-items-center">
+    <a href={logoHref} class={linkClass}><img {...image} width="3748" height="3752" /></a>
+    {brand && <Brand class="logo me-auto"><a href={brand.href}>Braincore.id</a></Brand>}
+    <nav id="navbar" class="navbar">
+      <ul>
+        {items.map((item) => (
+          <li><a class={item.class} href={item.href} target={item.target}>{item.label}</a></li>
+        ))}
+      </ul>
+      <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav>
+  </div>
+</header>
