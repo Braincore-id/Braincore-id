@@ -55,14 +55,14 @@ const info = [
         <h2 class="mt-10 border-t border-navy pt-4 text-lg">Project information</h2>
         <dl class="rule-list mt-2 text-[0.95rem]">
           {info.map((row) => (
-            <div class="grid grid-cols-[8rem_1fr] gap-4 py-3">
+            <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-4 py-3 md:grid-cols-1 md:gap-1 lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-4">
               <dt class="text-brand">{row.label}</dt>
               <dd>{row.value}</dd>
             </div>
           ))}
-          <div class="grid grid-cols-[8rem_1fr] gap-4 py-3">
+          <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-4 py-3 md:grid-cols-1 md:gap-1 lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-4">
             <dt class="text-brand">Project URL</dt>
-            <dd>{project.link.href === "#" ? project.link.label : <a href={project.link.href} target={project.link.target} rel={project.link.target ? "noopener" : undefined} class="link">{project.link.label}</a>}</dd>
+            <dd class="[overflow-wrap:anywhere]">{project.link.href === "#" ? project.link.label : <a href={project.link.href} target={project.link.target} rel={project.link.target ? "noopener" : undefined} class="link">{project.link.label}</a>}</dd>
           </div>
         </dl>
       </div>
