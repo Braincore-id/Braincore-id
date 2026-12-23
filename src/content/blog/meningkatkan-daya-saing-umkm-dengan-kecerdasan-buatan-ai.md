@@ -31,11 +31,9 @@ sitemap:
   priority: "0.8"
 ---
 
-<div class="container">
-<h1 class="card-title">
+<h1>
 Meningkatkan Daya Saing UMKM dengan Kecerdasan Buatan (AI)
 </h1>
-</div>
 
 <ol>
 <p>

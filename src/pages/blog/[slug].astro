@@ -1,10 +1,6 @@
 ---
-import { render } from "astro:content";
-import Footer from "../../components/Footer.astro";
-import Navbar from "../../components/Navbar.astro";
 import Base from "../../layouts/Base.astro";
-import { articleFooter, legacyFooter } from "../../data/footer";
-import { articleNav, legacyArticleNav } from "../../data/navigation";
+import { articleFooter } from "../../data/footer";
 import { formatDate, getArticles, type Article } from "../../lib/blog";
 
 export async function getStaticPaths() {
@@ -12,13 +8,26 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props as { article: Article };
-const { Content } = await render(article);
 const data = article.data;
 const url = `https://braincore.id/blog/${article.id}`;
 const ogImage = `https://braincore.id${data.ogImage.src}`;
 const headline = data.headline ?? data.title;
 const current = data.variant === "current";
 const date = formatDate(data.published);
+
+// Raw <h2> tags in the markdown carry no id, so ids for the table of contents are added here.
+const slugify = (text: string) =>
+  text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const toc: { id: string; text: string }[] = [];
+const html = (article.rendered?.html ?? "").replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (tag, attrs = "", inner: string) => {
+  const text = inner.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const existing = attrs.match(/\sid="([^"]+)"/)?.[1];
+  let id = existing ?? slugify(text);
+  if (!existing) while (toc.some((item) => item.id === id)) id += "-2";
+  toc.push({ id, text });
+  return existing ? tag : `<h2${attrs} id="${id}">${inner}</h2>`;
+});
+const withToc = toc.length >= 3;
 
 const seo = {
   title: data.seoTitle,
@@ -76,51 +85,41 @@ const jsonLd = [
     ],
   },
 ];
-
-const styles = [
-  "/static/vendor/aos/aos.css",
-  "/static/vendor/bootstrap/css/bootstrap.min.css",
-  "/static/vendor/bootstrap-icons/bootstrap-icons.css",
-  "/static/vendor/boxicons/css/boxicons.min.css",
-  "/static/vendor/glightbox/css/glightbox.min.css",
-  "/static/vendor/remixicon/remixicon.css",
-  "/static/vendor/swiper/swiper-bundle.min.css",
-  "/static/css/about.css",
-  ...(data.articleContent ? ["/static/css/blog-article.css"] : []),
-];
 ---
 
-<Base seo={seo} jsonLd={jsonLd} organization={data.organization} styles={styles}>
-  <Navbar {...(current ? articleNav : legacyArticleNav)} />
-
-  <main id="main">
-    <section class="container mt-5">
-      <div class="row">
-        <div class="col-md-12">
-          <article class={data.articleContent ? "card mb-4 article-content" : "card mb-4"}>
-            <div class="row justify-content-center">
-              <div class="col-md-6">
-                <div class="card-img text-center">
-                  <img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt={data.cover.alt} class="img-fluid mb-4 mt-5" />
-                </div>
-              </div>
-            </div>
-            <div class="card-body">
-              {!data.titleInBody && <h1 class="card-title">{data.title}</h1>}
-              <Content />
-            </div>
-            <div class="card-footer text-muted">
-              Dipost {current ? <time datetime={data.published}>{date}</time> : date} oleh
-              <a href={data.author.url} target={data.author.newTab ? "_blank" : undefined}>{data.author.name}</a>
-            </div>
-          </article>
+<Base seo={seo} jsonLd={jsonLd} organization={data.organization} footer={current ? articleFooter : undefined} current="/blog">
+  <article class="pt-10 pb-section md:pt-16">
+    <div class="wrap">
+      <div class:list={["mx-auto", withToc ? "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start lg:gap-x-16 xl:max-w-[64rem]" : "max-w-read"]}>
+        <div class="min-w-0 max-w-read">
+          <p class="text-2xs"><a href="/blog" class="link inline-flex min-h-11 items-center">Blog</a></p>
+          {!data.titleInBody && <h1 class="text-title leading-tight md:text-[2.5rem]">{data.title}</h1>}
+          <img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt={data.cover.alt} fetchpriority="high" class="mt-8 h-auto w-full rounded-sm" />
+          {withToc && (
+            <nav aria-labelledby="toc-mobile" class="mt-8 border-y border-rule py-5 lg:hidden">
+              <h2 id="toc-mobile" class="text-2xs font-medium text-brand">Daftar isi</h2>
+              <ol class="mt-2 space-y-1 text-[0.95rem]">
+                {toc.map((item) => <li><a href={`#${item.id}`} class="inline-flex min-h-11 items-center hover:text-brand hover:underline">{item.text}</a></li>)}
+              </ol>
+            </nav>
+          )}
+          <div class="article mt-10" set:html={html} />
+          <p class="mt-12 border-t border-rule pt-5 text-[0.95rem] text-brand">
+            Dipost {current ? <time datetime={data.published}>{date}</time> : date} oleh
+            <a href={data.author.url} target={data.author.newTab ? "_blank" : undefined} class="link">{data.author.name}</a>
+          </p>
         </div>
+        {withToc && (
+          <aside class="hidden lg:block">
+            <nav aria-labelledby="toc-side" class="sticky top-[calc(var(--spacing-header)+2rem)] mt-14 border-t border-navy pt-4">
+              <h2 id="toc-side" class="text-2xs font-medium text-brand">Daftar isi</h2>
+              <ol class="mt-3 space-y-3 text-[0.9rem] leading-snug">
+                {toc.map((item) => <li><a href={`#${item.id}`} class="hover:text-brand hover:underline">{item.text}</a></li>)}
+              </ol>
+            </nav>
+          </aside>
+        )}
       </div>
-    </section>
-  </main>
-
-  <Footer {...(current ? articleFooter : legacyFooter)} />
-
-  <div id="preloader"></div>
-  <script is:inline defer src="/static/js/about.js"></script>
+    </div>
+  </article>
 </Base>

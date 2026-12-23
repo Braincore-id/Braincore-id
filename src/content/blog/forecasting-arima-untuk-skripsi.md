@@ -33,13 +33,13 @@ Forecasting adalah metode untuk memperkirakan nilai di masa depan berdasarkan da
 
 ARIMA adalah singkatan dari AutoRegressive Integrated Moving Average. Artikel ini memakai contoh data CO2 mingguan yang disertakan paket statsmodels, lalu meresample data tersebut menjadi bulanan untuk menunjukkan alur forecasting dengan ARIMA untuk skripsi. Data ini hanya bahan latihan. Ganti dengan data penelitian Anda setelah memahami urutan pemeriksaan dan evaluasinya.
 
-<h2 class="h4 mt-4">Mengenal orde ARIMA</h2>
+<h2>Mengenal orde ARIMA</h2>
 
 ARIMA(p, d, q) memiliki tiga komponen. p adalah jumlah lag nilai sebelumnya dalam model autoregresif, d adalah jumlah differencing untuk membuat data lebih stasioner, dan q adalah jumlah lag kesalahan perkiraan dalam komponen moving average. Orde musiman dapat ditambahkan bila pola berulang setiap 12 bulan, seperti pada data bulanan. Dalam kode di bawah, seasonal\_order=(1, 1, 1, 12) menandai pola tahunan.
 
 ARIMA mengasumsikan hubungan antarnilai dari waktu ke waktu. Model ini tidak secara otomatis menangkap perubahan kebijakan atau kejadian luar biasa yang tidak tercermin di data historis. Jika data memiliki heteroskedastisitas atau outlier besar, transformasi atau model lain mungkin lebih tepat.
 
-<h2 class="h4 mt-4">Urutan kerja forecasting yang dapat dipertanggungjawabkan</h2>
+<h2>Urutan kerja forecasting yang dapat dipertanggungjawabkan</h2>
 
 1. Tentukan target, frekuensi data, dan horizon ramalan. Ramalan 12 bulan dari data bulanan tidak sama dengan 12 hari dari data harian.
 2. Periksa grafik dan nilai hilang. Jangan mengisi semua nilai hilang tanpa menjelaskan alasannya.
@@ -48,7 +48,7 @@ ARIMA mengasumsikan hubungan antarnilai dari waktu ke waktu. Model ini tidak sec
 5. Periksa residual melalui grafik, autokorelasi, dan uji yang relevan. Residual yang masih berpola menunjukkan model belum menangkap informasi.
 6. Bagi data secara kronologis. Data terakhir menjadi data uji. Hitung MAE, RMSE, dan bandingkan dengan baseline seperti naive musiman.
 
-<h2 class="h4 mt-4">Contoh kode forecasting dengan ARIMA</h2>
+<h2>Contoh kode forecasting dengan ARIMA</h2>
 
 Pasang paket yang diperlukan di lingkungan Python Anda.
 
@@ -108,7 +108,7 @@ Ramalan 3 bulan pertama:
 Freq: MS
 </code></pre>
 
-<h2 class="h4 mt-4">Membaca hasil dan membandingkan baseline</h2>
+<h2>Membaca hasil dan membandingkan baseline</h2>
 
 p-value ADF data latih 0,999 berarti data CO2 bulanan pada periode latih belum stasioner pada bentuk aslinya. Nilai ini konsisten dengan adanya tren naik. Differencing d=1 dan D=1 dipakai agar model bekerja pada perubahan data. Keputusan itu tidak cukup hanya dari satu uji; grafik dan perilaku residual tetap perlu diperiksa.
 
@@ -116,7 +116,7 @@ Pada data uji 24 bulan, MAE 0,33 dan RMSE 0,41. RMSE naive musiman 2,07 dihitung
 
 MAE mudah dibaca karena memiliki satuan yang sama dengan data. RMSE memberi bobot lebih besar pada kesalahan besar. Laporkan keduanya bila relevan dan jelaskan mengapa keduanya dipakai. Jika nilai aktual dekat nol, MAPE dapat meledak sehingga tidak selalu cocok. Tampilkan juga grafik ramalan beserta interval prediksi bila tersedia.
 
-<h2 class="h4 mt-4">Menghindari kesalahan yang sering muncul</h2>
+<h2>Menghindari kesalahan yang sering muncul</h2>
 
 Jangan mengacak data waktu saat membagi latih dan uji. Jika data bulan terakhir masuk ke data latih dan bulan sebelumnya masuk ke uji, model mendapat informasi dari masa depan. Kesalahan ini membuat evaluasi terlalu tinggi dan tidak mewakili penggunaan nyata.
 
@@ -126,7 +126,7 @@ Model pada kode ini sudah merupakan SARIMA dengan orde (1, 1, 1)(1, 1, 1, 12). J
 
 Untuk label kategori yang tidak terikat urutan waktu, baca [contoh klasifikasi Random Forest untuk skripsi](/blog/klasifikasi-random-forest-untuk-skripsi). Pilih metode berdasarkan pertanyaan penelitian dan struktur data, bukan karena satu model sedang populer.
 
-<h2 class="h4 mt-4">Pendampingan olah data dan metode</h2>
+<h2>Pendampingan olah data dan metode</h2>
 
 Braincore membantu pendampingan olah data dan metode penelitian, termasuk penyusunan evaluasi model forecasting. Kami tidak mengerjakan skripsi atas nama mahasiswa. Jika Anda perlu membahas data penelitian dan rencana analisisnya, gunakan layanan konsultasi Braincore untuk mendiskusikan ruang lingkup pendampingan.
 

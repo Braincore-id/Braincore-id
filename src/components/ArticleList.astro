@@ -5,9 +5,11 @@ interface Props {
   articles: Article[];
   level?: "h2" | "h3";
   compact?: boolean;
+  // The lead image is the page's main image on /blog, so it must not wait for lazy loading.
+  priority?: boolean;
 }
 
-const { articles, level = "h2", compact = false } = Astro.props;
+const { articles, level = "h2", compact = false, priority = false } = Astro.props;
 const [lead, ...rest] = articles;
 const Heading = level;
 const src = (path: string) => (path.startsWith("/") ? path : `/${path}`);
@@ -21,7 +23,7 @@ const first = lead && meta(lead);
 {first && (
   <article class="grid-12 items-center gap-y-6">
     <a href={first.href} class="col-span-4 block overflow-hidden rounded-sm md:col-span-7" tabindex="-1" aria-hidden="true">
-      <img src={src(first.card.image.src)} width={first.card.image.width} height={first.card.image.height} alt="" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
+      <img src={src(first.card.image.src)} width={first.card.image.width} height={first.card.image.height} alt="" loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding="async" class="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
     </a>
     <div class="col-span-4 md:col-span-5">
       <p class="text-2xs text-brand">

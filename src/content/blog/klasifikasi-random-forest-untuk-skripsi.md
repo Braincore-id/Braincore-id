@@ -33,13 +33,13 @@ Klasifikasi adalah metode machine learning untuk menempatkan data ke dalam kelas
 
 Artikel ini menunjukkan contoh kerja klasifikasi dengan Random Forest untuk skripsi memakai Python. Data yang dipakai adalah data bawaan scikit-learn, bukan data penelitian Anda. Alurnya dapat diganti dengan dataset sendiri setelah Anda memahami arti setiap langkah.
 
-<h2 class="h4 mt-4">Cara kerja Random Forest</h2>
+<h2>Cara kerja Random Forest</h2>
 
 Random Forest membangun banyak pohon keputusan. Setiap pohon dilatih pada sampel bootstrap, yaitu sampel acak dengan pengembalian dari data latih. Saat membagi simpul, pohon hanya mempertimbangkan sebagian fitur acak. Untuk klasifikasi, hasil akhir ditentukan melalui voting mayoritas dari pohon-pohon tersebut.
 
 Karena setiap pohon melihat sampel dan fitur yang sedikit berbeda, kesalahan satu pohon dapat diredam oleh pohon lain. Random Forest biasanya tidak memerlukan penskalaan fitur. Praproses tetap diperlukan: nilai hilang, kategori, duplikat, dan fitur yang tidak relevan perlu diperiksa sebelum model dilatih.
 
-<h2 class="h4 mt-4">Kapan metode ini cocok untuk skripsi?</h2>
+<h2>Kapan metode ini cocok untuk skripsi?</h2>
 
 Pilih Random Forest jika label terdefinisi jelas, data tersedia dalam bentuk tabel, dan hubungan antara fitur dan kelas mungkin tidak linear. Model ini juga berguna ketika Anda perlu memahami fitur mana yang paling berkontribusi melalui feature importance. Feature importance bukan bukti kausalitas, jadi tafsirkan sebagai petunjuk, bukan sebab.
 
@@ -47,13 +47,13 @@ Jika tujuan penelitian menuntut interpretasi koefisien atau arah pengaruh, regre
 
 Untuk data deret waktu yang pertanyaannya memperkirakan nilai mendatang, forecasting lebih tepat. Anda dapat membaca [contoh forecasting dengan ARIMA untuk skripsi](/blog/forecasting-arima-untuk-skripsi) setelah menyelesaikan contoh klasifikasi ini.
 
-<h2 class="h4 mt-4">Menyiapkan data tanpa bocor ke data uji</h2>
+<h2>Menyiapkan data tanpa bocor ke data uji</h2>
 
 Pisahkan data latih dan data uji sebelum melakukan pemilihan fitur, imputasi, atau penanganan ketidakseimbangan kelas. Jika langkah tersebut dihitung dari seluruh data, informasi dari data uji masuk ke pelatihan dan skor evaluasi menjadi terlalu optimistis. Keadaan itu disebut data leakage.
 
 Gunakan pembagian berstrata agar proporsi kelas pada data latih dan uji tetap mirip. Pada contoh ini pembagian dilakukan 80 persen latih dan 20 persen uji dengan random\_state tetap. Random\_state membuat hasil dapat direproduksi. Proporsi tersebut bukan aturan mutlak; pada data kecil, cross-validation dapat memberi gambaran yang lebih stabil.
 
-<h2 class="h4 mt-4">Contoh kode klasifikasi Random Forest</h2>
+<h2>Contoh kode klasifikasi Random Forest</h2>
 
 Pasang scikit-learn terlebih dahulu di lingkungan Python Anda.
 
@@ -125,7 +125,7 @@ Confusion matrix:
  [ 4 68]]
 </code></pre>
 
-<h2 class="h4 mt-4">Cara membaca hasil evaluasi</h2>
+<h2>Cara membaca hasil evaluasi</h2>
 
 F1 makro pada cross-validation memberi rata-rata keseimbangan presisi dan recall untuk setiap kelas. Nilai 0,958 dengan simpangan 0,016 menunjukkan performa yang cukup konsisten pada lima lipatan data latih contoh. Data uji kemudian dipakai sekali untuk mengukur akurasi akhir 0,947.
 
@@ -135,13 +135,13 @@ Angka tersebut berlaku untuk data dan pembagian contoh di atas. Jangan menjadika
 
 Perhatikan jenis kesalahan yang lebih merugikan penelitian Anda. Akurasi tinggi dapat menutupi recall rendah pada kelas minoritas. Laporkan presisi, recall, F1, dan confusion matrix agar pembaca dapat menilai model secara utuh. Bandingkan juga dengan baseline, misalnya model yang selalu memprediksi kelas mayoritas, agar skor model memiliki pembanding yang bermakna.
 
-<h2 class="h4 mt-4">Menyusun metode untuk bab 3</h2>
+<h2>Menyusun metode untuk bab 3</h2>
 
 Bagian metode sebaiknya menjelaskan sumber data, definisi label, jumlah sampel per kelas, fitur, praproses, pembagian data, hyperparameter, dan metrik evaluasi. Sebutkan alasan memilih Random Forest dan cantumkan versi pustaka yang dipakai. Nilai n\_estimators=200, class\_weight="balanced", dan random\_state=42 adalah keputusan yang harus dijelaskan, bukan sekadar disalin.
 
 Jika Anda memilih SVM sebagai pembanding, ingat bahwa SVM berbasis jarak sehingga fitur numerik biasanya perlu distandardisasi. Scaling harus dipasang di dalam pipeline agar dihitung hanya dari data latih pada setiap lipatan. Laporkan hasil kedua model dengan skema validasi yang sama. Keterbatasan data, ketidakseimbangan kelas, dan risiko bias juga perlu dibahas di bab pembahasan.
 
-<h2 class="h4 mt-4">Pendampingan olah data dan metode</h2>
+<h2>Pendampingan olah data dan metode</h2>
 
 Braincore menyediakan pendampingan olah data dan metode untuk penelitian, termasuk membantu memeriksa rancangan evaluasi dan menjalankan analisis pada data penelitian Anda. Kami tidak mengerjakan skripsi atas nama mahasiswa. Jika Anda membutuhkan bantuan membaca hasil, menyusun rancangan evaluasi, atau menjalankan analisis data sendiri, diskusikan kebutuhannya melalui konsultasi Braincore.
 

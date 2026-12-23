@@ -31,11 +31,11 @@ sitemap:
   priority: "0.8"
 ---
 
-<h2 class="h4 mt-4">Pengantar</h2>
+<h2>Pengantar</h2>
 
 Perkembangan teknologi saat ini terus berinovasi dan menghasilkan berbagai penemuan baru yang memberikan berbagai kemudahan dalam kehidupan kita. Salah satu teknologi yang perlahan mulai diterapkan adalah Computer Vision. Teknologi ini membantu manusia dalam mengenali objek, memproses gambar, dan menginterpretasi data lainnya. Kemajuan dalam bidang komputasi dan teknologi ini sangat berpotensi untuk diaplikasikan pada dunia transportasi, yaitu menciptakan kendaraan otonom. Kendaraan otonom adalah kendaraan yang sepenuhnya dilengkapi oleh teknologi yang memungkinkan kendaraan dapat beroperasi secara mandiri tanpa pengawasan manusia.
 
-<h2 class="h4 mt-4">Fitur Computer Vision pada Kendaraan Otonom</h2>
+<h2>Fitur Computer Vision pada Kendaraan Otonom</h2>
 
 Dengan penerapan Computer Vision dalam kendaraan otonom, visi masa depan transportasi yang semakin canggih dan aman dapat terwujud. Berbagai fitur canggih yang dibawa oleh Computer Vision dapat membantu kendaraan otonom dalam mengenali jalanan, menghindari rintangan, dan memprediksi situasi di sekitarnya.
 
@@ -43,6 +43,6 @@ Dengan penerapan Computer Vision dalam kendaraan otonom, visi masa depan transpo
 - <strong>Objek dan Jarak Deteksi:</strong> Selain itu, Computer Vision juga dapat digunakan untuk mendeteksi jarak dan kecepatan kendaraan di depan, sehingga dapat memberikan peringatan jika terjadi potensi tabrakan. Fitur ini sangat membantu dalam menghindari kecelakaan yang disebabkan oleh kesalahan pengemudi.
 - <strong>Monitoring Penumpang dan Keadaan Sekitar:</strong> Pemanfaatan Computer Vision dalam kendaraan otonom juga dapat membantu pengemudi untuk memantau keadaan di dalam maupun di luar kendaraan. Misalnya, jika ada penumpang yang mengalami kecelakaan atau sakit, kendaraan dapat secara otomatis menghubungi layanan darurat dan memberikan informasi tentang lokasi dan keadaan penumpang.
 
-<h2 class="h4 mt-4">Kesimpulan</h2>
+<h2>Kesimpulan</h2>
 
 Dengan penerapan Computer Vision dalam kendaraan otonom, visi masa depan transportasi yang lebih aman, efisien, dan nyaman dapat terwujud. Namun, tentunya masih diperlukan regulasi yang ketat dan pengembangan teknologi yang terus berkembang untuk mencapai tujuan tersebut. Jika Anda ingin menjadi bagian dari revolusi transportasi masa depan, [Braincore.id](https://braincore.id) dapat menjadi mitra pengembang teknologi AI Anda. Mari berkolaborasi untuk menciptakan solusi mobilitas cerdas yang aman dan efisien. Jangan ragu untuk <a href="https://braincore.id/consultation" target="_blank">berkonsultasi</a> dengan tim ahli kami untuk mewujudkan visi Anda.

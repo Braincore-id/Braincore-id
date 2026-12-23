@@ -32,13 +32,13 @@ Forward Deployed Engineer adalah peran engineer yang bekerja dekat dengan tim pe
 
 Di Braincore, layanan Forward Deployed Engineer (FDE) mencakup pekerjaan tersebut untuk proyek AI dan software engineering. Cakupan layanannya dijelaskan di [halaman Forward Deployed Engineer Braincore](/fde). Artikel ini membahas arti peran tersebut dan hal yang perlu disiapkan sebelum tim memulai proyek.
 
-<h2 class="h4 mt-4">Apa arti Forward Deployed Engineer?</h2>
+<h2>Apa arti Forward Deployed Engineer?</h2>
 
 Forward Deployed Engineer adalah istilah yang dipakai perusahaan untuk engineer yang ditempatkan bersama pengguna atau tim klien selama proyek berjalan. Penekanannya ada pada kedekatan dengan masalah nyata dan tanggung jawab untuk membuat solusi dapat dipakai. Susunan tugas dapat berbeda di setiap perusahaan. Ada yang lebih banyak menulis aplikasi, ada pula yang lebih banyak mengurus data dan integrasi.
 
 Peran ini menggabungkan kemampuan teknis dengan kerja lapangan. Engineer perlu cukup paham sistem agar dapat mengambil keputusan teknis, dan cukup dekat dengan pengguna agar tahu bagian mana yang menghambat pekerjaan. Karena itu, FDE sering menjadi penghubung antara kebutuhan operasional dan keputusan tentang arsitektur, data, serta model.
 
-<h2 class="h4 mt-4">Tugas Forward Deployed Engineer</h2>
+<h2>Tugas Forward Deployed Engineer</h2>
 
 Tugasnya bergantung pada proyek, tetapi beberapa pekerjaan sering muncul.
 
@@ -50,13 +50,13 @@ Tugasnya bergantung pada proyek, tetapi beberapa pekerjaan sering muncul.
 
 Pada proyek yang lebih kecil, satu engineer dapat mengerjakan sebagian besar langkah tersebut. Pada proyek yang lebih besar, FDE bekerja bersama software engineer, analis data, atau pemilik produk. Pembagian kerja perlu disepakati sejak awal agar tanggung jawab tidak saling menunggu.
 
-<h2 class="h4 mt-4">Keahlian yang dibutuhkan</h2>
+<h2>Keahlian yang dibutuhkan</h2>
 
 Kemampuan software engineering tetap menjadi inti. Engineer perlu membaca kode yang sudah ada, merancang perubahan kecil yang aman, memahami API dan basis data, serta mengetahui cara aplikasi dijalankan. Untuk proyek AI, pengetahuan tentang evaluasi model, kualitas data, dan risiko keluaran yang keliru ikut diperlukan.
 
 Di luar kemampuan teknis, FDE perlu bertanya dengan jelas, menjelaskan pilihan dengan bahasa yang dipahami pengguna, dan mencatat keputusan. Kemampuan menguji asumsi juga penting karena permintaan awal sering belum menggambarkan kondisi data atau batasan operasional. Engineer yang hanya menunggu spesifikasi lengkap cenderung melewatkan masalah yang baru terlihat saat pengguna mencoba sistem.
 
-<h2 class="h4 mt-4">Bedanya dengan software engineer dan konsultan</h2>
+<h2>Bedanya dengan software engineer dan konsultan</h2>
 
 Software engineer umumnya bekerja pada komponen atau produk dengan tim yang sudah berada di dalam organisasi. FDE membawa kemampuan serupa ke konteks pengguna dan ikut menangani ketidakpastian tentang masalah, data, serta cara penerimaan solusi. Dalam banyak proyek, seorang FDE tetap menulis kode seperti software engineer.
 
@@ -64,7 +64,7 @@ Konsultan membantu organisasi membaca masalah, memilih pendekatan, dan menyusun 
 
 Peran FDE juga dapat tumpang tindih dengan product engineer atau konsultan teknis. Yang membedakan adalah penekanan pada tanggung jawab membangun bersama tim hingga solusi dapat dipakai.
 
-<h2 class="h4 mt-4">Kapan tim membutuhkan FDE?</h2>
+<h2>Kapan tim membutuhkan FDE?</h2>
 
 Tim dapat mempertimbangkan FDE ketika beberapa kondisi berikut muncul.
 
@@ -75,7 +75,7 @@ Tim dapat mempertimbangkan FDE ketika beberapa kondisi berikut muncul.
 
 Sebelum memulai, siapkan contoh alur kerja, akses ke data atau sistem yang relevan, dan satu orang yang dapat mengambil keputusan. Ruang lingkup lebih mudah disusun setelah kebutuhan serta batasan teknis terlihat. Tentukan juga bagaimana keberhasilan akan diukur, misalnya waktu yang dihemat, jumlah langkah manual yang berkurang, atau tingkat kesalahan yang dapat diperiksa.
 
-<h2 class="h4 mt-4">Cara Braincore bekerja bersama tim Anda</h2>
+<h2>Cara Braincore bekerja bersama tim Anda</h2>
 
 Braincore menjalankan proyek FDE dalam empat tahap: memilih prioritas, membangun versi awal, menguji dan merilis, lalu melakukan serah terima. Tahap pertama memetakan alur kerja dan sistem yang terlibat. Tahap berikutnya menghasilkan bagian yang paling berguna dan menghubungkannya ke data atau aplikasi yang relevan. Pengujian dilakukan bersama pengguna sebelum rilis, dan serah terima mencakup dokumentasi cara menjalankan serta merawat sistem.
 

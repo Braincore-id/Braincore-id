@@ -31,15 +31,15 @@ sitemap:
   priority: "0.8"
 ---
 
-<h2 class="h4 mt-4">Pengantar</h2>
+<h2>Pengantar</h2>
 
 Kecerdasan visual adalah salah satu jenis kecerdasan yang memungkinkan manusia untuk memproses dan memahami informasi melalui penglihatan. Hal ini telah banyak dimanfaatkan dalam berbagai industri, termasuk di industri manufaktur. Dengan perkembangan teknologi, kecerdasan visual kini dapat dimanfaatkan secara lebih luas dan efisien melalui penggunaan computer vision. Bagaimana computer vision mengubah proses produksi dalam industri manufaktur? Yuk, simak ulasan berikut ini.
 
-<h2 class="h4 mt-4">Pengertian Kecerdasan Visual dan Computer Vision</h2>
+<h2>Pengertian Kecerdasan Visual dan Computer Vision</h2>
 
 Sebelum membahas lebih jauh mengenai bagaimana computer vision mengubah proses produksi di industri manufaktur, perlu kita pahami terlebih dahulu pengertian dari kedua hal tersebut. Kecerdasan visual adalah kemampuan untuk memproses dan memahami informasi melalui penglihatan. Sedangkan computer vision merupakan teknologi yang memungkinkan komputer untuk memproses, menganalisis, dan memahami visual dari dunia nyata. Dengan demikian, computer vision dapat diterapkan dalam industri manufaktur untuk membantu proses produksi.
 
-<h2 class="h4 mt-4">Manfaat Computer Vision dalam Proses Produksi</h2>
+<h2>Manfaat Computer Vision dalam Proses Produksi</h2>
 
 Penggunaan computer vision dalam industri manufaktur dapat memberikan berbagai manfaat, antara lain:
 
@@ -48,7 +48,7 @@ Penggunaan computer vision dalam industri manufaktur dapat memberikan berbagai m
 - <strong>Pemantauan Proses Produksi:</strong> Dengan adanya computer vision, proses produksi dapat dipantau secara real-time dan dapat memberikan informasi yang berguna untuk meningkatkan efisiensi produksi.
 - <strong>Deteksi Kesalahan:</strong> Computer vision dapat digunakan untuk mendeteksi kesalahan dalam proses produksi, sehingga dapat mengurangi risiko kesalahan pada produk akhir.
 
-<h2 class="h4 mt-4">Contoh Penerapan Computer Vision dalam Manufaktur</h2>
+<h2>Contoh Penerapan Computer Vision dalam Manufaktur</h2>
 
 Berikut ini adalah beberapa contoh penerapan computer vision dalam industri manufaktur:
 
@@ -56,6 +56,6 @@ Berikut ini adalah beberapa contoh penerapan computer vision dalam industri manu
 - <strong>Pendeteksian Cacat pada Produk:</strong> Dengan menggunakan computer vision, cacat pada produk dapat terdeteksi secara otomatis dan dapat mencegah produk yang cacat untuk dipasarkan.
 - <strong>Pemantauan Jalur Produksi:</strong> Dengan adanya computer vision, jalur produksi dapat dipantau secara real-time dan dapat memberikan informasi untuk meningkatkan efisiensi dan efektivitas produksi.
 
-<h2 class="h4 mt-4">Kesimpulan</h2>
+<h2>Kesimpulan</h2>
 
 Dapat disimpulkan bahwa kecerdasan visual dalam manufaktur memegang peranan yang penting dalam proses produksi. Dengan adanya computer vision, proses produksi dapat menjadi lebih efisien, akurat, dan terkontrol. Jika Anda ingin mentransformasi bisnis manufaktur Anda dengan teknologi Computer Vision yang canggih, [Braincore.id](https://braincore.id) adalah mitra yang tepat. Tim ahli kami siap membantu Anda merancang solusi otomatisasi yang efektif sesuai kebutuhan spesifik perusahaan Anda. Jangan tunda lagi, segera lakukan <a href="https://braincore.id/consultation" target="_blank">konsultasi</a> bersama kami untuk mewujudkan masa depan industri manufaktur yang lebih produktif.

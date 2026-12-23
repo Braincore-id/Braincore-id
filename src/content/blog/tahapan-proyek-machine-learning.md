@@ -33,7 +33,7 @@ Ambil contoh distributor yang ingin memperkirakan kebutuhan barang di cabang. Ti
 
 Selain waktu untuk membuat model, ada waktu yang perlu ditunggu sampai hasil penjualan benar-benar tercatat. Memahami perbedaan ini membantu pemilik proyek membaca jadwal yang diajukan pengembang.
 
-<h2 class="h4 mt-4">Tentukan keputusan yang ingin dibantu</h2>
+<h2>Tentukan keputusan yang ingin dibantu</h2>
 
 Mulailah pertemuan dengan memperlihatkan cara tim membuat pesanan sekarang. Tunjukkan informasi yang tersedia sebelum rapat, siapa yang memilih jumlah barang, dan kapan keputusan tidak bisa lagi diubah. Tanyakan apa yang paling menyulitkan pembeli ketika membuat perkiraan.
 
@@ -41,7 +41,7 @@ Mungkin beberapa barang terlalu sering habis menjelang akhir pekan. Mungkin juga
 
 Hasil tahap ini sebaiknya berupa uraian tugas yang bisa diperiksa bersama. Sebagai contoh, tim ingin melihat perkiraan kebutuhan setiap produk di satu cabang sebelum rapat Jumat, lengkap dengan penanda barang yang perlu diperiksa manual. Ruang lingkup seperti itu memudahkan pengembang menentukan catatan apa saja yang perlu tersedia.
 
-<h2 class="h4 mt-4">Periksa data dengan mencoba mengulang satu keputusan lama</h2>
+<h2>Periksa data dengan mencoba mengulang satu keputusan lama</h2>
 
 Pilih rapat pemesanan yang pernah berlangsung. Minta tim mengumpulkan catatan yang benar-benar tersedia menjelang rapat tersebut. Kemudian bandingkan dengan isi laporan yang bisa diunduh hari ini untuk tanggal yang sama.
 
@@ -58,7 +58,7 @@ Waktu yang diperlukan tahap ini bisa diperkirakan setelah pemilik data menjawab 
 
 Jika ada catatan yang perlu dicari kembali, masukkan pekerjaan itu ke jadwal beserta penanggung jawabnya. Tim pembuat model tidak selalu dapat menyelesaikannya sendiri.
 
-<h2 class="h4 mt-4">Bandingkan model dengan cara kerja yang berlaku</h2>
+<h2>Bandingkan model dengan cara kerja yang berlaku</h2>
 
 Sebelum melatih model, tulis bagaimana pembeli biasanya memperkirakan kebutuhan. Ia mungkin mengambil jumlah penjualan pada periode sebelumnya lalu menyesuaikannya untuk promosi yang sudah dijadwalkan. Gunakan cara tersebut sebagai pembanding.
 
@@ -68,7 +68,7 @@ Perhatikan contoh ketika model dan pembeli memberi saran berbeda. Jika model men
 
 Bila tim bisnis ingin memahami istilah yang digunakan saat evaluasi, artikel mengenai [prediksi dan peramalan dengan machine learning](/blog/prediksi-dan-peramalan-bisnis-dengan-machine-learning) bisa menjadi bahan awal sebelum meninjau contoh hasil.
 
-<h2 class="h4 mt-4">Hitung waktu menunggu bukti</h2>
+<h2>Hitung waktu menunggu bukti</h2>
 
 Misalkan tim sepakat menjalankan model berdampingan dengan cara lama selama satu siklus pemesanan. Pada hari Jumat, pembeli tetap menentukan pesanan seperti biasa. Tim proyek menyimpan prediksi pada waktu yang sama agar dapat diperiksa kemudian.
 
@@ -78,7 +78,7 @@ Inilah salah satu alasan untuk meminta jadwal yang memisahkan waktu pengerjaan d
 
 Tanyakan juga kepada pemilik proyek apakah satu siklus cukup untuk mengambil keputusan. Apabila perusahaan ingin memeriksa perilaku model ketika ada promosi, jadwal uji perlu memasukkan periode yang relevan atau memanfaatkan riwayat promosi yang dapat dipercaya.
 
-<h2 class="h4 mt-4">Bedakan penyerahan model dan penerapan di perusahaan</h2>
+<h2>Bedakan penyerahan model dan penerapan di perusahaan</h2>
 
 Model yang bisa dijalankan oleh analis masih memerlukan beberapa langkah agar hasilnya sampai ke meja pembeli. Perlu ada cara mendapatkan data terbaru, menjalankan perhitungan sebelum rapat, dan menampilkan hasil dalam format yang dipahami pengguna.
 
@@ -86,7 +86,7 @@ Tentukan apa yang harus terjadi bila data belum lengkap. Sebagai contoh, pembeli
 
 Braincore mencantumkan pembuatan model, deployment, dan kebutuhan proyek khusus pada halaman [jasa machine learning](/jasa-machine-learning). Saat meminta penawaran, jelaskan bentuk hasil yang Anda butuhkan. Jika tim ingin menerima laporan berkala, bahas siapa yang menyiapkan proses tersebut dan siapa yang menangani perubahan format data sesudah serah terima.
 
-<h2 class="h4 mt-4">Minta jadwal yang bisa diperbarui berdasarkan temuan</h2>
+<h2>Minta jadwal yang bisa diperbarui berdasarkan temuan</h2>
 
 Bawa contoh laporan yang telah disamarkan, tanggal rapat pemesanan, dan keterangan kapan hasil penjualan dianggap lengkap ke [konsultasi proyek AI](/consultation). Mintalah calon penyedia menuliskan untuk setiap tahap apa yang dapat mulai dikerjakan, apa yang masih ditunggu, dan bukti apa yang menandakan tahap selesai.
 

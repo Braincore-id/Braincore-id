@@ -33,7 +33,7 @@ Misalnya, pengelola toko peralatan rumah tangga melihat banyak pesan pelanggan b
 
 Pertemuan awal bisa dimulai dengan membaca satu pesan yang sulit ditangani. Dari cara kandidat membedah pesan tersebut, Anda bisa menilai bagaimana ia mendengarkan staf, menguji dugaan, dan menyampaikan batas kemampuan usulannya.
 
-<h2 class="h4 mt-4">Siapkan contoh yang membuat staf ragu</h2>
+<h2>Siapkan contoh yang membuat staf ragu</h2>
 
 Minta supervisor memilih beberapa percakapan yang sudah disamarkan. Sertakan contoh sederhana, contoh yang pernah salah diarahkan, dan contoh yang sampai sekarang masih membuat dua petugas berbeda pendapat.
 
@@ -47,7 +47,7 @@ Tanyakan kepada calon konsultan bagaimana ia akan menentukan jawaban yang diangg
 
 Jika aturan internal masih membingungkan staf, menyepakati urutan penanganan keluhan bisa menjadi pekerjaan pertama. Anda sudah memperoleh bahan perbaikan yang berguna dari percakapan awal tersebut.
 
-<h2 class="h4 mt-4">Dengar bagaimana kandidat memeriksa data</h2>
+<h2>Dengar bagaimana kandidat memeriksa data</h2>
 
 Ada perbedaan penting antara nama petugas terakhir yang menutup percakapan dan orang pertama yang seharusnya membantu pelanggan. Pada contoh tadi, petugas pengiriman mungkin menutup pesan setelah alamat dipastikan, padahal pemeriksaan awal harus dilakukan oleh bagian keluhan.
 
@@ -57,7 +57,7 @@ Ajukan juga pertanyaan tentang perubahan cara kerja. Toko mungkin baru memisahka
 
 Siapkan contoh buatan untuk diskusi awal. Jika pembahasan berlanjut ke penggunaan data perusahaan, tentukan bersama pemilik data bagian mana yang diperlukan, siapa yang berwenang memberikannya, dan bagaimana hasil penelaahan akan dicatat.
 
-<h2 class="h4 mt-4">Minta pembanding yang mudah dimengerti</h2>
+<h2>Minta pembanding yang mudah dimengerti</h2>
 
 Ajak kandidat mencoba alternatif sederhana. Misalnya, bagian layanan pelanggan membuat pilihan topik pada formulir awal dan memberi petugas cara untuk mengubah pilihan yang keliru. Kemudian calon konsultan diminta menjelaskan keadaan apa yang masih menyulitkan staf setelah perubahan tersebut.
 
@@ -65,7 +65,7 @@ Bila pelanggan sering menyampaikan beberapa masalah sekaligus dalam satu pesan b
 
 Anda dapat membaca [pengantar tentang kecerdasan buatan](/blog/apa-itu-ai) bersama rekan yang akan hadir di sesi berikutnya. Saat berdiskusi, kembalikan setiap istilah teknis ke pekerjaan staf. Jika kandidat menyebut klasifikasi teks, minta ia memperlihatkan kategori apa yang mungkin disarankan untuk pesan tentang penutup retak tadi.
 
-<h2 class="h4 mt-4">Nilai bukti kerja berdasarkan pertanyaan yang ingin dijawab</h2>
+<h2>Nilai bukti kerja berdasarkan pertanyaan yang ingin dijawab</h2>
 
 Portofolio dan publikasi membantu Anda menilai hal yang berbeda. Contoh penerapan bisa menunjukkan bagaimana hasil disajikan kepada pengguna. Publikasi riset dapat membantu Anda memahami masalah yang diteliti, bahan yang digunakan untuk menguji pendekatan, dan cara penulis membahas hasilnya.
 
@@ -80,7 +80,7 @@ Bila pembahasan beralih ke proyek terdahulu, coba ajukan pertanyaan berikut.
 
 Anda tidak perlu meminta nama pelanggan atau salinan data milik pihak lain. Penjelasan tentang keputusan, keterbatasan, dan cara menguji hasil dapat dibahas menggunakan contoh yang disamarkan.
 
-<h2 class="h4 mt-4">Tetapkan cara menilai percobaan</h2>
+<h2>Tetapkan cara menilai percobaan</h2>
 
 Sepakati siapa yang memeriksa saran AI dan kapan hasilnya dinilai. Untuk toko tadi, supervisor bisa menyiapkan kumpulan pesan yang sudah ditinjau bersama petugas berpengalaman. Sisihkan beberapa pesan untuk pengujian setelah rancangan dibuat.
 
@@ -88,7 +88,7 @@ Catat kesalahan menurut akibatnya bagi pelanggan. Permintaan informasi stok yang
 
 Minta pula contoh tampilan bagi petugas saat sistem belum bisa memberi saran yang meyakinkan. Bisakah petugas membaca pesan asli, memilih penerima sendiri, dan mencatat alasan koreksi? Ajak orang yang bertugas sehari-hari memeriksa rancangan tersebut sebelum menerima usulan penerapan.
 
-<h2 class="h4 mt-4">Pastikan ada keputusan yang bisa diambil setelah konsultasi</h2>
+<h2>Pastikan ada keputusan yang bisa diambil setelah konsultasi</h2>
 
 Sebelum menyepakati pekerjaan, minta calon konsultan merinci hasil yang akan Anda terima. Mungkin perusahaan membutuhkan peta alur kerja dan penilaian kesiapan data terlebih dahulu. Mungkin Anda sudah siap mencoba model dengan contoh pesan yang disepakati. Setiap pilihan memerlukan bentuk serah terima yang berbeda.
 

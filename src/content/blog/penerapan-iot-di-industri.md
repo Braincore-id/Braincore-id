@@ -33,7 +33,7 @@ Bayangkan sebuah tempat pengolahan bahan pangan yang mencatat meter air setiap p
 
 Kebutuhan itu memberi arah yang jelas bagi percobaan pertama. Tim ingin mencocokkan waktu pemakaian air dengan kegiatan di lokasi. Sebelum memilih perangkat, mereka perlu menyepakati cara membaca angka yang akan dikirim.
 
-<h2 class="h4 mt-4">Bedakan angka pada meter dan pemakaian selama kegiatan</h2>
+<h2>Bedakan angka pada meter dan pemakaian selama kegiatan</h2>
 
 Meter yang menunjukkan total pemakaian sejak awal digunakan akan terus membawa nilai dari periode sebelumnya. Untuk mengetahui pemakaian selama proses pencucian, petugas perlu membandingkan pembacaan sebelum dan sesudah kegiatan. Kedua catatan harus berasal dari meter yang sama dan menggunakan satuan yang sama.
 
@@ -41,7 +41,7 @@ Sekarang perhatikan lembar kerja petugas. Apakah yang ditulis merupakan angka pa
 
 Buat contoh catatan yang menyertakan nama titik ukur, waktu pembacaan, nilai yang terlihat, satuan, dan kegiatan di lokasi. Tambahkan ruang untuk mencatat kondisi khusus seperti penggantian meter. Catatan ini akan dipakai untuk membandingkan pembacaan perangkat dengan pengamatan manusia selama percobaan.
 
-<h2 class="h4 mt-4">Tentukan kapan data perlu tersedia</h2>
+<h2>Tentukan kapan data perlu tersedia</h2>
 
 Kepala bagian yang menyusun laporan bulanan mungkin cukup menerima jumlah pemakaian per hari. Petugas yang ingin memeriksa proses pencucian membutuhkan catatan yang lebih rapat di sekitar waktu kegiatan. Tanyakan kapan masing-masing orang membuka laporan dan berapa lama mereka masih bisa mengambil tindakan.
 
@@ -49,7 +49,7 @@ Misalnya, proses pencucian dimulai setelah pekerjaan produksi selesai. Bila wakt
 
 Pilih beberapa kejadian yang ingin dibedakan, lalu minta calon pengembang menjelaskan seberapa sering perangkat perlu membaca dan mengirim data. Bedakan waktu pembacaan dari waktu penerimaan. Sebuah catatan yang baru diterima pagi hari mungkin menggambarkan kegiatan malam sebelumnya.
 
-<h2 class="h4 mt-4">Periksa keadaan di titik pemasangan</h2>
+<h2>Periksa keadaan di titik pemasangan</h2>
 
 Ajak pengembang dan petugas yang bertanggung jawab atas lokasi meninjau meter yang akan dipakai. Tunjukkan jenis meter, letak angka yang dibaca petugas, dan keadaan di sekitarnya saat kegiatan berlangsung. Sertakan keterangan apakah titik tersebut mudah dijangkau untuk pemeriksaan rutin.
 
@@ -63,7 +63,7 @@ Beberapa pertanyaan berikut bisa membantu saat peninjauan.
 
 Minta penjelasan tentang pilihan yang bisa diuji menggunakan fasilitas yang sudah tersedia. Jika usulan memerlukan penggantian meter atau pekerjaan tambahan di lokasi, bahas lingkupnya secara terpisah bersama penanggung jawab fasilitas.
 
-<h2 class="h4 mt-4">Coba jalankan pencatatan berdampingan</h2>
+<h2>Coba jalankan pencatatan berdampingan</h2>
 
 Selama masa uji, biarkan petugas meneruskan cara pencatatan yang biasa digunakan. Pilih waktu pembacaan bersama agar hasil manual dan data yang tampil di layar dapat dibandingkan dengan adil. Catat perbedaan waktu apabila petugas baru sempat membaca meter setelah kegiatan dimulai.
 
@@ -73,7 +73,7 @@ Bila hasil berbeda, telusuri sumber perbedaan sebelum menyimpulkan perangkat ber
 
 Sepakati cara menangani catatan yang kosong. Pada layar pemantauan, periode tanpa kiriman data perlu dapat dibedakan dari periode ketika meter terbaca dan nilainya tetap. Minta pengembang memperagakan kedua keadaan itu saat tim memeriksa hasil uji.
 
-<h2 class="h4 mt-4">Pilih tampilan berdasarkan pertanyaan petugas</h2>
+<h2>Pilih tampilan berdasarkan pertanyaan petugas</h2>
 
 Untuk contoh tempat pengolahan tadi, petugas ingin menandai awal dan akhir pencucian pada rentang waktu yang sama dengan pembacaan meter. Kepala bagian ingin melihat perbandingan beberapa kegiatan serupa. Perancang laporan dapat memakai contoh catatan yang sama untuk memperlihatkan kedua tampilan.
 
@@ -81,7 +81,7 @@ Sebagai bahan diskusi, [Water Meter Dashboard dalam portofolio Braincore](/portf
 
 Untuk melihat contoh bidang lain, [portofolio Braincore](/#portfolio) juga menampilkan perangkat IoT untuk pertanian. Artikel mengenai [pemanfaatan AI dalam pertanian](/blog/ai-dalam-pertanian-meningkatkan-hasil-dan-efisiensi) membahas hubungan antara pengumpulan data dan analisis. Dalam proyek pemantauan air, Anda bisa mulai dengan memeriksa apakah catatan yang tersedia sudah menjawab pertanyaan petugas sebelum membahas analisis tambahan.
 
-<h2 class="h4 mt-4">Rencanakan perawatan sejak percobaan pertama</h2>
+<h2>Rencanakan perawatan sejak percobaan pertama</h2>
 
 Bayangkan petugas yang biasa membaca meter sedang cuti. Minta penggantinya mencari titik ukur yang sesuai, memeriksa kapan data terakhir diterima, dan menjelaskan apa yang perlu dicatat bila angka di lapangan berbeda dari layar. Kesulitan yang ia temui bisa langsung dimasukkan ke petunjuk kerja.
 
