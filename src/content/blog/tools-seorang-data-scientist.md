@@ -32,7 +32,7 @@ sitemap:
   priority: "0.8"
 ---
 
-Data scientist adalah salah satu profesi yang paling diminati saat ini. Profesi ini berfokus pada pengumpulan, pemrosesan, dan analisis data yang memiliki tujuan untuk menghasilkan informasi yang berguna bagi perkembangan sebuah bisnis atau organisasi. Sebagai seorang data scientist, setiap pengambilan keputusan harus didasarkan pada data yang akurat dan dapat dipertanggung jawabkan. Untuk itu, penting bagi seorang data scientist untuk menggunakan tools yang paling tepat agar hasil yang didapatkan juga optimal.
+Data scientist adalah salah satu profesi yang paling diminati saat ini. Profesi ini berfokus pada pengumpulan, pemrosesan, dan analisis data yang memiliki tujuan untuk menghasilkan informasi yang berguna bagi perkembangan sebuah bisnis atau organisasi. Sebagai seorang data scientist, setiap pengambilan keputusan harus didasarkan pada data yang akurat dan dapat dipertanggungjawabkan. Untuk itu, penting bagi seorang data scientist untuk menggunakan tools yang paling tepat agar hasil yang didapatkan juga optimal.
 
 Berikut adalah beberapa tools yang wajib dimiliki oleh seorang data scientist:
 

@@ -76,7 +76,7 @@ const process: Step[] = [
 
 <Base seo={seo} jsonLd={jsonLd} footer={publicationFooter} current="/publication">
   <section id="publication-hero" aria-labelledby="publication-title" class="on-dark relative isolate overflow-hidden bg-navy text-white">
-    <LineArt art={art.narrow} class="block h-[30svh] w-full md:hidden" align="xMidYMin slice" />
+    <LineArt art={art.narrow} class="block h-[30svh] min-h-40 max-h-72 w-full md:hidden" align="xMidYMin slice" />
     <div class="wrap grid-12 md:min-h-[36rem]">
       <div class="col-span-4 flex flex-col justify-end pt-8 pb-14 md:col-span-7 md:py-20">
         <p class="kicker">Braincore Research & Development</p>
@@ -99,8 +99,8 @@ const process: Step[] = [
         <p class="text-2xs text-brand">Research signals</p>
         <h2 id="signals-title" class="mt-1 text-xl">Area riset yang sudah kami publikasikan</h2>
       </div>
-      <p class="col-span-4 flex flex-wrap gap-x-3 gap-y-1 font-serif text-lg md:col-span-7 md:justify-end">
-        {signals.map((signal, i) => <span class:list={[i > 0 && "before:mr-3 before:text-field before:content-['·']"]}>{signal}</span>)}
+      <p class="col-span-4 flex flex-col gap-y-1 font-serif text-lg md:col-span-7 md:items-end lg:flex-row lg:flex-wrap lg:justify-end lg:gap-x-3">
+        {signals.map((signal, i) => <span class:list={[i > 0 && "lg:before:mr-3 lg:before:text-field lg:before:content-['·']"]}>{signal}</span>)}
       </p>
     </div>
   </section>

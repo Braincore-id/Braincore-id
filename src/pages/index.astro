@@ -282,7 +282,7 @@ const [mainShot, secondShot, ...otherShots] = achievements;
               <img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading="lazy" decoding="async" class:list={["w-full object-cover transition-transform duration-300 hover:scale-[1.02]", i === 0 ? "aspect-[16/10]" : "aspect-[4/3]"]} />
             </a>
             <h3 class:list={["mt-2 leading-snug font-medium md:mt-3", i === 0 ? "text-xl" : "text-[0.875rem] md:text-base"]}>
-              {item.source ? <a class="hover:text-brand" href={item.source} target="_blank" rel="noopener">{item.title}</a> : item.title}
+              {item.source ? <a class="-my-3 inline-block py-3 hover:text-brand" href={item.source} target="_blank" rel="noopener">{item.title}</a> : item.title}
             </h3>
             <p class="text-2xs text-brand">{item.category}</p>
           </li>

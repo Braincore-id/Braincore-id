@@ -48,7 +48,7 @@ const first = lead && meta(lead);
     {rest.map((article) => {
       const m = meta(article);
       return (
-        <li class="grid grid-cols-[1fr_5.5rem] gap-x-5 py-6 sm:grid-cols-[9rem_1fr_8rem] sm:gap-x-8">
+        <li class="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-x-5 py-6 sm:grid-cols-[9rem_minmax(0,1fr)_8rem] sm:gap-x-8">
           <p class="col-span-2 text-2xs text-brand sm:col-span-1 sm:pt-1">
             {m.current ? <>Dipost <time datetime={m.published}>{m.date}</time> oleh Braincore.id</> : <>Dipost {m.date} oleh {m.author.name}</>}
           </p>

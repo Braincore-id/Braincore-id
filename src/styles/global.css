@@ -59,6 +59,7 @@
   }
   body {
     @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-navy antialiased;
+    overflow-wrap: break-word;
   }
   h1,
   h2,
@@ -194,6 +195,13 @@
   }
   .article li::marker {
     @apply text-brand;
+  }
+  /* Older articles put paragraphs straight inside lists; keep them apart and let the item read as a subheading. */
+  .article :is(ol, ul) > p {
+    margin-block: 0.6em 1.1em;
+  }
+  .article :is(ol, ul) > p + li {
+    @apply mt-6 font-sans text-lg font-medium;
   }
   .article strong {
     @apply font-semibold;
