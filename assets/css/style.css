@@ -133,6 +133,7 @@ h6 {
 }
 
 #header .logo img {
+  width: auto;
   max-height: 40px;
 }
 
@@ -1037,6 +1038,7 @@ section {
 
 .portfolio-details .portfolio-details-slider img {
   width: 100%;
+  height: auto;
 }
 
 .portfolio-details .portfolio-details-slider .swiper-pagination {

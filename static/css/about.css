@@ -135,6 +135,11 @@ h6 {
   color: #fff;
 }
 
+#header img,
+#header-blog img {
+  height: auto;
+}
+
 #header .logo img {
   max-height: 40px;
 }
@@ -853,6 +858,10 @@ section {
   color: #47b2e4;
   font-size: 36px;
   transition: 0.3s;
+}
+
+.services .icon-box .icon img {
+  height: auto;
 }
 
 .services .icon-box h3 {
