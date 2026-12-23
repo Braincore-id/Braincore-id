@@ -42,9 +42,8 @@ const info = [
       <span aria-hidden="true">/</span>
       <span aria-current="page">Portfolio Details</span>
     </nav>
-    <p class="kicker mt-2">Portfolio Details</p>
 
-    <div class="mt-6 grid-12 gap-y-10 md:mt-8">
+    <div class="mt-4 grid-12 gap-y-10 md:mt-6">
       <div class="col-span-4 space-y-6 md:col-span-8">
         {project.slides.map((slide, i) => (
           <img src={src(slide.src)} width={slide.width} height={slide.height} alt={i === 0 ? project.name : `${project.name}, gambar ${i + 1}`} loading={i === 0 ? undefined : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" class="h-auto w-full rounded-sm" />

@@ -126,7 +126,7 @@
     @apply text-white hover:bg-white hover:text-navy;
   }
   .field {
-    @apply block w-full rounded-sm border border-field bg-white px-3.5 py-2.5 text-base text-navy transition-colors duration-150 hover:border-brand focus-visible:border-navy;
+    @apply block w-full rounded-sm border border-field bg-white px-3.5 py-2.5 text-base text-navy transition-colors duration-150 placeholder:text-[#5f7091] hover:border-brand focus-visible:border-navy;
   }
   .rule-list > * + * {
     @apply border-t border-rule;
@@ -238,7 +238,7 @@
     @apply border-rule;
   }
   .article .article-cta {
-    @apply inline-flex min-h-11 items-center rounded-sm bg-navy px-5 py-2.5 font-sans font-medium text-white no-underline hover:bg-brand;
+    @apply inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-2.5 font-sans font-medium text-navy no-underline hover:bg-sky;
   }
 }
 

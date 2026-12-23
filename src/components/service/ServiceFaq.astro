@@ -13,7 +13,7 @@ const { items } = Astro.props;
       {items.map((item, i) => (
         <details open={i === 0}>
           <summary><h3 class="text-lg">{item.q}</h3></summary>
-          <p class="max-w-prose pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
+          <p class="max-w-[58ch] pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
         </details>
       ))}
     </div>

@@ -88,17 +88,17 @@ const faq = [
           Referensikan ke Braincore dan dapatkan komisi hingga <strong class="font-semibold text-white">15%</strong> dari nilai proyek.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#how-it-works" class="btn">Cara Kerja</a>
-          <a href={"https://api.whatsapp.com/send?phone=6281299851170&text=Halo, saya tertarik join program afiliasi Braincore."} target="_blank" rel="noopener" class="btn-line">Daftar Afiliasi</a>
+          <a href="#how-it-works" class="btn-line">Cara Kerja</a>
+          <a href={"https://api.whatsapp.com/send?phone=6281299851170&text=Halo, saya tertarik join program afiliasi Braincore."} target="_blank" rel="noopener" class="btn">Daftar Afiliasi</a>
         </div>
       </div>
       <figure class="order-first col-span-4 md:order-none md:col-span-6 md:col-start-7">
-        <div class="relative mx-auto w-full max-w-[20rem] md:max-w-[32rem]">
+        <div class="relative mx-auto w-full max-w-[14rem] md:max-w-[32rem]">
           <LineArt art={art.narrow} animate class="block h-auto w-full md:hidden" />
           <LineArt art={art.wide} animate class="hidden h-auto w-full md:block" />
           <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
             <span class="text-2xs text-sky">Komisi</span>
-            <span class="font-serif text-6xl leading-none md:text-8xl">15%</span>
+            <span class="font-serif text-5xl leading-none md:text-8xl">15%</span>
             <span class="mt-2 text-sm text-haze md:text-base">dari nilai proyek</span>
           </div>
         </div>
@@ -169,7 +169,7 @@ const faq = [
         {faq.map((item, i) => (
           <details open={i === 0}>
             <summary><h3 class="text-lg">{item.q}</h3></summary>
-            <p class="max-w-prose pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
+            <p class="max-w-[58ch] pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
           </details>
         ))}
       </div>

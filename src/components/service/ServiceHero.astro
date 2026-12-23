@@ -15,7 +15,7 @@ const { art, title, lead, subtitle, cta, titleId } = Astro.props;
 ---
 
 <section id="hero" aria-labelledby={titleId} class="on-dark relative isolate overflow-hidden bg-navy text-white">
-  <LineArt art={art.narrow} animate class="block h-auto w-full md:hidden" />
+  <LineArt art={art.narrow} animate class="block h-[34svh] max-h-80 w-full md:hidden" align="xMidYMid slice" />
   <div class="wrap grid-12 md:min-h-[38rem] lg:min-h-[42rem]">
     <div class="col-span-4 flex flex-col justify-end pt-2 pb-14 md:col-span-6 md:py-20 lg:col-span-6">
       <h1 id={titleId} class="text-display">{title}</h1>

@@ -25,6 +25,8 @@ EXCEPTIONS = json.loads((ROOT / "scripts/revamp-exceptions.json").read_text())
 # Old CSS/JS libraries and their font/icon files are the only base files allowed to disappear (INV-07).
 REMOVED_PREFIXES = ("static/vendor/", "assets/vendor/", "assets/css/", "assets/js/", "static/css/", "static/js/", "_astro/")
 REMOVED_FILES = {"assets/.DS_Store"}
+# README is published by publishRepoDocs and the brief requires updating it, so it is not a site asset.
+REPO_DOCS = {"README.md"}
 HOME_ANCHORS = ["about", "services", "portfolio", "consultation", "team", "achievements", "media", "faq", "contact"]
 BLOCK = {
     "address", "article", "aside", "blockquote", "br", "dd", "details", "div", "dl", "dt", "figcaption", "figure",
@@ -316,7 +318,7 @@ def check(base_dist, base_ref, dist):
     for rel, path in base_files.items():
         if rel.endswith(".html") and rel not in EXCEPTIONS["verification_files"]:
             continue
-        if rel in ("sitemap.xml",) or rel.startswith(REMOVED_PREFIXES) or rel in REMOVED_FILES:
+        if rel in ("sitemap.xml",) or rel.startswith(REMOVED_PREFIXES) or rel in REMOVED_FILES or rel in REPO_DOCS:
             continue
         target = dist / rel
         checked += 1
