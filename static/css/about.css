@@ -126,8 +126,18 @@ h6 {
   text-transform: uppercase;
 }
 
+#header p.logo,
+#header-blog p.logo {
+  font-family: "Jost", sans-serif;
+}
+
 #header .logo a {
   color: #fff;
+}
+
+#header img,
+#header-blog img {
+  height: auto;
 }
 
 #header .logo img {
@@ -850,13 +860,17 @@ section {
   transition: 0.3s;
 }
 
-.services .icon-box h4 {
+.services .icon-box .icon img {
+  height: auto;
+}
+
+.services .icon-box h3 {
   font-weight: 500;
   margin-bottom: 15px;
   font-size: 24px;
 }
 
-.services .icon-box h4 a {
+.services .icon-box h3 a {
   color: #fff;
   transition: ease-in-out 0.3s;
 }
@@ -871,7 +885,7 @@ section {
   transform: translateY(-10px);
 }
 
-.services .icon-box:hover h4 a {
+.services .icon-box:hover h3 a {
   color: #f0f3f5;
 }
 
@@ -986,7 +1000,7 @@ section {
   padding: 10px 15px;
 }
 
-.portfolio .portfolio-item .portfolio-info h4 {
+.portfolio .portfolio-item .portfolio-info h3 {
   font-size: 18px;
   color: #fff;
   font-weight: 600;
@@ -1122,7 +1136,7 @@ section {
   padding-left: 30px;
 }
 
-.team .member h4 {
+.team .member h3 {
   font-weight: 700;
   margin-bottom: 5px;
   font-size: 20px;
@@ -1424,7 +1438,7 @@ section {
   transition: all 0.3s ease-in-out;
 }
 
-.contact .info h4 {
+.contact .info h3 {
   padding: 0 0 0 60px;
   font-size: 22px;
   font-weight: 600;
@@ -1655,7 +1669,7 @@ section {
   color: #444444;
 }
 
-#footer .footer-newsletter h4 {
+#footer .footer-newsletter h2 {
   font-size: 24px;
   margin: 0 0 20px 0;
   padding: 0;
@@ -1727,7 +1741,7 @@ section {
   color: #5e5e5e;
 }
 
-#footer .footer-top h4 {
+#footer .footer-top h3 {
   font-size: 16px;
   font-weight: bold;
   color: #37517e;
