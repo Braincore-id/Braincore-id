@@ -1061,7 +1061,7 @@ section {
   box-shadow: 0px 0 30px rgba(55, 81, 126, 0.08);
 }
 
-.portfolio-details .portfolio-info h3 {
+.portfolio-details .portfolio-info h2 {
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -1083,7 +1083,7 @@ section {
   padding-top: 30px;
 }
 
-.portfolio-details .portfolio-description h2 {
+.portfolio-details .portfolio-description h1 {
   font-size: 26px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -1606,9 +1606,12 @@ section {
   }
 }
 
-.breadcrumbs h2 {
+.breadcrumbs .breadcrumbs-title {
+  margin-bottom: 0.5rem;
+  font-family: "Jost", sans-serif;
   font-size: 28px;
   font-weight: 600;
+  line-height: 1.2;
   color: #37517e;
 }
 
@@ -1648,7 +1651,7 @@ section {
   color: #444444;
 }
 
-#footer .footer-newsletter h4 {
+#footer .footer-newsletter h2 {
   font-size: 24px;
   margin: 0 0 20px 0;
   padding: 0;
@@ -1720,7 +1723,7 @@ section {
   color: #5e5e5e;
 }
 
-#footer .footer-top h4 {
+#footer .footer-top h3 {
   font-size: 16px;
   font-weight: bold;
   color: #37517e;
