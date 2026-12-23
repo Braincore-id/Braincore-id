@@ -1,0 +1,56 @@
+---
+export interface Plan {
+  name: string;
+  price: { amount?: string; label?: string; unit: string };
+  features: (string | { text: string; excluded: true })[];
+  cta: { label: string; href: string; newTab?: boolean };
+  featured?: boolean;
+}
+
+interface Props {
+  title?: string;
+  text: string;
+  plans: Plan[];
+  guarantee: { title: string; text: string };
+}
+
+const { title = "Pricing", text, plans, guarantee } = Astro.props;
+---
+
+<section id="pricing" aria-labelledby="pricing-title" class="py-section">
+  <div class="wrap">
+    <div class="grid-12 gap-y-3">
+      <h2 id="pricing-title" class="col-span-4 text-title md:col-span-5">{title}</h2>
+      <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">{text}</p>
+    </div>
+    <div class="mt-10 grid border-y border-rule md:mt-14 md:grid-cols-3">
+      {plans.map((plan, i) => (
+        <article class:list={["flex flex-col py-8 md:px-8 md:py-10", i > 0 && "border-t border-rule md:border-t-0 md:border-l", i === 0 && "md:pl-0", i === plans.length - 1 && "md:pr-0"]}>
+          <h3 class="text-xl">{plan.name}</h3>
+          <p class="mt-4 flex min-h-10 flex-wrap items-baseline gap-x-2">
+            {plan.price.amount ? (
+              <span class="font-serif text-4xl leading-none"><span class="mr-0.5 align-top text-base">Rp</span>{plan.price.amount}</span>
+            ) : (
+              <strong class="font-serif text-2xl leading-none font-semibold">{plan.price.label}</strong>
+            )}
+            <span class="text-brand">{plan.price.unit}</span>
+          </p>
+          <ul class="mt-6 grow space-y-2.5 text-[0.95rem] leading-snug">
+            {plan.features.map((feature) =>
+              typeof feature === "string" ? (
+                <li class="flex gap-3"><span class="mt-2.5 h-px w-3 shrink-0 bg-accent" aria-hidden="true" /><span>{feature}</span></li>
+              ) : (
+                <li class="flex gap-3 text-brand"><span class="mt-2.5 h-px w-3 shrink-0 bg-rule" aria-hidden="true" /><span><span class="sr-only">Tidak termasuk: </span><s>{feature.text}</s></span></li>
+              ),
+            )}
+          </ul>
+          <a href={plan.cta.href} target={plan.cta.newTab ? "_blank" : undefined} rel={plan.cta.newTab ? "noopener" : undefined} aria-label={`${plan.cta.label}: ${plan.name}`} class:list={["mt-8 self-start", plan.featured ? "btn" : "btn-line"]}>{plan.cta.label}</a>
+        </article>
+      ))}
+    </div>
+    <div class="mt-12 grid-12 gap-y-3 md:mt-16">
+      <h3 class="col-span-4 text-xl md:col-span-4">{guarantee.title}</h3>
+      <p class="col-span-4 max-w-prose leading-relaxed md:col-span-7 md:col-start-6">{guarantee.text}</p>
+    </div>
+  </div>
+</section>

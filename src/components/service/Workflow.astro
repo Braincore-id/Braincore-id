@@ -1,0 +1,38 @@
+---
+export interface Step {
+  title: string;
+  text: string;
+}
+
+interface Props {
+  id?: string;
+  title?: string;
+  text?: string;
+  steps: Step[];
+  titleId?: string;
+}
+
+const { id = "servicess", title = "Our Workflow", text = "Berikut adalah cara kerja kami dalam membangun solusi untuk Anda", steps, titleId = `${id}-title` } = Astro.props;
+const columns = steps.length % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-4";
+---
+
+<section id={id} aria-labelledby={titleId} class="bg-mist py-section">
+  <div class="wrap">
+    <div class="grid-12 gap-y-3">
+      <h2 id={titleId} class="col-span-4 text-title md:col-span-5">{title}</h2>
+      {text && <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">{text}</p>}
+    </div>
+    <ol class:list={["mt-10 grid gap-x-8 md:mt-14 md:gap-y-14", columns]}>
+      {steps.map((step, i) => (
+        <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-3 pb-8 md:block md:border-t md:border-navy md:pt-5 md:pb-0">
+          <span class="relative z-10 font-serif text-2xl leading-none text-brand md:text-3xl" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          {i < steps.length - 1 && <span class="absolute top-9 bottom-1 left-[0.9rem] w-px bg-rule md:hidden" aria-hidden="true" />}
+          <div class="md:mt-4">
+            <h3 class="text-lg leading-snug"><span class="sr-only">Langkah {i + 1}: </span><Fragment set:html={step.title} /></h3>
+            <p class="mt-2 max-w-xs leading-relaxed text-brand" set:html={step.text} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
