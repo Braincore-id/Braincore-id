@@ -51,6 +51,7 @@ def check(base):
         ("revolta.id", "/"),
         ("bizzagi.com", "/"),
         ("megalogic.id", "/"),
+        ("ironline.id", "/id"),
     ], "home_services")
 
     assert fde.sections[fde.sections.index("diskusi-proyek") + 1] == "fde-related-title", "REF-002"

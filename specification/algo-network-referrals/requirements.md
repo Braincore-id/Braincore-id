@@ -6,7 +6,7 @@ Manfaatkan kunjungan ke Braincore untuk membantu pengunjung menemukan layanan un
 
 ## Aktor dan alur
 
-1. Pengunjung beranda melihat bagian **Jelajahi unit Algo Network** setelah bagian Layanan. Orvix, Omniflow, Revolta, Bizzagi, dan Megalogic masing-masing punya tautan serta penjelasan singkat.
+1. Pengunjung beranda melihat bagian **Jelajahi unit Algo Network** setelah bagian Layanan. Orvix, Omniflow, Revolta, Bizzagi, Megalogic, dan Ironline masing-masing punya tautan serta penjelasan singkat.
 2. Pengunjung `/fde` melihat tautan terkait ke Orvix, Omniflow, dan Revolta setelah bagian **Diskusikan proyek** di akhir halaman.
 3. Kartu menampilkan logo asli masing-masing unit. Pengunjung bisa membuka situs induk dari tautan **Bagian dari Algo Network** beserta ikonnya di footer kedua halaman.
 4. Setiap tautan membawa UTM yang menunjukkan situs sumber dan penempatan sehingga kunjungan rujukan bisa dibedakan.
