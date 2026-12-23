@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "node scripts/serve.mjs dist 8888",
     "check": "astro check",
-    "compare": "python3 scripts/compare_pages.py",
+    "check:revamp": "python3 scripts/check_revamp.py",
     "astro": "astro"
   },
   "dependencies": {

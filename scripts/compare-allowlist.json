@@ -1,8 +1,0 @@
-[
-  {
-    "pages": "*",
-    "facet": "scripts",
-    "removed": [[], ""],
-    "reason": "Empty inline <script></script> at the end of the blog index and older articles was dropped; it ran no code."
-  }
-]

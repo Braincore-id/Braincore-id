@@ -1,6 +1,6 @@
 # Braincore
 
-Kode sumber situs [braincore.id](https://braincore.id). Situs dibuat dengan [Astro](https://astro.build) 7 sebagai situs statis dan di-deploy ke Netlify.
+Kode sumber situs [braincore.id](https://braincore.id). Situs dibuat dengan [Astro](https://astro.build) 7 sebagai situs statis, ditata dengan [Tailwind CSS](https://tailwindcss.com) 4, dan di-deploy ke Netlify.
 
 ![image](https://user-images.githubusercontent.com/86970816/166957766-4d4e7538-6e4b-41ff-aa9a-03582648aa2a.png)
 
@@ -34,14 +34,20 @@ python3 specification/algo-network-referrals/referrals.spec.py http://localhost:
 
 | Lokasi | Isi |
 | --- | --- |
-| `src/layouts/Base.astro` | Kerangka HTML: head, meta SEO, JSON-LD organisasi, Google Tag Manager |
-| `src/components/` | Navbar, footer, header dan footer `/fde`, kartu blog, meta SEO, JSON-LD, tag analitik |
-| `src/data/` | Menu navbar dan footer per varian halaman, data organisasi, portofolio, entri sitemap halaman non-blog |
+| `src/layouts/Base.astro` | Kerangka HTML: head, meta SEO, JSON-LD organisasi, Google Tag Manager, header dan footer bersama |
+| `src/styles/global.css` | Satu-satunya file CSS: token warna, font, ukuran, dan jarak di `@theme`, plus gaya dasar dan isi artikel |
+| `src/components/` | Header, footer, daftar artikel, line art, penampil foto, meta SEO, JSON-LD, tag analitik |
+| `src/components/service/` | Bagian yang dipakai halaman jasa: hero, intro, alur kerja bernomor, harga, FAQ |
+| `src/lib/art.ts`, `src/lib/compositions.ts` | Line art braincore yang dihitung saat build menjadi SVG statis, dan komposisinya per halaman (lebar dan ponsel) |
+| `src/scripts/site.ts` | Satu-satunya JavaScript situs: menu ponsel, menu "Lainnya", penampil foto pencapaian |
+| `src/data/` | Isi beranda, navigasi, footer per halaman, publikasi, portofolio, data organisasi, entri sitemap |
 | `src/pages/` | Halaman. `blog/[slug].astro` dan `portfolio/[slug].astro` membuat halaman dari data |
 | `src/content/blog/` | Artikel blog, satu file Markdown per artikel |
-| `public/` | File statis yang disalin apa adanya: `static/`, `assets/`, `public/` lama, `robots.txt`, `llms.txt`, file verifikasi |
+| `public/` | File statis yang disalin apa adanya: `static/` (gambar, PDF), `public/` lama, `robots.txt`, `llms.txt`, file verifikasi |
 
 URL halaman tetap memakai berkas `.html` (`build.format: "preserve"`), jadi `dist/` punya bentuk yang sama dengan situs HTML statis sebelumnya. Folder `public/public/` adalah folder `public/` lama dan tetap tersaji di `/public/...`.
+
+Font Jost (judul dan antarmuka) dan Source Serif 4 (teks panjang) dipasang dari Fontsource, hanya subset latin dan bobot yang dipakai. Tidak ada CSS atau JavaScript dari CDN.
 
 ## Menambah artikel blog
 
@@ -78,27 +84,30 @@ sitemap:
 
 Paragraf pembuka artikel.
 
-<h2 class="h4 mt-4">Subjudul</h2>
+<h2>Subjudul</h2>
 
 Isi dengan Markdown biasa: **tebal**, *miring*, [tautan](/consultation), daftar `-` atau `1.`.
 ```
 
 - Simpan gambar di `public/static/images/blog/`.
-- `variant: "current"` memakai navbar, footer, kartu, dan baris "Dipost" gaya artikel terbaru (penulis Braincore.id). Tanpa field ini artikel memakai gaya lama dan butuh `author: { name, url, newTab }`.
-- Subjudul ditulis sebagai HTML `<h2 class="h4 mt-4">` agar tampil sama dengan artikel lain. HTML lain, misalnya blok kode `<pre class="article-code">`, boleh langsung ditulis di dalam file.
+- `variant: "current"` memakai footer dan baris "Dipost" gaya artikel terbaru (penulis Braincore.id). Tanpa field ini artikel memakai gaya lama dan butuh `author: { name, url, newTab }`.
+- Subjudul ditulis sebagai `## Subjudul` atau HTML `<h2>` tanpa kelas; gayanya datang dari `.article` di `src/styles/global.css`. Artikel dengan tiga subjudul atau lebih otomatis mendapat daftar isi. HTML lain, misalnya blok kode `<pre class="article-code">`, boleh langsung ditulis di dalam file.
 - `/blog` mengurutkan artikel dari `published` terbaru. Untuk beberapa artikel di tanggal yang sama, isi `order` (angka kecil tampil lebih dulu).
 - `sitemap: false` mengeluarkan artikel dari sitemap.
 - Field opsional lain (`headline`, `metaTitle`, `ogTitle`, `twitterTitle`, `articleContent`, `card.title`, `card.shortTitle`, `card.lazy`) dijelaskan oleh skema di `src/content.config.ts`.
 
 Setelah menambah artikel, jalankan `npm run build` dan `npm run check`.
 
-## Membandingkan dengan situs lama
+## Memeriksa revamp
 
-`scripts/compare_pages.py` membandingkan `dist/` dengan HTML di sebuah commit Git: title, meta, canonical, Open Graph, Twitter, JSON-LD, heading, teks yang terlihat, tautan, gambar, stylesheet, skrip, DOM body, sitemap, dan hash setiap file statis.
+`scripts/check_revamp.py` membandingkan `dist/` dengan hasil build cabang dasar: daftar halaman dan sitemap, redirect dan header `netlify.toml`, title, meta, canonical, Open Graph, Twitter, JSON-LD, H1 dan semua teks yang terlihat, harga, nomor telepon, email, tautan WhatsApp, form, tag analitik, hash setiap gambar, PDF, dan file verifikasi, atribut gambar, serta ukuran CSS, JS, dan line art per halaman.
 
 ```sh
+git worktree add ../braincore-base <ref-dasar>
+(cd ../braincore-base && npm ci && npm run build)
 npm run build
-python3 scripts/compare_pages.py 90ed1c4
+python3 scripts/check_revamp.py ../braincore-base/dist <ref-dasar>
+python3 scripts/check_revamp.py ../braincore-base/dist <ref-dasar> --prove   # rusak satu kalimat, satu harga, satu URL dan pastikan tertangkap
 ```
 
-Perbedaan yang disengaja tercatat di `scripts/compare-allowlist.json`.
+Perbedaan yang disengaja (perbaikan typo, banner OG FDE, teks yang dihapus) tercatat beserta alasannya di `scripts/revamp-exceptions.json`.
