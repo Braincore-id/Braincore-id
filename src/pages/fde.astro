@@ -1,8 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import FdeFooter from "../components/FdeFooter.astro";
-import FdeHeader from "../components/FdeHeader.astro";
+import ExternalIcon from "../components/ExternalIcon.astro";
+import LineArt from "../components/LineArt.astro";
+import Workflow, { type Step } from "../components/service/Workflow.astro";
 import type { SeoProps } from "../components/Seo.astro";
+import { fdeFooter } from "../data/footer";
+import { fdeHero } from "../lib/compositions";
 
 const seo: SeoProps = {
   title: "Forward Deployed Engineer (FDE) Indonesia | Braincore.id",
@@ -16,13 +19,14 @@ const seo: SeoProps = {
     url: "https://braincore.id/fde",
     title: "Forward Deployed Engineer (FDE) Indonesia | Braincore.id",
     description: "Forward Deployed Engineer Braincore bekerja bersama tim Anda untuk membangun software, mengintegrasikan AI, dan mendampingi rilis. Diskusikan proyek FDE Anda.",
-    image: "https://braincore.id/static/images/banner.webp",
+    image: "https://braincore.id/static/images/banner_fde.webp",
     "image:width": "1200",
     "image:height": "630",
-    "image:alt": "Jasa konsultasi dan pengerjaan proyek AI Braincore",
+    "image:alt": "Forward Deployed Engineer Braincore untuk tim Anda",
   },
   twitter: {
     card: "summary_large_image",
+    image: "https://braincore.id/static/images/banner_fde.webp",
   },
 };
 
@@ -69,210 +73,148 @@ const jsonLd = [
   },
 ];
 
-const styles = [
-  "/static/vendor/bootstrap/css/bootstrap.min.css",
-  "/static/vendor/bootstrap-icons/bootstrap-icons.css",
-  "/static/css/about.css",
-  "/static/css/fde.css",
-  "/static/css/algo-network.css",
+const whatsapp = "https://api.whatsapp.com/send?phone=6281299851170&text=Halo%20Braincore%2C%20saya%20ingin%20mendiskusikan%20proyek%20Forward%20Deployed%20Engineering%20%28FDE%29.";
+const art = fdeHero();
+
+const offers = [
+  {
+    title: "Implementasi AI",
+    text: "Integrasikan model, asisten AI, atau pemrosesan dokumen ke aplikasi dan data yang sudah dipakai tim Anda.",
+    items: ["Asisten yang mencari jawaban dari dokumen internal.", "Otomatisasi ekstraksi dan pemeriksaan data dari dokumen.", "Pengujian keluaran model sebelum masuk ke alur kerja produksi."],
+  },
+  {
+    title: "Software engineering",
+    text: "Bangun aplikasi untuk kebutuhan operasional atau kembangkan sistem yang sudah berjalan bersama tim Anda.",
+    items: ["Aplikasi web, dashboard, dan alat kerja internal.", "Backend, API, dan integrasi data antarsistem.", "Otomatisasi proses manual dan pengembangan fitur produk."],
+  },
+];
+
+const steps: Step[] = [
+  { title: "Pilih prioritas", text: "Petakan alur kerja, sistem yang terlibat, dan hasil yang ingin dicapai." },
+  { title: "Bangun versi awal", text: "Kerjakan bagian yang paling berguna dan hubungkan ke data atau aplikasi yang relevan." },
+  { title: "Uji dan rilis", text: "Uji bersama pengguna, perbaiki masalah yang muncul, lalu rilis ke lingkungan yang disepakati." },
+  { title: "Serah terima", text: "Dokumentasikan cara menjalankan dan merawat sistem untuk tim yang akan mengelolanya." },
+];
+
+const projects = [
+  { href: "/portfolio/water-meter-dashboard", title: "Water Meter Dashboard", image: "portfolio_water_meter.webp", alt: "Tampilan pembacaan meter air pada Water Meter Dashboard", text: "Dashboard untuk memantau penggunaan air melalui pembacaan meter." },
+  { href: "/portfolio/travens-ai", title: "Travens AI", image: "portfolio_travens_ai.webp", alt: "Tampilan aplikasi dan pilihan fitur Travens AI", text: "Aplikasi dengan berbagai fitur AI untuk kebutuhan di bidang pariwisata." },
+];
+
+const faq = [
+  { q: "Apa itu Forward Deployed Engineering?", a: "Forward Deployed Engineering (FDE) adalah cara kerja ketika engineer membangun solusi bersama tim pengguna, dari memahami masalah hingga mengintegrasikan dan merilis sistem. Braincore menerapkannya pada proyek AI dan software engineering." },
+  { q: "Bisakah Braincore melanjutkan sistem yang sudah ada?", a: "Bisa. Saat diskusi awal, kami meninjau aplikasi, API, atau prototipe yang sudah ada untuk menentukan bagian yang bisa dipakai kembali dan integrasi yang diperlukan." },
+  { q: "Bagaimana ruang lingkup dan biaya proyek ditentukan?", a: "Kami membahas tujuan, kondisi sistem saat ini, dan hasil yang ingin dicapai. Pembahasan itu menjadi dasar untuk menentukan ruang lingkup dan estimasi biaya proyek." },
+];
+
+const utm = "utm_source=braincore.id&utm_medium=referral&utm_campaign=algo_network&utm_content=fde_related";
+const related = [
+  { href: `https://orvix.id/ai-gateway?${utm}`, name: "Orvix", logo: "orvix", text: "Akses model AI lewat API untuk aplikasi yang sedang Anda bangun." },
+  { href: `https://omniflow.id/id?${utm}`, name: "Omniflow", logo: "omniflow", text: "ERP modular untuk proses operasional seperti HR, penjualan, dan inventaris." },
+  { href: `https://revolta.id/services/server-cloud?${utm}`, name: "Revolta", logo: "revolta", text: "Bantuan mengelola server, cloud, dan backup setelah aplikasi dirilis." },
 ];
 ---
 
-<Base seo={seo} styles={styles} jsonLd={jsonLd} organization={false} fonts="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" viewport="width=device-width, initial-scale=1" analytics="fde" bodyClass="fde-page">
-  <Fragment slot="preconnect">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  </Fragment>
-  <Fragment slot="head">
-    <script is:inline src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-  </Fragment>
-  <a class="visually-hidden-focusable fde-skip-link" href="#konten">Ke konten utama</a>
-  <FdeHeader />
+<Base seo={seo} jsonLd={jsonLd} organization={false} viewport="width=device-width, initial-scale=1" analytics="fde" footer={fdeFooter} current="/fde">
+  <section aria-labelledby="fde-title" class="on-dark relative isolate overflow-hidden bg-navy text-white [&_h1]:text-display">
+    <LineArt art={art.narrow} animate class="block h-auto w-full md:hidden" />
+    <div class="wrap grid-12 md:min-h-[38rem] lg:min-h-[42rem]">
+      <div class="col-span-4 flex flex-col justify-end pt-2 pb-14 md:col-span-6 md:py-16">
+        <nav aria-label="Jejak navigasi" class="mb-6 flex items-center gap-2 text-2xs text-haze">
+          <a href="/#services" class="link inline-flex min-h-11 items-center">Layanan</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Forward Deployed Engineer</span>
+        </nav>
+        <h1 id="fde-title">Forward Deployed Engineering</h1>
+        <p class="mt-5 font-serif text-xl leading-snug text-sky md:text-2xl">Bangun software dan AI yang siap dipakai tim Anda.</p>
+        <p class="mt-4 max-w-[30rem] leading-relaxed text-haze">Engineer Braincore bekerja langsung bersama tim Anda untuk memahami alur kerja, membangun solusi, dan merilisnya ke sistem yang Anda gunakan.</p>
+        <div class="mt-8"><a class="fde-cta btn" href={whatsapp}>Diskusikan proyek</a></div>
+      </div>
+    </div>
+    <LineArt art={art.wide} animate class="absolute inset-y-0 right-0 -z-10 hidden h-full w-[50%] md:block" align="xMaxYMid meet" />
+  </section>
 
+  <section aria-labelledby="jenis-proyek" class="py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-3">
+        <h2 id="jenis-proyek" class="col-span-4 text-title md:col-span-5">Apa yang bisa kami bangun?</h2>
+        <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">Bawa alur kerja yang ingin diperbaiki, prototipe yang perlu dirilis, atau sistem yang perlu disambungkan.</p>
+      </div>
+      <div class="mt-10 grid gap-x-16 gap-y-10 md:mt-14 md:grid-cols-2 [&_h3]:text-2xl">
+        {offers.map((offer) => (
+          <div class="border-t border-navy pt-6">
+            <h3>{offer.title}</h3>
+            <p class="mt-3 max-w-prose font-serif text-lg leading-relaxed">{offer.text}</p>
+            <ul class="rule-list mt-6 border-t border-rule text-[0.95rem] text-brand">
+              {offer.items.map((item) => <li class="py-3">{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <main id="konten">
-      <section class="fde-hero" aria-labelledby="fde-title">
-        <div class="container">
-          <nav class="fde-breadcrumb" aria-label="Jejak navigasi">
-            <a href="/#services">Layanan</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
-            <span aria-current="page">Forward Deployed Engineer</span>
-          </nav>
-          <div class="row align-items-center gy-4 fde-hero-row">
-            <div class="col-lg-7 col-xl-6">
-              <h1 id="fde-title">Forward Deployed Engineering</h1>
-              <p class="fde-promise">Bangun software dan AI yang siap dipakai tim Anda.</p>
-              <p class="fde-hero-copy">Engineer Braincore bekerja langsung bersama tim Anda untuk memahami alur kerja, membangun solusi, dan merilisnya ke sistem yang Anda gunakan.</p>
-              <a class="fde-cta" href="https://api.whatsapp.com/send?phone=6281299851170&amp;text=Halo%20Braincore%2C%20saya%20ingin%20mendiskusikan%20proyek%20Forward%20Deployed%20Engineering%20%28FDE%29.">
-                <i class="bi bi-whatsapp" aria-hidden="true"></i> Diskusikan proyek
-              </a>
-            </div>
-            <div class="col-lg-5 col-xl-6">
-              <img class="fde-hero-image img-fluid" src="/static/images/hero-img.png" width="780" height="646" alt="" fetchpriority="high" />
-            </div>
-          </div>
-        </div>
-      </section>
+  <Workflow id="alur-kerja" titleId="cara-kerja" title="Cara kami bekerja bersama tim Anda" text="Tim Braincore ikut membangun solusi, mengujinya bersama pengguna, dan mendampingi rilis." steps={steps} />
 
-      <section class="fde-section" aria-labelledby="jenis-proyek">
-        <div class="container">
-          <div class="fde-section-heading">
-            <h2 id="jenis-proyek">Apa yang bisa kami bangun?</h2>
-            <p>Bawa alur kerja yang ingin diperbaiki, prototipe yang perlu dirilis, atau sistem yang perlu disambungkan.</p>
-          </div>
-          <div class="row gy-4 gx-lg-5">
-            <div class="col-md-6">
-              <div class="fde-offer">
-                <h3>Implementasi AI</h3>
-                <p>Integrasikan model, asisten AI, atau pemrosesan dokumen ke aplikasi dan data yang sudah dipakai tim Anda.</p>
-                <ul>
-                  <li>Asisten yang mencari jawaban dari dokumen internal.</li>
-                  <li>Otomatisasi ekstraksi dan pemeriksaan data dari dokumen.</li>
-                  <li>Pengujian keluaran model sebelum masuk ke alur kerja produksi.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="fde-offer">
-                <h3>Software engineering</h3>
-                <p>Bangun aplikasi untuk kebutuhan operasional atau kembangkan sistem yang sudah berjalan bersama tim Anda.</p>
-                <ul>
-                  <li>Aplikasi web, dashboard, dan alat kerja internal.</li>
-                  <li>Backend, API, dan integrasi data antarsistem.</li>
-                  <li>Otomatisasi proses manual dan pengembangan fitur produk.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+  <section aria-labelledby="contoh-proyek" class="py-section">
+    <div class="wrap">
+      <h2 id="contoh-proyek" class="text-title">Contoh proyek Braincore</h2>
+      <div class="mt-10 grid gap-x-8 gap-y-12 md:mt-12 md:grid-cols-12">
+        {projects.map((project, i) => (
+          <article class:list={[i === 0 ? "md:col-span-7" : "md:col-span-5 md:mt-24"]}>
+            <a href={project.href} class="group block">
+              <img src={`/static/images/portfolio/${project.image}`} width="1920" height="1080" loading="lazy" decoding="async" alt={project.alt} class="aspect-[16/10] w-full rounded-sm object-cover" />
+              <h3 class="mt-4 text-xl group-hover:text-brand">{project.title}</h3>
+            </a>
+            <p class="mt-1 text-brand">{project.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-      <section class="fde-section section-bg" aria-labelledby="cara-kerja">
-        <div class="container">
-          <div class="fde-section-heading">
-            <h2 id="cara-kerja">Cara kami bekerja bersama tim Anda</h2>
-            <p>Tim Braincore ikut membangun solusi, mengujinya bersama pengguna, dan mendampingi rilis.</p>
-          </div>
-          <ol class="fde-steps">
-            <li>
-              <h3>Pilih prioritas</h3>
-              <p>Petakan alur kerja, sistem yang terlibat, dan hasil yang ingin dicapai.</p>
-            </li>
-            <li>
-              <h3>Bangun versi awal</h3>
-              <p>Kerjakan bagian yang paling berguna dan hubungkan ke data atau aplikasi yang relevan.</p>
-            </li>
-            <li>
-              <h3>Uji dan rilis</h3>
-              <p>Uji bersama pengguna, perbaiki masalah yang muncul, lalu rilis ke lingkungan yang disepakati.</p>
-            </li>
-            <li>
-              <h3>Serah terima</h3>
-              <p>Dokumentasikan cara menjalankan dan merawat sistem untuk tim yang akan mengelolanya.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
+  <section aria-labelledby="pertanyaan-umum" class="border-t border-rule py-section">
+    <div class="wrap grid-12 gap-y-8">
+      <h2 id="pertanyaan-umum" class="col-span-4 text-title md:col-span-4">Pertanyaan umum</h2>
+      <div class="faq rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+        {faq.map((item) => (
+          <details>
+            <summary class="text-lg font-medium">{item.q}</summary>
+            <p class="max-w-prose pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 
-      <section class="fde-section" aria-labelledby="contoh-proyek">
-        <div class="container">
-          <div class="fde-section-heading">
-            <h2 id="contoh-proyek">Contoh proyek Braincore</h2>
-          </div>
-          <div class="row gy-4">
-            <article class="col-md-6 fde-project">
-              <a href="/portfolio/water-meter-dashboard.html">
-                <img class="img-fluid" src="/static/images/portfolio/portfolio_water_meter.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Tampilan pembacaan meter air pada Water Meter Dashboard" />
-                <h3>Water Meter Dashboard <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
-              </a>
-              <p>Dashboard untuk memantau penggunaan air melalui pembacaan meter.</p>
-            </article>
-            <article class="col-md-6 fde-project">
-              <a href="/portfolio/travens-ai.html">
-                <img class="img-fluid" src="/static/images/portfolio/portfolio_travens_ai.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Tampilan aplikasi dan pilihan fitur Travens AI" />
-                <h3>Travens AI <i class="bi bi-arrow-up-right" aria-hidden="true"></i></h3>
-              </a>
-              <p>Aplikasi dengan berbagai fitur AI untuk kebutuhan di bidang pariwisata.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+  <section aria-labelledby="diskusi-proyek" class="on-dark bg-navy py-section-sm text-white">
+    <div class="wrap grid-12 items-end gap-y-8">
+      <div class="col-span-4 md:col-span-8">
+        <h2 id="diskusi-proyek" class="text-title">Apa yang ingin Anda bangun?</h2>
+        <p class="mt-4 max-w-xl text-haze">Ceritakan sistem yang Anda pakai dan alur kerja yang ingin diperbaiki. Kita bahas langkah pertama yang bisa dikerjakan.</p>
+      </div>
+      <div class="col-span-4 md:justify-self-end">
+        <a class="fde-cta btn" href={whatsapp}>Diskusikan proyek</a>
+      </div>
+    </div>
+  </section>
 
-      <section class="fde-section section-bg" aria-labelledby="pertanyaan-umum">
-        <div class="container">
-          <div class="row gy-3 gx-lg-5">
-            <div class="col-lg-4 fde-section-heading">
-              <h2 id="pertanyaan-umum">Pertanyaan umum</h2>
-            </div>
-            <div class="col-lg-8 fde-faq">
-              <details>
-                <summary>Apa itu Forward Deployed Engineering?</summary>
-                <p>Forward Deployed Engineering (FDE) adalah cara kerja ketika engineer membangun solusi bersama tim pengguna, dari memahami masalah hingga mengintegrasikan dan merilis sistem. Braincore menerapkannya pada proyek AI dan software engineering.</p>
-              </details>
-              <details>
-                <summary>Bisakah Braincore melanjutkan sistem yang sudah ada?</summary>
-                <p>Bisa. Saat diskusi awal, kami meninjau aplikasi, API, atau prototipe yang sudah ada untuk menentukan bagian yang bisa dipakai kembali dan integrasi yang diperlukan.</p>
-              </details>
-              <details>
-                <summary>Bagaimana ruang lingkup dan biaya proyek ditentukan?</summary>
-                <p>Kami membahas tujuan, kondisi sistem saat ini, dan hasil yang ingin dicapai. Pembahasan itu menjadi dasar untuk menentukan ruang lingkup dan estimasi biaya proyek.</p>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="fde-contact" aria-labelledby="diskusi-proyek">
-        <div class="container">
-          <div class="row align-items-center gy-4">
-            <div class="col-lg-8">
-              <h2 id="diskusi-proyek">Apa yang ingin Anda bangun?</h2>
-              <p>Ceritakan sistem yang Anda pakai dan alur kerja yang ingin diperbaiki. Kita bahas langkah pertama yang bisa dikerjakan.</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-              <a class="fde-cta" href="https://api.whatsapp.com/send?phone=6281299851170&amp;text=Halo%20Braincore%2C%20saya%20ingin%20mendiskusikan%20proyek%20Forward%20Deployed%20Engineering%20%28FDE%29.">
-                <i class="bi bi-whatsapp" aria-hidden="true"></i> Diskusikan proyek
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="fde-section algo-network section-bg" aria-labelledby="fde-related-title">
-        <div class="container">
-          <div class="fde-section-heading">
-            <h2 id="fde-related-title">Layanan terkait dari Algo Network</h2>
-          </div>
-          <ul class="algo-network-links">
-            <li>
-              <a href="https://orvix.id/ai-gateway?utm_source=braincore.id&amp;utm_medium=referral&amp;utm_campaign=algo_network&amp;utm_content=fde_related">
-                <span class="algo-network-name">
-                  <img src="/static/images/algo-network/orvix.svg" width="36" height="36" alt="" loading="lazy" />
-                  Orvix <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                </span>
-                <span>Akses model AI lewat API untuk aplikasi yang sedang Anda bangun.</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://omniflow.id/id?utm_source=braincore.id&amp;utm_medium=referral&amp;utm_campaign=algo_network&amp;utm_content=fde_related">
-                <span class="algo-network-name">
-                  <img src="/static/images/algo-network/omniflow.svg" width="36" height="36" alt="" loading="lazy" />
-                  Omniflow <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                </span>
-                <span>ERP modular untuk proses operasional seperti HR, penjualan, dan inventaris.</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://revolta.id/services/server-cloud?utm_source=braincore.id&amp;utm_medium=referral&amp;utm_campaign=algo_network&amp;utm_content=fde_related">
-                <span class="algo-network-name">
-                  <img src="/static/images/algo-network/revolta.svg" width="36" height="36" alt="" loading="lazy" />
-                  Revolta <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                </span>
-                <span>Bantuan mengelola server, cloud, dan backup setelah aplikasi dirilis.</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </main>
-  <FdeFooter />
+  <section aria-labelledby="fde-related-title" class="py-section-sm">
+    <div class="wrap">
+      <h2 id="fde-related-title" class="text-xl">Layanan terkait dari Algo Network</h2>
+      <ul class="mt-8 grid border-t border-rule md:grid-cols-3">
+        {related.map((unit, i) => (
+          <li class:list={["border-b border-rule md:px-8", i > 0 && "md:border-l", i === 0 && "md:pl-0"]}>
+            <a href={unit.href} class="group flex h-full gap-4 py-5 sm:py-6">
+              <img src={`/static/images/algo-network/${unit.logo}.svg`} width="36" height="36" alt="" loading="lazy" class="mt-0.5 size-9 shrink-0" />
+              <span>
+                <span class="flex items-center gap-1.5 font-medium group-hover:text-brand">{unit.name} <ExternalIcon /></span>
+                <span class="mt-1 block leading-relaxed text-brand">{unit.text}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </Base>
