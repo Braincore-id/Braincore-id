@@ -1,16 +1,12 @@
 ---
-import Footer from "../../components/Footer.astro";
-import Navbar from "../../components/Navbar.astro";
 import Base from "../../layouts/Base.astro";
-import { legacyFooter } from "../../data/footer";
-import { portfolioActiveNav, portfolioNav } from "../../data/navigation";
 import { portfolio, type PortfolioProject } from "../../data/portfolio";
 
 export function getStaticPaths() {
-  return portfolio.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return portfolio.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: portfolio[(i + 1) % portfolio.length] } }));
 }
 
-const { project } = Astro.props as { project: PortfolioProject };
+const { project, next } = Astro.props as { project: PortfolioProject; next: PortfolioProject };
 const url = `https://braincore.id/portfolio/${project.slug}`;
 const ogImage = `https://braincore.id${project.ogImage}`;
 const seo = {
@@ -31,76 +27,54 @@ const seo = {
   },
   twitter: { card: "summary_large_image", url, title: project.title, description: project.description, image: ogImage },
 };
-const styles = [
-  "../assets/vendor/aos/aos.css",
-  "../assets/vendor/bootstrap/css/bootstrap.min.css",
-  "../assets/vendor/bootstrap-icons/bootstrap-icons.css",
-  "../assets/vendor/boxicons/css/boxicons.min.css",
-  "../assets/vendor/glightbox/css/glightbox.min.css",
-  "../assets/vendor/remixicon/remixicon.css",
-  "../assets/vendor/swiper/swiper-bundle.min.css",
-  "../assets/css/style.css",
+const src = (path: string) => path.replace(/^(\.\.\/)+/, "/");
+const info = [
+  { label: "Category", value: project.category },
+  { label: "Client", value: project.client },
+  { label: "Project date", value: project.date },
 ];
 ---
 
-<Base seo={seo} styles={styles} analytics={false}>
-  <Navbar {...(project.activeNav ? portfolioActiveNav : portfolioNav)} />
+<Base seo={seo} analytics={false} current="/#portfolio">
+  <div class="wrap pt-8 pb-section md:pt-12">
+    <nav aria-label="Jejak navigasi" class="flex items-center gap-2 text-2xs text-brand">
+      <a href="/" class="link inline-flex min-h-11 items-center">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Portfolio Details</span>
+    </nav>
+    <p class="kicker mt-2">Portfolio Details</p>
 
-  <main id="main">
-    <section id="breadcrumbs" class="breadcrumbs">
-      <div class="container">
-        <ol>
-          <li><a href="/">Home</a></li>
-          <li>Portfolio Details</li>
-        </ol>
-        <p class="breadcrumbs-title">Portfolio Details</p>
+    <div class="mt-6 grid-12 gap-y-10 md:mt-8">
+      <div class="col-span-4 space-y-6 md:col-span-8">
+        {project.slides.map((slide, i) => (
+          <img src={src(slide.src)} width={slide.width} height={slide.height} alt={i === 0 ? project.name : `${project.name}, gambar ${i + 1}`} loading={i === 0 ? undefined : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" class="h-auto w-full rounded-sm" />
+        ))}
       </div>
-    </section>
-
-    <section id="portfolio-details" class="portfolio-details">
-      <div class="container">
-        <div class="row gy-4">
-          <div class="col-lg-8">
-            <div class="portfolio-details-slider swiper">
-              <div class="swiper-wrapper align-items-center">
-                {project.slides.map((slide) => (
-                  <div class="swiper-slide">
-                    <img {...slide} alt="Portfolio" />
-                  </div>
-                ))}
-              </div>
-              {project.slides.length > 1 && <div class="swiper-pagination"></div>}
+      <div class="col-span-4 md:col-span-4">
+        <h1 class="text-title leading-tight">{project.name}</h1>
+        <p class="mt-4 font-serif text-lg leading-relaxed">{project.summary}</p>
+        <h2 class="mt-10 border-t border-navy pt-4 text-lg">Project information</h2>
+        <dl class="rule-list mt-2 text-[0.95rem]">
+          {info.map((row) => (
+            <div class="grid grid-cols-[8rem_1fr] gap-4 py-3">
+              <dt class="text-brand">{row.label}</dt>
+              <dd>{row.value}</dd>
             </div>
+          ))}
+          <div class="grid grid-cols-[8rem_1fr] gap-4 py-3">
+            <dt class="text-brand">Project URL</dt>
+            <dd>{project.link.href === "#" ? project.link.label : <a href={project.link.href} target={project.link.target} rel={project.link.target ? "noopener" : undefined} class="link">{project.link.label}</a>}</dd>
           </div>
-
-          <div class="col-lg-4 d-flex flex-column">
-            <div class="portfolio-description order-2">
-              <h1>{project.name}</h1>
-              <p>{project.summary}</p>
-            </div>
-            <div class="portfolio-info order-1">
-              <h2>Project information</h2>
-              <ul>
-                <li><strong>Category</strong>: {project.category}</li>
-                <li><strong>Client</strong>: {project.client}</li>
-                <li><strong>Project date</strong>: {project.date}</li>
-                <li>
-                  <strong>Project URL</strong>:
-                  <a href={project.link.href} target={project.link.target}>{project.link.label}</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+        </dl>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <Footer {...legacyFooter} />
-
-  <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <script is:inline defer src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script is:inline defer src="../assets/js/main.js"></script>
+    <a href={`/portfolio/${next.slug}`} class="group mt-section-sm grid-12 items-center gap-y-4 border-t border-rule pt-8">
+      <span class="col-span-4 md:col-span-3">
+        <span class="block text-2xs text-brand">Karya berikutnya</span>
+        <span class="mt-1 block text-xl group-hover:text-brand">{next.name}</span>
+      </span>
+      <img src={src(next.slides[0].src)} width={next.slides[0].width} height={next.slides[0].height} alt="" loading="lazy" decoding="async" class="col-span-2 aspect-[16/10] w-full rounded-sm object-cover md:col-span-3 md:col-start-10" />
+    </a>
+  </div>
 </Base>
