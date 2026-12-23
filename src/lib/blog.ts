@@ -14,3 +14,5 @@ export async function getArticles(): Promise<Article[]> {
   const articles = await getCollection("blog");
   return articles.sort((a, b) => b.data.published.localeCompare(a.data.published) || a.data.order - b.data.order);
 }
+
+export const articleHref = (article: Article) => `/blog/${article.id}`;

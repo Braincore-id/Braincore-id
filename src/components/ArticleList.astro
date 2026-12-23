@@ -1,0 +1,74 @@
+---
+import { articleHref, formatDate, type Article } from "../lib/blog";
+
+interface Props {
+  articles: Article[];
+  level?: "h2" | "h3";
+  compact?: boolean;
+}
+
+const { articles, level = "h2", compact = false } = Astro.props;
+const [lead, ...rest] = articles;
+const Heading = level;
+const src = (path: string) => (path.startsWith("/") ? path : `/${path}`);
+const meta = (article: Article) => {
+  const { card, published, variant, author, title } = article.data;
+  return { card, published, current: variant === "current", author, cardTitle: card.title ?? title, date: formatDate(published), href: articleHref(article) };
+};
+const first = lead && meta(lead);
+---
+
+{first && (
+  <article class="grid-12 items-center gap-y-6">
+    <a href={first.href} class="col-span-4 block overflow-hidden rounded-sm md:col-span-7" tabindex="-1" aria-hidden="true">
+      <img src={src(first.card.image.src)} width={first.card.image.width} height={first.card.image.height} alt="" loading="lazy" decoding="async" class="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
+    </a>
+    <div class="col-span-4 md:col-span-5">
+      <p class="text-2xs text-brand">
+        {first.current ? <>Dipost <time datetime={first.published}>{first.date}</time> oleh Braincore.id</> : <>Dipost {first.date} oleh {first.author.name}</>}
+      </p>
+      <Heading class="mt-3 text-title"><a href={first.href} class="hover:text-brand">{first.cardTitle}</a></Heading>
+      <p class="mt-4 font-serif text-lg leading-relaxed">
+        {first.card.excerpt}
+        {" "}
+        {first.current ? (
+          <a class="link font-sans" href={first.href} aria-label={`Baca selengkapnya tentang ${first.card.shortTitle ?? first.cardTitle}`}>Baca selengkapnya</a>
+        ) : (
+          <a class="link font-sans" href={first.href}>Read More</a>
+        )}
+      </p>
+    </div>
+  </article>
+)}
+
+{rest.length > 0 && (
+  <ol class="rule-list mt-12 border-t border-navy md:mt-16">
+    {rest.map((article) => {
+      const m = meta(article);
+      return (
+        <li class="grid grid-cols-[1fr_5.5rem] gap-x-5 py-6 sm:grid-cols-[9rem_1fr_8rem] sm:gap-x-8">
+          <p class="col-span-2 text-2xs text-brand sm:col-span-1 sm:pt-1">
+            {m.current ? <>Dipost <time datetime={m.published}>{m.date}</time> oleh Braincore.id</> : <>Dipost {m.date} oleh {m.author.name}</>}
+          </p>
+          <div class="mt-2 min-w-0 sm:mt-0">
+            <Heading class="text-xl leading-snug"><a href={m.href} class="hover:text-brand">{m.cardTitle}</a></Heading>
+            {!compact && (
+            <p class="mt-2 text-[0.975rem] leading-relaxed">
+              {m.card.excerpt}
+              {" "}
+              {m.current ? (
+                <a class="link" href={m.href} aria-label={`Baca selengkapnya tentang ${m.card.shortTitle ?? m.cardTitle}`}>Baca selengkapnya</a>
+              ) : (
+                <a class="link" href={m.href}>Read More</a>
+              )}
+            </p>
+            )}
+          </div>
+          <a href={m.href} class="mt-2 block self-start overflow-hidden rounded-sm sm:mt-0" tabindex="-1" aria-hidden="true">
+            <img src={src(m.card.image.src)} width={m.card.image.width} height={m.card.image.height} alt="" loading="lazy" decoding="async" class="h-auto w-full object-cover" />
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+)}
