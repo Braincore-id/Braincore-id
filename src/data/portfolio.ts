@@ -10,7 +10,7 @@ export interface PortfolioProject {
   client: string;
   date: string;
   link: { href: string; label: string; target?: string };
-  slides: { src: string; width: string; height: string; loading?: string; decoding?: string }[];
+  slides: { src: string; width: string; height: string; loading?: "lazy"; decoding?: "async" }[];
   activeNav?: boolean;
 }
 

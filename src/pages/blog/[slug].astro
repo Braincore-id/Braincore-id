@@ -1,0 +1,126 @@
+---
+import { render } from "astro:content";
+import Footer from "../../components/Footer.astro";
+import Navbar from "../../components/Navbar.astro";
+import Base from "../../layouts/Base.astro";
+import { articleFooter, legacyFooter } from "../../data/footer";
+import { articleNav, legacyArticleNav } from "../../data/navigation";
+import { formatDate, getArticles, type Article } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: Article };
+const { Content } = await render(article);
+const data = article.data;
+const url = `https://braincore.id/blog/${article.id}`;
+const ogImage = `https://braincore.id${data.ogImage.src}`;
+const headline = data.headline ?? data.title;
+const current = data.variant === "current";
+const date = formatDate(data.published);
+
+const seo = {
+  title: data.seoTitle,
+  metaTitle: data.metaTitle ?? data.seoTitle,
+  description: data.description,
+  canonical: url,
+  robots: "index, follow",
+  keywords: data.keywords,
+  og: {
+    type: "article",
+    url,
+    title: data.ogTitle ?? data.seoTitle,
+    description: data.description,
+    image: ogImage,
+    "image:width": String(data.ogImage.width),
+    "image:height": String(data.ogImage.height),
+    "image:alt": data.ogImage.alt,
+  },
+  twitter: {
+    card: "summary_large_image",
+    url,
+    title: data.twitterTitle ?? data.seoTitle,
+    description: data.description,
+    image: ogImage,
+  },
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline,
+        description: data.description,
+        url,
+        mainEntityOfPage: url,
+        image: `https://braincore.id${data.cover.src}`,
+        datePublished: data.published,
+        dateModified: data.published,
+        inLanguage: "id-ID",
+        author: { "@id": "https://braincore.id/#organization" },
+        publisher: { "@id": "https://braincore.id/#organization" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: "https://braincore.id/" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://braincore.id/blog" },
+          { "@type": "ListItem", position: 3, name: headline, item: url },
+        ],
+      },
+    ],
+  },
+];
+
+const styles = [
+  "/static/vendor/aos/aos.css",
+  "/static/vendor/bootstrap/css/bootstrap.min.css",
+  "/static/vendor/bootstrap-icons/bootstrap-icons.css",
+  "/static/vendor/boxicons/css/boxicons.min.css",
+  "/static/vendor/glightbox/css/glightbox.min.css",
+  "/static/vendor/remixicon/remixicon.css",
+  "/static/vendor/swiper/swiper-bundle.min.css",
+  "/static/css/about.css",
+  ...(data.articleContent ? ["/static/css/blog-article.css"] : []),
+];
+---
+
+<Base seo={seo} jsonLd={jsonLd} organization={data.organization} styles={styles}>
+  <Navbar {...(current ? articleNav : legacyArticleNav)} />
+
+  <main id="main">
+    <section class="container mt-5">
+      <div class="row">
+        <div class="col-md-12">
+          <article class={data.articleContent ? "card mb-4 article-content" : "card mb-4"}>
+            <div class="row justify-content-center">
+              <div class="col-md-6">
+                <div class="card-img text-center">
+                  <img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt={data.cover.alt} class="img-fluid mb-4 mt-5" />
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              {!data.titleInBody && <h1 class="card-title">{data.title}</h1>}
+              <Content />
+            </div>
+            <div class="card-footer text-muted">
+              Dipost {current ? <time datetime={data.published}>{date}</time> : date} oleh
+              <a href={data.author.url} target={data.author.newTab ? "_blank" : undefined}>{data.author.name}</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer {...(current ? articleFooter : legacyFooter)} />
+
+  <div id="preloader"></div>
+  <script is:inline defer src="/static/js/about.js"></script>
+</Base>

@@ -1,0 +1,70 @@
+---
+import BlogCard from "../components/BlogCard.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import Base from "../layouts/Base.astro";
+import { legacyFooter } from "../data/footer";
+import { blogIndexNav } from "../data/navigation";
+import { getArticles } from "../lib/blog";
+
+const articles = await getArticles();
+const url = "https://braincore.id/blog";
+const title = "Blog AI, Machine Learning & Computer Vision | Braincore.id";
+const description = "Artikel seputar kecerdasan buatan, machine learning, NLP, dan computer vision dari tim Braincore: konsep dasar, studi kasus, dan penerapannya di industri.";
+const image = "https://braincore.id/static/images/banner.webp";
+const seo = {
+  title,
+  metaTitle: title,
+  description,
+  canonical: url,
+  robots: "index, follow",
+  keywords: "Proyek Data science, Machine Learning, Computer Vision, Natural Language Processing, Konsultasi Proyek AI",
+  og: {
+    type: "website",
+    url,
+    title,
+    description,
+    image,
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Jasa konsultasi dan pengerjaan proyek AI Braincore",
+  },
+  twitter: { card: "summary_large_image", url, title, description, image },
+};
+const styles = [
+  "/static/vendor/aos/aos.css",
+  "/static/vendor/bootstrap/css/bootstrap.min.css",
+  "/static/vendor/bootstrap-icons/bootstrap-icons.css",
+  "/static/vendor/boxicons/css/boxicons.min.css",
+  "/static/vendor/glightbox/css/glightbox.min.css",
+  "/static/vendor/remixicon/remixicon.css",
+  "/static/vendor/swiper/swiper-bundle.min.css",
+  "/static/css/about.css",
+];
+---
+
+<Base seo={seo} styles={styles}>
+  <style is:inline slot="head">.section-title h1{font-size:32px;font-weight:bold;text-transform:uppercase;margin-bottom:20px;padding-bottom:20px;position:relative;color:#37517e}.section-title h1::before{content:"";position:absolute;display:block;width:120px;height:1px;background:#ddd;bottom:1px;left:calc(50% - 60px)}.section-title h1::after{content:"";position:absolute;display:block;width:40px;height:3px;background:#47b2e4;bottom:0;left:calc(50% - 20px)}</style>
+  <Navbar {...blogIndexNav} />
+
+  <main id="main">
+    <section id="service" class="services pt-5">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title mt-5">
+          <h1>Blog Braincore</h1>
+          <p>Tulisan dari Blog Braincore</p>
+        </div>
+
+        <div class="row gy-4">
+          {articles.map((article) => <BlogCard article={article} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer {...legacyFooter} />
+
+  <div id="preloader"></div>
+  <script is:inline defer src="/static/vendor/aos/aos.js"></script>
+  <script is:inline defer src="/static/js/about.js"></script>
+</Base>
