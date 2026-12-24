@@ -55,3 +55,56 @@
 
 - [Instagram](https://www.instagram.com/braincore.id/)
 - [LinkedIn](https://www.linkedin.com/company/braincore-id)
+
+## English
+
+Braincore is an AI consultant in Indonesia offering machine learning, computer vision, NLP, and IoT services for businesses and research teams.
+
+### Services
+
+- [Forward Deployed Engineer (FDE)](https://braincore.id/en/fde): Braincore's Forward Deployed Engineers work with the client's team to build software, integrate AI, and support the release.
+- [AI Consultation](https://braincore.id/en/consultation): AI project consultations by chat or video conference.
+- [Machine Learning Services](https://braincore.id/en/machine-learning-services): Model development, deployment, and custom projects.
+- [IoT Development Services](https://braincore.id/en/iot-development): IoT device assembly and maintenance, plus custom projects.
+
+### Key pages
+
+- [Home](https://braincore.id/en)
+- [Publications and research](https://braincore.id/en/publication)
+- [Water Meter Dashboard](https://braincore.id/en/portfolio/water-meter-dashboard)
+- [Blog](https://braincore.id/en/blog)
+
+### Blog articles
+
+- [What Is AI?](https://braincore.id/en/blog/what-is-ai)
+- [Using Machine Learning in Marketing](https://braincore.id/en/blog/machine-learning-in-marketing)
+- [Making Small Businesses More Competitive with Artificial Intelligence (AI)](https://braincore.id/en/blog/ai-for-small-businesses)
+- [Ethical AI: Challenges and Solutions](https://braincore.id/en/blog/ethical-ai-challenges-and-solutions)
+- [Business Prediction and Forecasting with Machine Learning](https://braincore.id/en/blog/business-forecasting-with-machine-learning)
+- [Artificial Intelligence and Cybersecurity](https://braincore.id/en/blog/ai-in-cybersecurity)
+- [AI in Agriculture: Improving Yields and Efficiency](https://braincore.id/en/blog/ai-in-agriculture)
+- [How Does a Recommendation System Make Recommendations to Users?](https://braincore.id/en/blog/how-recommendation-systems-work)
+- [Tools Every Data Scientist Uses](https://braincore.id/en/blog/data-scientist-tools)
+- [How AI Sees and Understands Images](https://braincore.id/en/blog/how-ai-sees-images)
+- [Applying Computer Vision to Face Recognition: Technology and Use Cases](https://braincore.id/en/blog/face-recognition-technology-and-use-cases)
+- [Computer Vision in Medical Imaging: Fast and Accurate Diagnosis](https://braincore.id/en/blog/computer-vision-in-medical-imaging)
+- [Computer Vision for Geospatial Data Analysis: Insights from Satellite Imagery](https://braincore.id/en/blog/computer-vision-for-satellite-imagery)
+- [Visual Security: How Computer Vision Improves Surveillance and Physical Security](https://braincore.id/en/blog/computer-vision-for-security-surveillance)
+- [Visual Intelligence in Manufacturing: How Computer Vision Is Changing Production](https://braincore.id/en/blog/computer-vision-in-manufacturing)
+- [Anomaly Detection with Computer Vision](https://braincore.id/en/blog/anomaly-detection-with-computer-vision)
+- [Computer Vision in Production Automation for Companies](https://braincore.id/en/blog/computer-vision-for-production-automation)
+- [Computer Vision in Autonomous Vehicles: A Vision for the Future of Transportation](https://braincore.id/en/blog/computer-vision-in-autonomous-vehicles)
+- [Introduction to Natural Language Processing: Computers and Human Language](https://braincore.id/en/blog/introduction-to-natural-language-processing)
+- [The Online Shopping Revolution: Personalized Shopping with Computer Vision](https://braincore.id/en/blog/computer-vision-in-online-shopping)
+- [Machine Learning Project Stages and Timeline](https://braincore.id/en/blog/machine-learning-project-stages)
+- [How to Choose an AI Consultant for Your Business](https://braincore.id/en/blog/how-to-choose-an-ai-consultant)
+- [IoT in Industry: An Example and How to Get Started](https://braincore.id/en/blog/iot-in-industry-examples)
+- [What Is a Forward Deployed Engineer? Role and Responsibilities](https://braincore.id/en/blog/what-is-a-forward-deployed-engineer)
+- [Random Forest Classification for an Undergraduate Thesis: A Python Example](https://braincore.id/en/blog/random-forest-classification-python)
+- [ARIMA Forecasting for an Undergraduate Thesis: A Python Example](https://braincore.id/en/blog/arima-forecasting-python)
+- [Sentiment Analysis in Python: A Worked Example for Your Thesis](https://braincore.id/en/blog/sentiment-analysis-python)
+- [How to Read a 2x2 and 3x3 Confusion Matrix](https://braincore.id/en/blog/how-to-read-a-confusion-matrix)
+- [K-Means Clustering: How to Choose the Number of Clusters](https://braincore.id/en/blog/k-means-choosing-number-of-clusters)
+- [ESP32 and DHT22 Temperature Monitoring with an Alarm](https://braincore.id/en/blog/esp32-dht22-temperature-monitoring)
+- [RAG AI: How AI Answers from Company Documents](https://braincore.id/en/blog/rag-for-company-documents)
+- [Linear Regression in Python and How to Read the Results](https://braincore.id/en/blog/linear-regression-python)
