@@ -9,7 +9,7 @@ coverAlt: "A three-by-three matrix with dense lines on the diagonal and sparse l
 ogImageAlt: "A three-by-three matrix with dense lines on the diagonal and sparse lines off the diagonal"
 ---
 
-Reading a confusion matrix starts at the diagonal. Numbers on the diagonal are correct predictions, and numbers off the diagonal are errors. In scikit-learn output, rows are the actual classes and columns are the predicted classes. The same rule holds for a 2x2 matrix, a 3x3 matrix, or anything larger. The only thing that changes is how you count TP, FP, FN, and TN, because with three or more classes you recompute those four numbers for each class.
+To read a confusion matrix, start at the diagonal. Numbers on the diagonal are correct predictions, and numbers off the diagonal are errors. In scikit-learn output, rows are the actual classes and columns are the predicted classes. The same rule holds for a 2x2 matrix, a 3x3 matrix, or anything larger. The only thing that changes is how you count TP, FP, FN, and TN, because with three or more classes you recompute those four numbers for each class.
 
 Check the direction of the axes before you calculate anything. The [scikit-learn model evaluation guide](https://scikit-learn.org/stable/modules/model_evaluation.html) puts the actual class in the rows, but warns that Wikipedia and other references may use the opposite layout. If the axes are swapped, your precision and recall values are swapped too.
 
@@ -62,7 +62,7 @@ This code prints the matrix `[[140 20] [10 30]]` and the same values as the hand
 
 ## Reading a 3x3 matrix
 
-For a three-class example, we use the wine dataset that ships with scikit-learn. It has [178 samples in three classes](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html), with 59, 71, and 48 samples respectively. The model is K-Nearest Neighbors, deliberately run without feature scaling so it makes enough errors to read.
+For a three-class example, we use the wine dataset that ships with scikit-learn. It has [178 samples in three classes](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html), with 59, 71, and 48 samples respectively. The model is K-Nearest Neighbors, deliberately run without feature scaling so it makes enough errors to be worth reading.
 
 ```python
 from sklearn.datasets import load_wine
@@ -85,7 +85,7 @@ for k in range(3):
 print(classification_report(y, pred, digits=3))
 ```
 
-The result with Python 3.13.17 and scikit-learn 1.10.0:
+The result, run with Python 3.13.17 and scikit-learn 1.10.0:
 
 | | Predicted 0 | Predicted 1 | Predicted 2 | Total |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ Overall accuracy is the diagonal sum divided by all the data, 121 / 178 = 0.680.
 
 ### Finding the class pairs that get mixed up
 
-The off-diagonal cells show where the errors go. Of the 48 class 2 samples, 24 were predicted as class 1. The opposite direction happened for 17 samples. So this model's problem is concentrated on the boundary between classes 1 and 2, while class 0 is relatively safe.
+The off-diagonal cells show where the errors go. Of the 48 class 2 samples, 24 were predicted as class 1. Another 17 samples went the other way. So this model's problem is concentrated on the boundary between classes 1 and 2, while class 0 is relatively safe.
 
 A finding like this points to a fix. KNN works with distances, and the wine features have very different numeric ranges. After we added `StandardScaler` inside the pipeline with the same data split, the matrix changed to `[[59 0 0] [2 66 3] [0 0 48]]` and accuracy rose to 0.972. The class 2 samples predicted as class 1 disappeared.
 
@@ -122,13 +122,13 @@ A finding like this points to a fix. KNN works with distances, and the wine feat
 
 The scikit-learn report shows two averages. The macro average gives every class the same weight, while the weighted average follows the number of samples per class. In the unscaled wine example, macro F1 is 0.653 and weighted F1 is 0.669.
 
-Use macro F1 when small classes matter as much as large ones. The weighted average fits when you want a picture for the same data distribution. You do not need to report the micro average separately in a case like this, because [its value is identical to accuracy](https://scikit-learn.org/stable/modules/model_evaluation.html) when all labels are included.
+Use macro F1 when small classes matter as much as large ones. The weighted average fits when you want a summary that reflects the same data distribution. You do not need to report the micro average separately in a case like this, because [its value is identical to accuracy](https://scikit-learn.org/stable/modules/model_evaluation.html) when all labels are included.
 
 ## Deciding which error costs more
 
 You can rarely raise precision and recall together without improving the data or the model. First decide what each error leads to. In the complaint filter, an FN means an angry customer goes unanswered, while an FP means staff read a message they did not need to.
 
-Put an estimated cost on each, for example IDR 50,000 for a missed complaint and IDR 2,000 for a message read for nothing. With 10 FN and 20 FP, the cost is 10 x IDR 50,000 + 20 x IDR 2,000 = IDR 540,000. Another model with 4 FN and 80 FP costs only IDR 360,000, even though its accuracy drops to 0.580. The rupiah figures here are examples. For a real project, ask the team that handles complaints to fill them in.
+Put an estimated cost on each, for example IDR 50,000 for a missed complaint and IDR 2,000 for a message read unnecessarily. With 10 FN and 20 FP, the cost is 10 x IDR 50,000 + 20 x IDR 2,000 = IDR 540,000. Another model with 4 FN and 80 FP costs only IDR 360,000, even though its accuracy drops to 0.580. The rupiah figures here are examples. For a real project, ask the team that handles complaints to fill them in.
 
 ## Sample sentences for your results chapter
 

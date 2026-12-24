@@ -15,7 +15,7 @@ Medical imaging is one of the most important methods in medicine. It lets doctor
 
 <h2>What Computer Vision Means in Medical Imaging</h2>
 
-Computer vision is a field that lets computers process, analyze, and understand images or video the way people do. With it, a computer can analyze medical data in the form of images or video automatically and return results that are accurate and fast.
+Computer vision is a field that lets computers process, analyze, and understand images or video the way people do. With it, a computer can automatically analyze medical images or video and return fast, accurate results.
 
 <h2>Benefits of Using Computer Vision in Medical Imaging</h2>
 
@@ -26,7 +26,7 @@ One of the main benefits of computer vision in medical imaging is fast, accurate
 Many computer vision applications have already been developed for medical imaging, including:
 
 - <strong>Automated tumor measurement on MRI or CT scans:</strong> A computer vision system can measure the size of a tumor more accurately and quickly than a doctor measuring by hand.
-- <strong>Early detection of eye disease:</strong> Specialized algorithms analyze a patient's retina images more accurately and give early warning of eye diseases such as diabetic retinopathy and macular degeneration.
+- <strong>Early detection of eye disease:</strong> Specialized algorithms analyze a patient's retinal images more accurately and give early warning of eye diseases such as diabetic retinopathy and macular degeneration.
 - <strong>Skin disease diagnosis:</strong> A computer vision system can analyze images of a patient's skin and classify conditions such as skin cancer, eczema, and psoriasis. This helps doctors make a diagnosis and choose the right treatment.
 
 <h2>Conclusion</h2>

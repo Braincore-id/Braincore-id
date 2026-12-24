@@ -17,9 +17,9 @@ The quality of the answers depends on the retrieval step. If the system does not
 
 Take an employee who asks, "What is the latest date I can submit a leave request?" A RAG system handles it in two stages.
 
-The preparation stage runs once and runs again whenever a document changes. The system splits the documents into short chunks, [usually no more than a few hundred tokens](https://www.anthropic.com/research/contextual-retrieval), then turns each chunk into a searchable form.
+The preparation stage runs once, then again whenever a document changes. The system splits the documents into short chunks, [usually no more than a few hundred tokens](https://www.anthropic.com/research/contextual-retrieval), then turns each chunk into a searchable form.
 
-The answering stage runs for every question. The system takes the top few chunks, puts them in the prompt together with the question, and the model writes the answer. The document codes go along too, so the answer can cite its source and the employee can check it.
+The answering stage runs for every question. The system takes the top few chunks, puts them in the prompt together with the question, and the model writes the answer. The document codes are included too, so the answer can cite its source and the employee can check it.
 
 ## When a company needs RAG
 
@@ -32,7 +32,7 @@ A small set of documents does not need RAG. Anthropic suggests that a knowledge 
 | Hundreds of documents that change often | RAG |
 | Answers that are numbers from a database, such as remaining leave days | A query to the source system |
 
-People often mix up the last row. The rule on how many leave days employees get lives in a document, while Budi's remaining leave lives in the HR system. RAG only fits the first.
+The last row is where people often get confused. The rule on how many leave days employees get lives in a document, while Budi's remaining leave lives in the HR system. RAG only fits the first.
 
 ## Testing retrieval with Python
 
@@ -127,7 +127,7 @@ Pertanyaan: Kapan paling lambat mengajukan cuti?
 
 ## Access rights belong in retrieval
 
-Board salary documents and the leave handbook must not sit in one index that everyone can search. OWASP lists this kind of leak under [vector and embedding weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) and recommends permission-aware storage. Filter documents by the user's rights before retrieval runs. Asking the model to keep secret the contents of documents it has already received is not enough.
+Board salary documents and the leave handbook must not sit in one index that everyone can search. OWASP lists this kind of leak under [vector and embedding weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) and recommends permission-aware storage. Filter documents by the user's rights before retrieval runs. Once the model has received a document, asking it to keep the contents secret is not enough.
 
 ## Estimating the running cost
 

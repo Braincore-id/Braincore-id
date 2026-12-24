@@ -11,9 +11,9 @@ ogImageAlt: "Illustration of a head with a brain and an AI chip"
 
 Artificial Intelligence, usually shortened to AI, is the field of computer science concerned with building computers or machines that can do tasks that normally require human intelligence. It covers a range of techniques, including machine learning, natural language processing, and pattern recognition.
 
-AI has grown quickly over the past few decades and is now used in many fields, including face recognition, self-driving cars, large-scale data analysis, and much more. The main goal of AI is to make computers capable of tasks that often call for understanding, abstract thinking, and decision-making, in a way similar to how people do them.
+AI has grown quickly over the past few decades and is now used in many fields, including face recognition, self-driving cars, large-scale data analysis, and much more. The main goal of AI is to let computers handle tasks that often call for understanding, abstract thinking, and decision-making, much as people do.
 
-One important part of AI is a machine's ability to learn from data. In machine learning, a computer can "teach" itself to recognize the patterns in existing data and then make predictions or decisions based on that data. This lets AI find patterns in complex data and make intelligent decisions from that information.
+One important part of AI is a machine's ability to learn from data. In machine learning, a computer can "teach" itself to recognize patterns in existing data and then make predictions or decisions based on them. This lets AI find patterns in complex data and make intelligent decisions from that information.
 
 AI has great potential to change many parts of our lives, from better healthcare to more efficient transportation. It also raises ethical and security questions that you need to consider when you develop and deploy this technology.
 

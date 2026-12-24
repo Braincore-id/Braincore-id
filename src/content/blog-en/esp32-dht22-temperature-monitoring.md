@@ -26,7 +26,7 @@ You need an ESP32 board, a DHT22 or AM2302 sensor, a 10 kiloohm resistor, and a 
 
 Place the 10 kiloohm resistor between VCC and the data pin, following [Adafruit's wiring guide](https://learn.adafruit.com/dht/connecting-to-a-dhtxx-sensor). Some DHT22 modules already include this resistor.
 
-Do not use GPIO34 through GPIO39 for the data pin. Espressif explains that [these pins can only be inputs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html), while the DHT library needs to send a signal to the sensor before reading its response.
+Do not use GPIO34 through GPIO39 for the data pin. Espressif explains that [these pins are input-only](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html), while the DHT library needs to send a signal to the sensor before reading its response.
 
 ## ESP32 program
 
@@ -90,7 +90,7 @@ The first line appears because the first reading finished before WiFi connected.
 
 ## Server for storing data and raising alarms
 
-This server uses only Python's standard library. Save it as `server.py` on a computer on the same WiFi network, then run it with `python server.py`. That computer's IP address is the one you put in the ESP32 program.
+This server uses only Python's standard library. Save it as `server.py` on a computer on the same WiFi network, then run it with `python server.py`. Use that computer's IP address in the ESP32 program.
 
 ```python
 import json
@@ -167,7 +167,7 @@ The `http.server` module [is not recommended for production](https://docs.python
 
 ## Setting up the alarm so it does not go off for no reason
 
-An alarm that fires every time a single number crosses the limit will often be wrong. Opening the warehouse door briefly can raise the temperature near the sensor while the goods inside are not yet affected. The server above uses three rules.
+An alarm that fires every time a single number crosses the limit will often be wrong. Opening the warehouse door briefly can raise the temperature near the sensor even though the goods inside are not yet affected. The server above uses three rules.
 
 1. The temperature must exceed `BATAS` (the limit) three times in a row. With a ten-second interval, a spike has to last about 20 seconds before the alarm fires.
 2. The alarm clears only after the temperature drops to `AMAN` (the safe level), one degree below the limit. This gap keeps the alarm from switching on and off repeatedly when the temperature hovers around 30 degrees.
@@ -236,4 +236,4 @@ Watch the `jumlah` (count) column. With a ten-second interval, a full hour holds
 - Unplug the device on purpose to confirm that the stopped-sending warning really appears
 - Decide who receives alarms outside working hours, then replace the body of `beri_tahu` with a channel that person reads
 
-How to choose a measuring point and run side-by-side recording with staff is covered in [IoT in industry: an example and how to get started](/en/blog/iot-in-industry-examples). If you need devices that are assembled and maintained for you, Braincore offers [IoT development services](/en/iot-development) that cover both, as well as projects with special requirements.
+To learn how to choose a measuring point and run side-by-side recording with staff, read [IoT in industry: an example and how to get started](/en/blog/iot-in-industry-examples). If you need devices that are assembled and maintained for you, Braincore offers [IoT development services](/en/iot-development) that cover both, as well as projects with special requirements.

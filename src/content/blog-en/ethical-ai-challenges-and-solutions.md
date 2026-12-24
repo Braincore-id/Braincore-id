@@ -13,20 +13,20 @@ Artificial intelligence (AI) has become an inseparable part of human life. As te
 
 <h2>Ethical AI Challenges</h2>
 
-AI is already used to predict what people need, make decisions with significant consequences, and even create works of art. As a technology this advanced takes on a larger role in people's lives, several ethical challenges appear that need to be addressed, including:
+AI is already used to predict what people need, make decisions with significant consequences, and even create works of art. As such an advanced technology takes on a larger role in people's lives, it raises several ethical challenges that need to be addressed, including:
 
 - Unfair and discriminatory decisions
-- Vulnerable data privacy and security
+- Data privacy and security vulnerabilities
 - Overreliance on AI technology
 - Manipulation and fraud
 
 <h2>Solutions to Ethical AI Challenges</h2>
 
-For AI to keep having a positive effect and stay useful to people, we need solutions that address the challenges of ethical AI, such as:
+For AI to keep having a positive effect and stay useful to people, we need solutions to these ethical challenges, such as:
 
 - Clear AI ethics guidelines that are widely applied
 - Strict review and oversight of AI systems
 - Public education and awareness about AI and how it is used
 - Technology that makes AI transparent and accountable
 
-Ethical AI deserves serious attention in the development and use of artificial intelligence. Everyone involved, including [Braincore.id](/en) as a technology company, governments, and the public, needs to work together to build an ethical and fair environment for AI development. That way, AI can remain a tool that benefits people and does not cause risky harm.
+Ethical AI deserves serious attention in the development and use of artificial intelligence. Everyone involved, including [Braincore.id](/en) as a technology company, governments, and the public, needs to work together to build an ethical and fair environment for AI development. That way, AI can remain a tool that benefits people and does not become a source of harm.

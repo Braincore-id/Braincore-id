@@ -9,7 +9,7 @@ coverAlt: "Three groups of points, each connected to its center point"
 ogImageAlt: "Three groups of points, each connected to its center point"
 ---
 
-To choose the number of clusters in K-Means clustering, run the algorithm for several values of k, then compare the inertia (the elbow method) and the silhouette score of each result. Pick the k with the highest silhouette that still makes sense to the people who will use the groups. Before that, put every feature on the same scale, because different scales can lead both methods to the wrong number.
+To choose the number of clusters in K-Means clustering, run the algorithm for several values of k, then compare the inertia (the elbow method) and the silhouette score of each result. Pick the k with the highest silhouette that still makes sense to the people who will use the groups. But first, put every feature on the same scale, because different scales can lead both methods to the wrong number.
 
 This article uses a segmentation example with 300 customers. The data is synthetic, built from three groups we already know, so you can tell whether each method gets the right answer.
 
@@ -21,13 +21,13 @@ You have to supply the value of k up front. The final result also depends on whe
 
 ## Two measures for choosing the number of clusters
 
-Inertia is the sum of squared distances from each data point to the centroid of its group. It almost always gets smaller as k grows, so the smallest inertia cannot serve as your guide. The elbow method looks for the point where the decrease starts to level off.
+Inertia is the sum of squared distances from each data point to the centroid of its group. It almost always gets smaller as k grows, so you cannot simply pick the k with the smallest inertia. The elbow method looks for the point where the decrease starts to level off.
 
 The silhouette score compares two distances for each data point: the average distance to members of its own group (a) and the average distance to the nearest neighboring group (b).
 
 The formula is s = (b - a) / the larger of a and b.
 
-Say a data point has an average distance of 2 from its own group and 5 from the neighboring group. Its value is (5 - 2) / 5 = 0.6. The final score is the average over all data points. It falls between -1 and 1, and [values near zero indicate overlapping groups](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html).
+Say a data point has an average distance of 2 from its own group and 5 from the neighboring group. Its score is (5 - 2) / 5 = 0.6. The final score is the average over all data points. It falls between -1 and 1, and [values near zero indicate overlapping groups](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html).
 
 ## Python code to compare values of k
 
@@ -64,7 +64,7 @@ for nama, data in {
         print(f"  k={k}  inertia={km.inertia_:.4g}  silhouette={sil:.3f}")
 ```
 
-In the code, "belum diskalakan" means unscaled, "sudah diskalakan" means scaled, and "data acak" means random data. We put the results from Python 3.13.17 and scikit-learn 1.10.0 into one table.
+In the code, "belum diskalakan" means unscaled, "sudah diskalakan" means scaled, and "data acak" means random data. The table below combines the results, run with Python 3.13.17 and scikit-learn 1.10.0.
 
 | k | Inertia (scaled) | Silhouette (scaled) | Silhouette (unscaled) | Silhouette (random data) |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ In the code, "belum diskalakan" means unscaled, "sudah diskalakan" means scaled,
 
 ### Feature scale decides the answer
 
-On the unscaled data, the highest silhouette lands at k = 2 with a score of 0.895. That number is very high, and the answer is wrong, because this data was generated from three groups. Spending runs into the hundreds of thousands, while the transaction count is in single digits. The distance between data points is effectively decided by rupiah alone, so frequent and infrequent buyers end up in the same group.
+On the unscaled data, the highest silhouette lands at k = 2 with a score of 0.895. The score is very high, but the answer is wrong, because this data was generated from three groups. Spending runs into the hundreds of thousands, while the transaction count is in single digits. The distance between data points is effectively determined by spending in rupiah alone, so frequent and infrequent buyers end up in the same group.
 
 After `StandardScaler` puts both features on the same range, the highest silhouette moves to k = 3 with a score of 0.804. Do not compare scores before and after scaling, because the distances are calculated in different spaces. Only compare values of k within the same data.
 
@@ -87,11 +87,11 @@ After `StandardScaler` puts both features on the same range, the highest silhoue
 
 From k = 2 to k = 3, inertia drops 87 percent. From k = 3 to k = 4, it drops only 17 percent. The elbow is clearly at 3.
 
-Research data is rarely this clear-cut. In a 2022 paper, Erich Schubert [urged researchers to stop using the elbow method](https://arxiv.org/abs/2212.12189) because its theoretical basis is weak and it easily leads to wrong conclusions. If your supervisor still asks for an elbow chart, show it alongside the silhouette score and do not make it your only reason.
+Research data is rarely this clear-cut. In a 2022 paper, Erich Schubert [urged researchers to stop using the elbow method](https://arxiv.org/abs/2212.12189) because its theoretical basis is weak and it easily leads to wrong conclusions. If your supervisor still asks for an elbow chart, show it alongside the silhouette score rather than making it your only justification.
 
 ### Using random data as a baseline
 
-K-Means always returns groups, even on data that has none. The last column of the table comes from random points spread evenly, and its silhouette still reaches 0.424 at k = 4.
+K-Means always returns groups, even on data that has none. The last column of the table comes from random points spread uniformly, and its silhouette still reaches 0.424 at k = 4.
 
 Build a baseline like this for your own data, using the same feature ranges. If the score on your real data is only slightly above the score on random data, the groups may not be real. In this example the gap is wide: 0.804 against 0.424.
 
@@ -132,7 +132,7 @@ The scores are 0.681 for k = 2, 0.553 for k = 3, and 0.498 for k = 4. Two of the
 
 ## When K-Means is a poor fit
 
-K-Means relies on the distance to a center point, so elongated or curved groups often get cut apart. Outliers also pull centroids toward them. For categorical data such as gender or city, an average has no meaning, and methods built for categorical data are a better choice to try.
+K-Means relies on the distance to a center point, so elongated or curved groups often get cut apart. Outliers also pull centroids toward them. For categorical data such as gender or city, an average has no meaning, so try methods built for categorical data instead.
 
 If every data point already has a label, you do not need clustering. Use classification instead, for example with [Random Forest for an undergraduate thesis](/en/blog/random-forest-classification-python).
 
@@ -144,4 +144,4 @@ If every data point already has a label, you do not need clustering. Use classif
 - The silhouette on random data as a baseline
 - The average of each group in original units and the reason for choosing k
 
-Braincore does clustering on numeric and categorical data as part of its services. If you want this kind of segmentation to run on your company's data, see [Braincore's machine learning services](/en/machine-learning-services) for model building and deployment options.
+Braincore's services include clustering on numeric and categorical data. If you want this kind of segmentation to run on your company's data, see [Braincore's machine learning services](/en/machine-learning-services) for model building and deployment options.

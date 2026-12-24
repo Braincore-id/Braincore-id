@@ -11,7 +11,7 @@ ogImageAlt: "Illustration of natural language processing with a robot icon"
 
 <h2>Introduction</h2>
 
-Have you ever thought about how a computer "understands" human language? Many people think computers can only process data and numbers, but computers can also process human language through a technology called Natural Language Processing (NLP).
+Have you ever wondered how a computer "understands" human language? Many people think computers can only process data and numbers, but computers can also process human language through a technology called Natural Language Processing (NLP).
 
 <h2>What Is Natural Language Processing?</h2>
 
@@ -19,7 +19,7 @@ Natural Language Processing is a branch of computer science that focuses on proc
 
 <h2>How Do Computers Understand Human Language?</h2>
 
-In NLP, a computer understands human language through several complex processing stages:
+In NLP, a computer works through several complex processing stages to understand human language:
 
 - <strong>Parsing:</strong> The computer breaks text into smaller pieces, such as words, sentences, and phrases. This helps it understand sentence structure and the relationships between words.
 - <strong>Understanding:</strong> The computer uses dictionaries and grammar rules to understand words and the meaning they carry.

@@ -9,13 +9,13 @@ coverAlt: "How AI sees and understands images"
 ogImageAlt: "Illustration of a robot face with a brain icon"
 ---
 
-Computer vision is one of the fastest-growing technologies in artificial intelligence (AI) over the last few years. It lets machines and computers see, analyze, and understand images and videos the way people do. Because of it, AI can be put to work in medicine, the automotive industry, security, and many other fields.
+Computer vision is one of the fastest-growing technologies in artificial intelligence (AI) over the last few years. It lets machines and computers see, analyze, and understand images and videos the way people do. This makes it possible to put AI to work in medicine, the automotive industry, security, and many other fields.
 
-It may sound futuristic, but computer vision has been around since the 1960s. Only in the last few years has it become a common topic and started to be used widely across industries.
+It may sound futuristic, but computer vision has been around since the 1960s. Only in the last few years, though, has it become a common topic and seen wide use across industries.
 
 <h2>How Computer Vision Works</h2>
 
-To understand images and videos the way people do, computer vision uses an approach similar to the human brain. First, the system breaks an image or video into pixels, and specific algorithms then process and analyze them. These algorithms can tell patterns and objects apart, so the machine can work out what the image contains.
+To understand images and videos the way people do, computer vision uses an approach similar to how the human brain works. First, the system breaks an image or video into pixels, which specific algorithms then process and analyze. These algorithms can tell patterns and objects apart, so the machine can work out what the image contains.
 
 <h2>Image Recognition</h2>
 
@@ -27,6 +27,6 @@ Besides recognizing objects, computer vision can separate and identify the indiv
 
 <h2>Applications of Computer Vision</h2>
 
-Computer vision is already used in many fields, with plenty of practical applications. In medicine, AI can help doctors diagnose diseases by processing scan results and other medical images. In the automotive industry, computer vision is used to build self-driving cars that can see and recognize what is around them. AI is also used for face recognition and security, where it makes monitoring and identifying people easier.
+Computer vision already has plenty of practical applications across many fields. In medicine, AI can help doctors diagnose diseases by processing scan results and other medical images. In the automotive industry, computer vision is used to build self-driving cars that can see and recognize what is around them. AI is also used for face recognition and security, where it makes monitoring and identifying people easier.
 
-Computer vision is a very useful AI technology that is already applied in many fields. As AI develops quickly, the technology will become more capable and have a positive effect on everyday life. At [Braincore.id](/en), we are ready to help you put computer vision to work for your business or project. Our team of experts will work with you to build an innovative solution that fits your needs. Start exploring the technology with a <a href="/en/consultation" target="_blank">free consultation</a> with us. Contact us now to take your business further with computer vision.
+Computer vision is a very useful AI technology that is already applied in many fields. As AI continues to develop quickly, the technology will become more capable and have a positive effect on everyday life. At [Braincore.id](/en), we are ready to help you put computer vision to work for your business or project. Our team of experts will work with you to build an innovative solution that fits your needs. Book a <a href="/en/consultation" target="_blank">free consultation</a> with us to start exploring the technology. Contact us now to take your business further with computer vision.

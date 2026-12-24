@@ -15,18 +15,18 @@ image:
 
 Forecasting estimates future values from data recorded in sequence. In an undergraduate thesis, forecasting suits research questions about sales trends, visitor counts, energy consumption, or any other indicator measured at regular intervals. ARIMA is one of the classic methods for time series data with autocorrelation.
 
-ARIMA stands for AutoRegressive Integrated Moving Average. This article uses the weekly CO2 sample data that ships with the statsmodels package and resamples it to monthly values to show the ARIMA forecasting workflow for a thesis. The data is only practice material. Replace it with your own research data once you understand the order of the checks and the evaluation.
+ARIMA stands for AutoRegressive Integrated Moving Average. To show the ARIMA forecasting workflow for a thesis, this article uses the weekly CO2 sample data that ships with the statsmodels package, resampled to monthly values. The data is only practice material. Replace it with your own research data once you understand the order of the checks and the evaluation.
 
 <h2>Understanding the ARIMA order</h2>
 
 ARIMA(p, d, q) has three components. p is the number of lags of past values in the autoregressive part, d is the number of differencing steps that make the data more stationary, and q is the number of lags of forecast errors in the moving average part. You can add a seasonal order when a pattern repeats every 12 months, as it does in monthly data. In the code below, seasonal\_order=(1, 1, 1, 12) marks a yearly pattern.
 
-ARIMA assumes a relationship between values over time. The model does not automatically capture policy changes or unusual events that are not reflected in the historical data. If the data shows heteroskedasticity or large outliers, a transformation or a different model may fit better.
+ARIMA assumes that values are related over time. The model does not automatically capture policy changes or unusual events that are not reflected in the historical data. If the data shows heteroskedasticity or large outliers, a transformation or a different model may fit better.
 
 <h2>A forecasting workflow you can defend</h2>
 
 1. Define the target, the data frequency, and the forecast horizon. A 12-month forecast from monthly data is not the same as a 12-day forecast from daily data.
-2. Check the plot and the missing values. Do not fill every missing value without explaining why.
+2. Plot the data and check for missing values. Do not fill every missing value without explaining why.
 3. Test for stationarity, for example with the augmented Dickey-Fuller (ADF) test. If the p-value is high, you may need differencing. Run the test on the training data, not on the whole dataset.
 4. Choose the p, d, q order using ACF, PACF, AIC, or a grid search on the training data. Do not choose the order based on test data scores.
 5. Check the residuals with plots, autocorrelation, and relevant tests. Residuals that still show a pattern mean the model has not captured all the information.
@@ -79,7 +79,7 @@ print("First 3 months of the forecast:")
 print(pred.head(3).round(1).to_string())
 </code></pre>
 
-This is the output we got when running the code with Python 3.13.18, scikit-learn 1.10.0, and statsmodels 0.14.6 as well as 0.15.0:
+Here is the output we got when we ran the code with Python 3.13.18, scikit-learn 1.10.0, and statsmodels (both 0.14.6 and 0.15.0):
 
 <pre class="article-code article-output" tabindex="0" role="region" aria-label="Output of the ARIMA forecasting example"><code>ADF p-value (training data): 0.999
 Seasonal naive RMSE: 2.07
@@ -102,9 +102,9 @@ MAE is easy to read because it uses the same units as the data. RMSE gives more 
 
 <h2>Avoiding common mistakes</h2>
 
-Do not shuffle time series data when you split it into training and test sets. If the last month ends up in the training data and an earlier month ends up in the test data, the model gets information from the future. This mistake inflates the evaluation and does not reflect real use.
+Do not shuffle time series data when you split it into training and test sets. If the last month ends up in the training data and an earlier month ends up in the test data, the model gets information from the future. This mistake inflates the evaluation scores and does not reflect real-world use.
 
-Do not pick the ARIMA order over and over based on test data scores. Keep the test data for the final evaluation, after you have chosen a candidate using the training and validation data. For a thesis, record every candidate and the reason you chose it so the process can be reproduced.
+Do not keep choosing the ARIMA order based on test data scores. Keep the test data for the final evaluation, after you have chosen a candidate using the training and validation data. For a thesis, record every candidate and the reason you chose it so the process can be reproduced.
 
 The model in this code is already a SARIMA with order (1, 1, 1)(1, 1, 1, 12). If the seasonal pattern is not captured well or the residuals still show a pattern, try other orders and compare the results on the training or validation data. LSTM can be an alternative, especially for large datasets and non-linear patterns, but it needs more work on architecture, normalization, and tuning. LSTM is not automatically better than ARIMA.
 

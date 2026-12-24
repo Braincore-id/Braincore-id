@@ -19,13 +19,13 @@ At Braincore, the Forward Deployed Engineer (FDE) service covers this work for A
 
 <h2>What does Forward Deployed Engineer mean?</h2>
 
-Companies use the term Forward Deployed Engineer for an engineer placed with users or a client team for the duration of a project. The emphasis is on staying close to the real problem and owning the work of making the solution usable. The mix of tasks differs from company to company. Some FDEs spend more time writing applications, while others spend more time on data and integration.
+Companies use the term Forward Deployed Engineer for an engineer placed with users or a client team for the duration of a project. The emphasis is on staying close to the real problem and taking ownership of making the solution usable. The mix of tasks differs from company to company. Some FDEs spend more time writing applications, while others spend more time on data and integration.
 
-The role combines technical skill with fieldwork. The engineer needs to understand the system well enough to make technical decisions, and to stay close enough to users to know which parts slow their work down. That is why an FDE often connects operational needs with decisions about architecture, data, and models.
+The role combines technical skill with fieldwork. The engineer needs to understand the system well enough to make technical decisions, and stay close enough to users to know which parts slow their work down. That is why an FDE often connects operational needs with decisions about architecture, data, and models.
 
 <h2>Tasks of a Forward Deployed Engineer</h2>
 
-The tasks depend on the project, but some work comes up often.
+The tasks depend on the project, but some kinds of work come up often.
 
 - Mapping the workflow by interviewing users, observing manual steps, and recording the data and systems involved.
 - Setting priorities with the problem owner, including separating urgent needs from features that are not needed yet.
@@ -37,7 +37,7 @@ On a smaller project, one engineer can handle most of these steps. On a larger p
 
 <h2>Skills the role requires</h2>
 
-Software engineering skill remains the core. The engineer needs to read existing code, design small and safe changes, understand APIs and databases, and know how the application is run. For AI projects, the engineer also needs to know about model evaluation, data quality, and the risk of incorrect output.
+Software engineering skills remain the core of the role. The engineer needs to read existing code, design small and safe changes, understand APIs and databases, and know how the application is run. For AI projects, the engineer also needs to understand model evaluation, data quality, and the risk of incorrect output.
 
 Beyond technical skill, an FDE needs to ask clear questions, explain options in language users understand, and record decisions. Testing assumptions matters too, because the initial request often does not reflect the state of the data or the operational constraints. An engineer who only waits for a complete specification tends to miss problems that appear only when users try the system.
 
@@ -47,11 +47,11 @@ A software engineer usually works on a component or product with a team already 
 
 A consultant helps an organization understand the problem, choose an approach, and draw up a plan. An FDE takes on the extra responsibility of building and releasing part of the solution. Where one role ends and the other begins can vary between providers, so ask who writes the code, who tests it, and who handles the handover.
 
-The FDE role can also overlap with a product engineer or a technical consultant. What sets it apart is the emphasis on owning the build together with the team until the solution is usable.
+The FDE role can also overlap with a product engineer or a technical consultant. What sets it apart is the emphasis on owning the build alongside the team until the solution is usable.
 
 <h2>When does a team need an FDE?</h2>
 
-Your team can consider an FDE when some of the following conditions apply.
+Consider an FDE when some of the following conditions apply to your team.
 
 - An operational process takes up a lot of time, and its data is spread across several systems.
 - An AI prototype exists, but it is not yet clear how to integrate it into the applications people use every day.
@@ -66,6 +66,6 @@ Braincore runs FDE projects in four stages: choosing priorities, building a firs
 
 This approach lets your team see progress step by step without waiting for every feature to be finished. Each stage produces evidence you can check, so decisions to continue or change priorities are based on the work delivered.
 
-Braincore is open to discussing FDE projects with teams that want to build AI or software solutions together with engineers. Visit the service page to see the scope of work, example projects, and common questions before you start a discussion.
+Braincore is open to discussing FDE projects with teams that want to build AI or software solutions alongside engineers. Visit the service page to see the scope of work, example projects, and common questions before you start a discussion.
 
 <a class="article-cta" href="/en/fde">See the Forward Deployed Engineer service</a>

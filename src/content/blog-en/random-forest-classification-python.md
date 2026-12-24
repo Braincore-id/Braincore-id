@@ -13,7 +13,7 @@ image:
   height: 630
 ---
 
-Classification is a machine learning method that assigns data to predefined classes. In an undergraduate thesis, a question such as whether a record belongs to category A or B can be answered with classification when labeled data is available. Random Forest can be a good first choice for tabular data because it can model non-linear relationships and gives a measure of how much each feature contributes.
+Classification is a machine learning method that assigns data to predefined classes. In an undergraduate thesis, you can answer a question such as whether a record belongs to category A or B with classification, as long as you have labeled data. Random Forest can be a good first choice for tabular data because it can model non-linear relationships and gives a measure of how much each feature contributes.
 
 This article walks through a working example of Random Forest classification for a thesis in Python. It uses a dataset that ships with scikit-learn, not your research data. Once you understand what each step means, you can swap in your own dataset.
 
@@ -23,15 +23,15 @@ Random Forest builds many decision trees. Each tree is trained on a bootstrap sa
 
 Because each tree sees a slightly different sample and set of features, the other trees can offset the mistakes of any one tree. Random Forest usually does not need feature scaling. You still need preprocessing: check missing values, categories, duplicates, and irrelevant features before you train the model.
 
-<h2>When does this method suit a thesis?</h2>
+<h2>When is this method a good fit for a thesis?</h2>
 
-Choose Random Forest when the labels are clearly defined, the data comes as a table, and the relationship between features and classes may not be linear. The model also helps when you need to understand which features contribute most, through feature importance. Feature importance is not evidence of causation, so treat it as a hint, not a cause.
+Choose Random Forest when the labels are clearly defined, the data comes as a table, and the relationship between features and classes may not be linear. The model also helps when you need to know which features contribute most, because it reports feature importance. Feature importance is not evidence of causation, so treat it as a hint, not a cause.
 
 If your research goal requires interpreting coefficients or the direction of an effect, logistic regression may fit better. SVM can serve as a comparison if you want to test a decision boundary with a margin. Evaluate both on the same data split so the comparison is fair.
 
 For time series data where the question is predicting future values, forecasting is the better fit. You can read the [ARIMA forecasting example for a thesis](/en/blog/arima-forecasting-python) after you finish this classification example.
 
-<h2>Preparing the data without leaking into the test set</h2>
+<h2>Preparing the data without leaking test data</h2>
 
 Split the training and test data before you do feature selection, imputation, or class imbalance handling. If you compute those steps from the whole dataset, information from the test data leaks into training and the evaluation scores come out too optimistic. This is called data leakage.
 
@@ -100,7 +100,7 @@ print(
 )
 </code></pre>
 
-This is the condensed output we got when running the code with Python 3.13.18 and scikit-learn 1.10.0:
+Here is the condensed output we got when we ran the code with Python 3.13.18 and scikit-learn 1.10.0:
 
 <pre class="article-code article-output" tabindex="0" role="region" aria-label="Condensed output of the Random Forest classification example"><code>CV macro F1: 0.958 +/- 0.016
 Accuracy: 0.947
@@ -113,9 +113,9 @@ Confusion matrix:
 
 The macro F1 from cross-validation averages the balance between precision and recall for each class. A value of 0.958 with a standard deviation of 0.016 shows fairly consistent performance across the five folds of the sample training data. The test data is then used once to measure the final accuracy of 0.947.
 
-The confusion matrix shows 40 malignant samples predicted correctly and 2 wrongly predicted as benign. 4 benign samples were wrongly predicted as malignant, while the other 68 were correct. The full report from the code also shows a precision of 0.909 and recall of 0.952 for the malignant class, and a precision of 0.971 and recall of 0.944 for the benign class.
+The confusion matrix shows 40 malignant samples predicted correctly and 2 wrongly predicted as benign. Of the benign samples, 4 were wrongly predicted as malignant, while the other 68 were correct. The full report from the code also shows a precision of 0.909 and recall of 0.952 for the malignant class, and a precision of 0.971 and recall of 0.944 for the benign class.
 
-These numbers apply to the data and the split in the example above. Do not turn them into a general claim about Random Forest performance, or use them as your thesis conclusion without running your own research data. The results can change with library versions, data splits, and hyperparameters.
+These numbers apply to the data and the split in the example above. Do not turn them into a general claim about Random Forest performance, or use them as your thesis conclusion without running the analysis on your own research data. The results can change with library versions, data splits, and hyperparameters.
 
 Consider which type of error hurts your research more. High accuracy can hide low recall on a minority class. Report precision, recall, F1, and the confusion matrix so readers can judge the model as a whole. Also compare against a baseline, for example a model that always predicts the majority class, so the model's score has a meaningful point of comparison.
 

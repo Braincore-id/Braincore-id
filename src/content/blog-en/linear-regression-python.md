@@ -9,7 +9,7 @@ coverAlt: "Scattered points with a regression line and the residual distance of 
 ogImageAlt: "Scattered points with a regression line and the residual distance of each point"
 ---
 
-You can run a linear regression in Python in one line with `statsmodels`, and the result is a line equation that estimates one number from others. What decides the quality of your thesis or report is how you read the result: how large the coefficients are, how wide their uncertainty ranges are, and whether the independent variables overlap with each other.
+You can run a linear regression in Python in one line with `statsmodels`, and the result is a line equation that estimates one number from others. The quality of your thesis or report depends on how you read the result: how large the coefficients are, how wide their uncertainty ranges are, and whether the independent variables overlap with each other.
 
 This article starts with a hand calculation on five data points, then moves to a multiple regression on 120 synthetic rows. Because we generated that data ourselves, the correct answer is known, and you can see when the regression gets it right and when it misleads you.
 
@@ -17,7 +17,7 @@ This article starts with a hand calculation on five data points, then moves to a
 
 Simple linear regression uses one independent variable. Its form is y = a + bx. The value b is the slope of the line, the change in y when x goes up by one unit, and a is the value of y when x equals zero.
 
-Say a shop records its advertising spend and the number of sales over five weeks. The numbers are examples.
+Say a shop records its advertising spend and the number of units sold over five weeks. The numbers are examples.
 
 | Week | Advertising (million rupiah) | Sales (units) |
 |---|---|---|
@@ -27,9 +27,9 @@ Say a shop records its advertising spend and the number of sales over five weeks
 | 4 | 4 | 21 |
 | 5 | 5 | 26 |
 
-Mean advertising is 3 and mean sales is 19. For each week, multiply how far advertising is from its mean by how far sales is from its mean, then add them up: 12 + 4 + 0 + 2 + 14 = 32. The sum of squared advertising deviations is 4 + 1 + 0 + 1 + 4 = 10. The slope is 32 / 10 = 3.2 and the intercept is 19 - 3.2 x 3 = 9.4.
+Mean advertising is 3 and mean sales is 19. For each week, multiply how far advertising is from its mean by how far sales are from their mean, then add them up: 12 + 4 + 0 + 2 + 14 = 32. The sum of squared advertising deviations is 4 + 1 + 0 + 1 + 4 = 10. The slope is 32 / 10 = 3.2 and the intercept is 19 - 3.2 x 3 = 9.4.
 
-The equation becomes sales = 9.4 + 3.2 x advertising. On this data, each extra million rupiah of advertising goes with roughly 3.2 more units sold. The code below checks the calculation. The variable names are Indonesian: `iklan` is advertising and `penjualan` is sales.
+The equation is sales = 9.4 + 3.2 x advertising. On this data, each extra million rupiah of advertising goes with roughly 3.2 more units sold. The code below checks the calculation. The variable names are Indonesian: `iklan` is advertising and `penjualan` is sales.
 
 ```python
 import numpy as np
@@ -56,7 +56,7 @@ Multiple regression uses more than one independent variable. Install the package
 python -m pip install statsmodels scikit-learn
 ```
 
-The sample data has 120 rows, with advertising (`iklan`) in millions of rupiah, discount (`diskon`) in percent, and visitors (`pengunjung`) as a head count. Sales (`penjualan`) come from the formula 20 + 3 x advertising + 0.8 x discount, plus random noise. The visitors column is deliberately made to follow advertising and is not used in the sales formula.
+The sample data has 120 rows, with advertising (`iklan`) in millions of rupiah, discount (`diskon`) in percent, and visitors (`pengunjung`) as a head count. Sales (`penjualan`) come from the formula 20 + 3 x advertising + 0.8 x discount, plus random noise. The visitors column is deliberately built to track advertising and is not used in the sales formula.
 
 ```python
 import numpy as np
@@ -123,9 +123,9 @@ The [NIST statistics handbook](https://www.itl.nist.gov/div898/handbook/pmd/sect
 
 Multicollinearity happens when the independent variables explain each other. In model 2, advertising and visitors carry almost the same information, so the regression struggles to split the effect between them. As a result, the visitors coefficient turns negative and the width of the advertising coefficient's range grows from about 0.7 to 4.5.
 
-The usual measure is VIF. The cutoff differs between references. The [statsmodels documentation](https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html) mentions one recommendation: a value above 5 indicates that a variable is highly correlated with the other independent variables. State the cutoff you use and its source.
+The usual measure is VIF. References differ on the cutoff. The [statsmodels documentation](https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html) mentions one recommendation: a value above 5 indicates that a variable is highly correlated with the other independent variables. State the cutoff you use and its source.
 
-If VIF is high, decide which variable answers your research question and drop the others, as in model 3. If your goal is only prediction and the relationships between variables do not change, multicollinearity is less often a problem.
+If VIF is high, decide which variable answers your research question and drop the others, as in model 3. If your goal is only prediction and the relationships between variables do not change, multicollinearity is less of a problem.
 
 ## Checking the residuals
 
@@ -149,7 +149,7 @@ For your own data, plot the residuals against the predicted values. If the sprea
 
 ## Testing predictive performance
 
-If you use regression to predict, measure its error on data that was not used to train the model. Compare it with the simplest possible guess, which always answers the mean.
+If you use regression to predict, measure its error on data that was not used to train the model. Compare it with the simplest possible guess, which always predicts the mean.
 
 ```python
 from sklearn.dummy import DummyRegressor

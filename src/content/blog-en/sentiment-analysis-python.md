@@ -11,11 +11,11 @@ ogImageAlt: "Horizontal lines sorted from positively weighted words to negativel
 
 You can do sentiment analysis in Python in four steps: label the reviews, clean the text, turn the text into numbers with TF-IDF, then train a classifier such as Naive Bayes or SVM. For Indonesian text, the step to watch is stopword removal. The default Sastrawi stopword list contains "tidak" (not) and "belum" (not yet), so "pelayanan belum memuaskan" (the service is not yet satisfying) becomes "pelayanan memuaskan" (the service is satisfying).
 
-This article shows the problem with code you can run, then gives you a safer pipeline layout for an undergraduate thesis. The data and the tools here are Indonesian, so the examples keep the original Indonesian text, and the explanations around each block say what the words mean.
+This article shows the problem with code you can run, then gives you a safer pipeline setup for an undergraduate thesis. The data and the tools here are Indonesian, so the examples keep the original Indonesian text, and the explanations around each block say what the words mean.
 
 ## Label the data before you touch a model
 
-A model learns from labels, so label quality caps the final result. Star ratings work as starting labels, but check the examples. A five-star review that says "tolong diperbaiki, sering keluar sendiri" (please fix this, it keeps closing on its own) should not be labeled positive.
+A model learns from labels, so label quality caps the final result. Star ratings work as starting labels, but spot-check them. A five-star review that says "tolong diperbaiki, sering keluar sendiri" (please fix this, it keeps closing on its own) should not be labeled positive.
 
 An approach that is easier to defend in front of your thesis committee is to have two labelers work separately. Write a one-page labeling guide, then measure their agreement with Cohen's kappa. The example below uses 100 made-up reviews. The two labelers agree on 80 of them.
 
@@ -70,7 +70,7 @@ The first two sentences flip their meaning: "the service is not yet satisfying" 
 
 Stemming, which strips affixes, makes several forms of a word count as one feature. Sastrawi turns "mengecewakan" (disappointing) and "kekecewaan" (disappointment) into "kecewa", and that helps. But the same version turns "memuaskan" (satisfying) into "muas" and "kepuasan" (satisfaction) into "puas", so two words with the same meaning stay separate.
 
-A riskier case is "diperbaiki" (to be fixed), which becomes "baik" (good). A review that says "tolong diperbaiki" (please fix this) then contributes a word that usually appears in positive reviews. Try the most frequent words in your data before you decide to use stemming.
+A riskier case is "diperbaiki" (to be fixed), which becomes "baik" (good). A review that says "tolong diperbaiki" (please fix this) then contributes a word that usually appears in positive reviews. Run the most frequent words in your data through the stemmer before you decide to use it.
 
 ```python
 from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
@@ -149,11 +149,11 @@ The second row barely moves from the first. TF-IDF on single words counts "tidak
 
 ### Limits of this experiment
 
-The 0.997 score comes from short sentences with a small vocabulary. Real reviews contain typos, abbreviations, sarcasm, and two opinions in one sentence, so do not aim for that number. The gap between rows on your data may also be much smaller. What you should copy is the way of comparing: same data, same folds, and only one thing changed at a time.
+The 0.997 score comes from short sentences with a small vocabulary. Real reviews contain typos, abbreviations, sarcasm, and two opinions in one sentence, so do not aim for that number. The gap between rows on your data may also be much smaller. What you should copy is the comparison method: same data, same folds, and only one thing changed at a time.
 
 ## Swap the sample data for your own
 
-Save your reviews in a CSV file with `teks` (text) and `label` columns, then replace the data-generating part with the code below. This snippet drops texts that are exact duplicates once the case and spacing are normalized.
+Save your reviews in a CSV file with `teks` (text) and `label` columns, then replace the data-generating part with the code below. This snippet drops texts that are exact duplicates once case and spacing are normalized.
 
 ```python
 import csv
@@ -167,7 +167,7 @@ with open("ulasan.csv", encoding="utf-8", newline="") as berkas:
 teks, label = list(data), list(data.values())
 ```
 
-You need to drop duplicate reviews because identical copies can land in the training data and the test data at the same time. The model then looks smart when it is only remembering. If two duplicate reviews have different labels, the code above keeps the last label, so check those cases by hand.
+You need to drop duplicate reviews because identical copies can land in the training data and the test data at the same time. The model then looks smart when it is only memorizing. If two duplicate reviews have different labels, the code above keeps the last label, so check those cases by hand.
 
 Keep `TfidfVectorizer` inside `make_pipeline`. That way the vocabulary and the TF-IDF weights are recomputed from the training data only, in every fold.
 
