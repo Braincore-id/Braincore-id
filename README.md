@@ -100,6 +100,10 @@ Isi dengan Markdown biasa: **tebal**, *miring*, [tautan](/consultation), daftar 
 
 Setelah menambah artikel, jalankan `npm run build` dan `npm run check`.
 
+## Foto beranda
+
+Foto prestasi, portofolio, dan tim ada di `public/static/images/`. Setelah menambah foto, jalankan `npm run images:small` supaya ponsel memuat salinan 640 px.
+
 ## Versi Inggris
 
 Setiap halaman Indonesia kecuali `/affiliate` punya pasangan di `/en`. Alamatnya diatur di `src/i18n/routes.ts`; slug portofolio sama di dua bahasa, slug artikel Inggris adalah nama file di `src/content/blog-en/`.

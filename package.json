@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "node scripts/serve.mjs dist 8888",
     "check": "astro check",
+    "images:small": "node scripts/small_images.mjs",
     "check:i18n": "python3 scripts/check_i18n.py",
     "astro": "astro"
   },
