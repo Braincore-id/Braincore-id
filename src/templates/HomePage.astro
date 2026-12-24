@@ -1,0 +1,370 @@
+---
+import Base from "../layouts/Base.astro";
+import ArticleList from "../components/ArticleList.astro";
+import ExternalIcon from "../components/ExternalIcon.astro";
+import LineArt from "../components/LineArt.astro";
+import PhotoViewer from "../components/PhotoViewer.astro";
+import { footers } from "../data/footer";
+import { algoNetworkUnits, clients, media, technologies, works } from "../data/home";
+import { organization } from "../data/organization";
+import { publications } from "../data/publications";
+import { text } from "../i18n";
+import { localize, type Lang } from "../i18n/routes";
+import { consultationSlice, homeHero } from "../lib/compositions";
+import type { ArticleCard } from "../lib/blog";
+
+interface Props {
+  lang: Lang;
+  /** The six newest articles in this language. */
+  articles: ArticleCard[];
+}
+
+const { lang, articles } = Astro.props;
+const t = text[lang];
+const h = t.home;
+const l = (href: string) => localize(href, lang);
+const { "@context": _, ...org } = organization(t.ui.organizationDescription);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      {
+        "@type": "WebSite",
+        "@id": "https://braincore.id/#website",
+        name: "Braincore.id",
+        url: "https://braincore.id/",
+        inLanguage: t.ui.inLanguage,
+        publisher: {
+          "@id": "https://braincore.id/#organization",
+        },
+      },
+    ],
+  },
+];
+
+const art = homeHero();
+const slice = consultationSlice();
+const latestPapers = publications.slice(0, 3);
+const utm = (href: string) => `${href}?utm_source=braincore.id&utm_medium=referral&utm_campaign=algo_network&utm_content=home_services`;
+const rename = (value: string) => h.portfolio.rename[value] ?? value;
+const [lead, ...moreWorks] = works.map((work) => ({ ...work, title: rename(work.title), href: l(work.href), image: { ...work.image, alt: rename(work.image.alt) } }));
+// Descending sizes after the lead piece: two halves, three thirds, four quarters.
+const workSpan = (i: number) => (i < 2 ? "md:col-span-5" : i < 4 ? "md:col-span-6" : i < 7 ? "md:col-span-4" : "md:col-span-3");
+const [mainShot, secondShot, ...otherShots] = h.achievements.items;
+const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publication.list.months[month] ?? month);
+---
+
+
+<Base seo={h.seo} jsonLd={jsonLd} organization={false} footer={footers(t.footer, lang).home} current={l("/")} lang={lang} path={l("/")}>
+  <section id="hero" class="on-dark relative isolate overflow-hidden bg-navy text-white md:min-h-[calc(100svh-var(--spacing-header))]">
+    <LineArt art={art.wide} animate class="absolute inset-0 -z-10 hidden h-full w-full md:block" align="xMaxYMid slice" />
+    <LineArt art={art.narrow} animate class="block h-auto w-full md:hidden" />
+    <div class="wrap flex flex-col justify-end pt-2 pb-14 md:min-h-[calc(100svh-var(--spacing-header))] md:pt-24 md:pb-20">
+      <h1 class="max-w-[13ch] text-display">{h.hero.title}</h1>
+      <p class="mt-5 max-w-[34rem] font-serif text-lg leading-relaxed text-haze md:text-xl">
+        {h.hero.lead}
+      </p>
+      <div class="mt-8">
+        <a href="#about" class="btn">{h.hero.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" aria-labelledby="clients-title" class="py-section-sm">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-3">
+        <h2 id="clients-title" class="text-xl">{h.clients.title}</h2>
+        <p class="mt-1 text-brand">{h.clients.text}</p>
+      </div>
+      <ul class="col-span-4 flex flex-wrap items-center gap-x-10 gap-y-7 md:col-span-9 md:gap-x-12">
+        {clients.map((logo) => (
+          <li><img src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} loading="lazy" decoding="async" class="logo-h w-auto object-contain" style={`--h:${logo.h}px`} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title" class="border-t border-rule py-section">
+    <div class="wrap grid-12 gap-y-12">
+      <div class="col-span-4 md:col-span-7">
+        <h2 id="about-title" class="kicker">{h.about.kicker}</h2>
+        <h3 class="mt-6 text-xl">{h.about.background}</h3>
+        <div class="mt-4 space-y-5 font-serif text-statement">
+          <p>{h.about.paragraphs[0]}</p>
+          <p class="text-brand">{h.about.paragraphs[1]}</p>
+        </div>
+      </div>
+      <div class="col-span-4 md:col-span-4 md:col-start-9 md:pt-14">
+        <p>{h.about.vision}</p>
+        <ol class="rule-list mt-5 border-y border-rule">
+          {h.about.missions.map((mission, i) => <li class="flex gap-4 py-4"><span class="font-medium text-brand">{i + 1}</span><span>{mission}</span></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="bg-mist py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-8">
+        <div class="col-span-4 md:col-span-5">
+          <h2 class="text-title">{h.services.title}</h2>
+          <p class="mt-4 max-w-md">{h.services.text}</p>
+        </div>
+        <div class="col-span-4 md:col-span-6 md:col-start-7">
+          <a href={l("/fde")} class="group block border-t-2 border-navy pt-5">
+            <span class="block text-title underline decoration-accent decoration-2 underline-offset-8 group-hover:text-brand">Forward Deployed Engineering</span>
+            <span class="mt-3 block font-serif text-lg text-brand">{h.services.fde}</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 space-y-8 md:mt-24 md:space-y-16">
+        {h.services.groups.map((group) => (
+          <div class="grid-12 gap-y-4">
+            <div class="col-span-4 flex items-center justify-between gap-4 md:col-span-3 md:block">
+              <h3 class="font-medium">{group.label}</h3>
+              {group.page && <a class="link inline-flex min-h-11 items-center text-2xs md:mt-1" href={l(group.page.href)}>{group.page.label}</a>}
+            </div>
+            <ul class="rule-list col-span-4 border-y border-rule md:col-span-9">
+              {group.items.map((item) => (
+                <li class="py-2.5 leading-snug sm:grid sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-x-8 sm:py-3.5 sm:leading-relaxed">
+                  <h4 class="inline text-base font-medium sm:block">{item.name}</h4>
+                  <p class="inline text-[0.975rem] text-brand before:content-['_'] sm:block sm:text-base sm:before:content-none">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="algo-network-title" class="py-section-sm">
+    <div class="wrap">
+      <h2 id="algo-network-title" class="text-xl">{h.algoNetwork.title}</h2>
+      <ul class="mt-8 grid grid-cols-2 border-t border-rule lg:grid-cols-3">
+        {algoNetworkUnits.map((unit) => (
+          <li class="border-b border-rule odd:border-r odd:pr-4 even:pl-4 sm:odd:pr-8 sm:even:pl-8 lg:border-r lg:px-8 lg:odd:border-r lg:even:pl-8 lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0">
+            <a href={utm(unit.href)} class="group flex h-full flex-col gap-3 py-5 sm:flex-row sm:gap-4 sm:py-6">
+              <img src={`/static/images/algo-network/${unit.logo}.svg`} width="36" height="36" alt="" loading="lazy" class="mt-0.5 size-9 shrink-0" />
+              <span>
+                <span class="flex items-center gap-1.5 font-medium group-hover:text-brand">{unit.name} <ExternalIcon /></span>
+                <span class="mt-1 block text-[0.9rem] leading-snug text-brand sm:text-[0.975rem] sm:leading-relaxed">{h.algoNetwork.units[unit.logo]}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="portfolio" aria-labelledby="portfolio-title" class="py-section">
+    <div class="wrap">
+      <h2 id="portfolio-title" class="text-title">{h.portfolio.title}</h2>
+      <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 md:mt-10 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
+        <a href={lead.href} class="group col-span-2 flex flex-col md:col-span-7 md:row-span-2">
+          <img src={lead.image.src} width={lead.image.width} height={lead.image.height} alt={lead.image.alt} loading="lazy" decoding="async" class="aspect-[16/10] w-full rounded-sm object-cover md:aspect-auto md:min-h-0 md:flex-1" />
+          <span class="mt-4 block text-2xs text-brand">{lead.category}</span>
+          <h3 class="mt-1 text-2xl group-hover:text-brand">{lead.title}</h3>
+        </a>
+        {moreWorks.map((work, i) => (
+          <a href={work.href} target={work.external ? "_blank" : undefined} rel={work.external ? "noopener" : undefined} class:list={["group col-span-1", workSpan(i)]}>
+            <img src={work.image.src} width={work.image.width} height={work.image.height} alt={work.image.alt} loading="lazy" decoding="async" class="aspect-[16/10] w-full rounded-sm object-cover" />
+            <span class="mt-3 block text-2xs text-brand">{work.category}</span>
+            <h3 class="mt-0.5 leading-snug font-medium group-hover:text-brand">{work.title}{work.external && <ExternalIcon class="ml-1.5 inline size-3 align-baseline" />}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="papers-title" class="border-t border-rule py-section-sm">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-3">
+        <h2 id="papers-title" class="text-xl">{h.papers.title}</h2>
+        <a href={l("/publication")} class="link mt-1 inline-flex min-h-11 items-center">{h.papers.all}</a>
+      </div>
+      <ol class="rule-list col-span-4 md:col-span-9">
+        {latestPapers.map((paper) => (
+          <li class="grid gap-x-8 gap-y-1 py-5 first:pt-0 sm:grid-cols-[4rem_1fr] sm:gap-y-2 sm:py-6">
+            <p class="hidden font-medium text-brand sm:block">{paper.year}</p>
+            <div>
+              <h3 class="font-serif text-lg leading-snug font-normal sm:text-xl"><a href={paper.titleUrl} class="hover:text-brand">{paper.title}</a></h3>
+              <p class="mt-2 text-[0.9rem] leading-snug text-brand sm:text-[0.975rem]">{paper.authors}</p>
+              <p class="mt-1 text-2xs">{paper.venue}, {paperDate(paper.date)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="technology" aria-labelledby="technology-title" class="bg-mist py-section-sm">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-4">
+        <h2 id="technology-title" class="text-xl">{h.technology.title}</h2>
+        <p class="mt-3">{h.technology.text}</p>
+      </div>
+      <ul class="col-span-4 grid grid-cols-3 gap-x-4 text-[0.95rem] sm:gap-x-6 md:col-span-7 md:col-start-6 lg:grid-cols-4 lg:text-base">
+        {technologies.map((tech) => (
+          <li>
+            <a href={tech.href} target="_blank" rel="noopener" class="flex min-h-11 items-center gap-2 leading-tight hover:text-brand sm:gap-3">
+              <img src={tech.logo} width={tech.width} height={tech.height} alt="" loading="lazy" decoding="async" class="size-4 shrink-0 object-contain sm:size-5" />
+              {tech.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="consultation" aria-labelledby="consultation-title" class="on-dark overflow-hidden bg-navy text-white">
+    <div class="wrap grid items-center gap-y-2 md:grid-cols-12 md:gap-x-8">
+      <div class="order-2 pb-14 md:order-1 md:col-span-6 md:py-20">
+        <h2 id="consultation-title" class="text-title">{h.consultation.title}</h2>
+        <p class="mt-4 max-w-md text-haze">{h.consultation.text}</p>
+        <a class="btn mt-8" href={l("/consultation")}>{h.consultation.cta}</a>
+      </div>
+      <LineArt art={slice} class="order-1 -mx-gutter h-auto w-[calc(100%+2*var(--spacing-gutter))] max-w-none md:order-2 md:col-span-6 md:mx-0 md:w-full" align="xMidYMax meet" />
+    </div>
+  </section>
+
+  <section id="achievements" aria-labelledby="achievements-title" class="py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-4">
+        <h2 id="achievements-title" class="col-span-4 text-title md:col-span-5">{h.achievements.title}</h2>
+        <p class="col-span-4 md:col-span-5 md:col-start-7 md:pt-2">{h.achievements.text}</p>
+      </div>
+      <ul class="mt-8 grid grid-cols-6 gap-x-3 gap-y-6 sm:gap-x-4 md:mt-10 md:grid-cols-12 md:gap-x-8 md:gap-y-10">
+        {[mainShot, secondShot, ...otherShots].map((item, i) => (
+          <li class:list={[i === 0 ? "col-span-6 md:col-span-8 md:row-span-2" : "col-span-2 md:col-span-4 lg:col-span-3", i === 1 && "md:self-end"]}>
+            <a href={item.image.src} data-view={item.title} class="block overflow-hidden rounded-sm">
+              <img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading="lazy" decoding="async" class:list={["w-full object-cover transition-transform duration-300 hover:scale-[1.02]", i === 0 ? "aspect-[16/10]" : "aspect-[4/3]"]} />
+            </a>
+            <h3 class:list={["mt-2 leading-snug font-medium md:mt-3", i === 0 ? "text-xl" : "text-[0.875rem] md:text-base"]}>
+              {item.source ? <a class="-my-3 inline-block py-3 hover:text-brand" href={item.source} target="_blank" rel="noopener">{item.title}</a> : item.title}
+            </h3>
+            <p class="text-2xs text-brand">{item.category}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <PhotoViewer lang={lang} />
+  </section>
+
+  <section id="team" aria-labelledby="team-title" class="border-t border-rule py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-4">
+        <h2 id="team-title" class="col-span-4 text-title md:col-span-4">{h.team.title}</h2>
+        <p class="col-span-4 md:col-span-6 md:col-start-6 md:pt-2">{h.team.text}</p>
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+        {h.team.members.map((member) => (
+          <li>
+            <div class="overflow-hidden rounded-sm">
+              <img src={member.photo.src} width={member.photo.width} height={member.photo.height} alt={member.photo.alt} loading="lazy" decoding="async" class="aspect-square w-full object-cover" style={member.crop && `transform:scale(${member.crop})`} />
+            </div>
+            <h3 class="mt-4 text-lg leading-snug">{member.name}</h3>
+            <p class="text-brand">{member.role}</p>
+            <p class="mt-3 text-2xs text-brand">{h.team.interests}</p>
+            <p class="text-[0.95rem] leading-snug">{member.interests}</p>
+            <ul class="mt-2 flex flex-wrap gap-x-3">
+              {member.links.map((link) => <li><a class="link inline-flex min-h-11 items-center text-2xs" href={link.href} target="_blank" rel="noopener">{link.label}</a></li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="media" aria-labelledby="media-title" class="bg-mist py-section-sm">
+    <div class="wrap grid-12 items-center gap-y-8">
+      <div class="col-span-4 md:col-span-4">
+        <h2 id="media-title" class="text-xl">{h.media.title}</h2>
+        <p class="mt-1 text-brand">{h.media.text}</p>
+      </div>
+      <ul class="col-span-4 flex flex-wrap items-center gap-x-12 gap-y-6 md:col-span-8">
+        {media.map((logo) => <li><img src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} loading="lazy" decoding="async" class="logo-h w-auto" style={`--h:${logo.h}px`} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title" class="py-section">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-4">
+        <h2 id="faq-title" class="text-title">{h.faq.title}</h2>
+        <p class="mt-3 text-brand">{h.faq.text}</p>
+      </div>
+      <div class="faq rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+        {h.faq.items.map((item, i) => (
+          <details open={i === 0}>
+            <summary><h3 class="text-lg">{item.q}</h3></summary>
+            <p class="max-w-[58ch] pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" aria-labelledby="blog-title" class="border-t border-rule py-section">
+    <div class="wrap">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="blog-title" class="text-title">{h.blog.title}</h2>
+          <p class="mt-1 text-brand">{h.blog.text}</p>
+        </div>
+        <a href={l("/blog")} class="link inline-flex min-h-11 items-center">{h.blog.all}</a>
+      </div>
+      <ArticleList articles={articles} lang={lang} level="h3" compact />
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title" class="bg-mist py-section">
+    <div class="wrap grid-12 gap-y-12">
+      <div class="col-span-4 md:col-span-5">
+        <h2 id="contact-title" class="text-title">{h.contact.title}</h2>
+        <p class="mt-3">{h.contact.text}</p>
+        <dl class="mt-8 space-y-4">
+          <div><dt class="text-2xs text-brand">{h.contact.location}</dt><dd>Jl. Letjen S. Parman No.28</dd></div>
+          <div><dt class="text-2xs text-brand">{h.contact.email}</dt><dd><a class="link" href="mailto:braincore.id@gmail.com">braincore.id@gmail.com</a></dd></div>
+          <div>
+            <dt class="text-2xs text-brand">{h.contact.call}</dt>
+            <dd><a class="link inline-flex min-h-11 items-center" href={h.contact.whatsapp} target="_blank" rel="noopener">+62 812 9985 1170</a></dd>
+          </div>
+        </dl>
+        <iframe
+          title={h.contact.mapTitle}
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6591830399225!2d106.78929841413706!3d-6.176359362240449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f65f73d4c9cb%3A0x144ec1e5914e9cc3!2sAPL%20Tower%2C%20RT.3%2FRW.5%2C%20Tj.%20Duren%20Sel.%2C%20Kec.%20Grogol%20petamburan%2C%20Kota%20Jakarta%20Barat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta%2011470!5e0!3m2!1sid!2sid!4v1640794746998!5m2!1sid!2sid"
+          width="600"
+          height="290"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="mt-8 h-[200px] w-full rounded-sm border border-rule bg-white md:h-[260px]"
+          allowfullscreen></iframe>
+      </div>
+      <form action="" method="post" class="php-email-form col-span-4 grid grid-cols-2 gap-x-4 gap-y-5 self-start md:col-span-6 md:col-start-7 md:gap-x-5" netlify>
+        <div>
+          <label for="name" class="text-2xs text-brand">{h.contact.form.name}</label>
+          <input type="text" name="name" class="field mt-1.5" id="name" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="email" class="text-2xs text-brand">{h.contact.form.email}</label>
+          <input type="email" class="field mt-1.5" name="email" id="email" autocomplete="email" required />
+        </div>
+        <div class="col-span-2">
+          <label for="subject" class="text-2xs text-brand">{h.contact.form.subject}</label>
+          <input type="text" class="field mt-1.5" name="subject" id="subject" required />
+        </div>
+        <div class="col-span-2">
+          <label for="message" class="text-2xs text-brand">{h.contact.form.message}</label>
+          <textarea class="field mt-1.5" name="message" id="message" rows="4" required></textarea>
+        </div>
+        <div class="col-span-2">
+          <input type="submit" value={h.contact.form.submit} class="btn" />
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>

@@ -1,8 +1,10 @@
 ---
 import SocialIcon from "./SocialIcon.astro";
 import { socialLinks, type FooterProps } from "../data/footer";
+import { text } from "../i18n";
 
-const { newsletter, shortcuts, services, social, algoNetwork } = Astro.props as FooterProps;
+const { lang = "id", newsletter, shortcuts, services, social, algoNetwork } = Astro.props as FooterProps;
+const t = text[lang].ui.footer;
 const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_medium=referral&utm_campaign=algo_network&utm_content=${algoNetwork}`;
 ---
 
@@ -12,10 +14,10 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
       <h2 class="text-title text-white">{newsletter.title}</h2>
       <p class="mt-3 max-w-md">{newsletter.text}</p>
       <form action="" method="post" netlify class="mt-6 flex max-w-md flex-col gap-2">
-        <label for="newsletter-email" class="text-2xs text-haze">Email</label>
+        <label for="newsletter-email" class="text-2xs text-haze">{t.emailLabel}</label>
         <div class="flex flex-col gap-3 sm:flex-row">
-          <input id="newsletter-email" type="email" name="email" placeholder="Masukkan Alamat Email" autocomplete="email" class="field min-w-0 flex-1 border-white bg-white" />
-          <input type="submit" value="Langganan" class="btn" />
+          <input id="newsletter-email" type="email" name="email" placeholder={t.emailPlaceholder} autocomplete="email" class="field min-w-0 flex-1 border-white bg-white" />
+          <input type="submit" value={t.subscribe} class="btn" />
         </div>
       </form>
     </div>
@@ -30,8 +32,8 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
         Daerah Khusus Ibukota Jakarta 11470
       </p>
       <p class="mt-5">
-        <strong class="font-medium text-white">Phone:</strong> <a class="link" href="tel:+6281299851170">+62 812 9985 1170</a><br />
-        <strong class="font-medium text-white">Email:</strong> <a class="link" href="mailto:braincore.id@gmail.com">braincore.id@gmail.com</a>
+        <strong class="font-medium text-white">{t.phone}</strong> <a class="link" href="tel:+6281299851170">+62 812 9985 1170</a><br />
+        <strong class="font-medium text-white">{t.email}</strong> <a class="link" href="mailto:braincore.id@gmail.com">braincore.id@gmail.com</a>
       </p>
     </div>
 
@@ -53,7 +55,7 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
       <ul class="mt-3 flex gap-2">
         {social.networks.map((network) => (
           <li>
-            <a class="inline-flex size-11 items-center justify-center rounded-sm border border-rule-dark text-white transition-colors duration-150 hover:border-haze hover:bg-white/5" href={socialLinks[network].href} aria-label={`${socialLinks[network].label} Braincore`}>
+            <a class="inline-flex size-11 items-center justify-center rounded-sm border border-rule-dark text-white transition-colors duration-150 hover:border-haze hover:bg-white/5" href={socialLinks[network].href} aria-label={t.socialLabel(socialLinks[network].label)}>
               <SocialIcon network={network} />
             </a>
           </li>
@@ -63,10 +65,10 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
   </div>
   <div class="wrap">
     <div class="flex flex-col gap-4 border-t border-rule-dark py-6 text-2xs sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; Copyright 2026 <strong class="font-medium text-white"><span>Braincore.id</span></strong>. All Rights Reserved</p>
+      <p>&copy; Copyright 2026 <strong class="font-medium text-white"><span>Braincore.id</span></strong>. {t.rights}</p>
       <a class="inline-flex min-h-11 items-center gap-2.5 text-white hover:text-sky" href={algoNetworkHref}>
         <img src="/static/images/algo-network/algo-network-white.svg" width="20" height="20" alt="" loading="lazy" />
-        Bagian dari Algo Network
+        {t.algoNetwork}
       </a>
     </div>
   </div>

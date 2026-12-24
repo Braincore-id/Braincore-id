@@ -1,0 +1,8 @@
+---
+import HomePage from "../templates/HomePage.astro";
+import { englishCard, getEnglishArticles } from "../lib/blog";
+
+const articles = (await getEnglishArticles()).slice(0, 6).map(englishCard);
+---
+
+<HomePage lang="en" articles={articles} />

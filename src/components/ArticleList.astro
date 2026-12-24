@@ -1,42 +1,43 @@
 ---
-import { articleHref, formatDate, type Article } from "../lib/blog";
+import type { ArticleCard } from "../lib/blog";
+import { text } from "../i18n";
+import type { Lang } from "../i18n/routes";
 
 interface Props {
-  articles: Article[];
+  articles: ArticleCard[];
+  lang?: Lang;
   level?: "h2" | "h3";
   compact?: boolean;
   // The lead image is the page's main image on /blog, so it must not wait for lazy loading.
   priority?: boolean;
 }
 
-const { articles, level = "h2", compact = false, priority = false } = Astro.props;
+const { articles, lang = "id", level = "h2", compact = false, priority = false } = Astro.props;
+const t = text[lang].ui;
 const [lead, ...rest] = articles;
 const Heading = level;
 const src = (path: string) => (path.startsWith("/") ? path : `/${path}`);
-const meta = (article: Article) => {
-  const { card, published, variant, author, title } = article.data;
-  return { card, published, current: variant === "current", author, cardTitle: card.title ?? title, date: formatDate(published), href: articleHref(article) };
-};
+const meta = (card: ArticleCard) => ({ ...card, date: t.date(card.published) });
 const first = lead && meta(lead);
 ---
 
 {first && (
   <article class="grid-12 items-center gap-y-6">
     <a href={first.href} class="col-span-4 block overflow-hidden rounded-sm md:col-span-7" tabindex="-1" aria-hidden="true">
-      <img src={src(first.card.image.src)} width={first.card.image.width} height={first.card.image.height} alt="" loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding="async" class="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
+      <img src={src(first.image.src)} width={first.image.width} height={first.image.height} alt="" loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding="async" class="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.02]" />
     </a>
     <div class="col-span-4 md:col-span-5">
       <p class="text-2xs text-brand">
-        {first.current ? <>Dipost <time datetime={first.published}>{first.date}</time> oleh Braincore.id</> : <>Dipost {first.date} oleh {first.author.name}</>}
+        {first.current ? <>{t.blog.posted} <time datetime={first.published}>{first.date}</time> {t.blog.by} Braincore.id</> : <>{t.blog.posted} {first.date} {t.blog.by} {first.author.name}</>}
       </p>
-      <Heading class="mt-3 text-title"><a href={first.href} class="hover:text-brand">{first.cardTitle}</a></Heading>
+      <Heading class="mt-3 text-title"><a href={first.href} class="hover:text-brand">{first.title}</a></Heading>
       <p class="mt-4 font-serif text-lg leading-relaxed">
-        {first.card.excerpt}
+        {first.excerpt}
         {" "}
         {first.current ? (
-          <a class="link font-sans" href={first.href} aria-label={`Baca selengkapnya tentang ${first.card.shortTitle ?? first.cardTitle}`}>Baca selengkapnya</a>
+          <a class="link font-sans" href={first.href} aria-label={t.blog.readMoreAbout(first.shortTitle)}>{t.blog.readMore}</a>
         ) : (
-          <a class="link font-sans" href={first.href}>Read More</a>
+          <a class="link font-sans" href={first.href}>{t.blog.readMore}</a>
         )}
       </p>
     </div>
@@ -45,29 +46,29 @@ const first = lead && meta(lead);
 
 {rest.length > 0 && (
   <ol class="rule-list mt-12 border-t border-navy md:mt-16">
-    {rest.map((article) => {
-      const m = meta(article);
+    {rest.map((card) => {
+      const m = meta(card);
       return (
         <li class="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-x-5 py-6 sm:grid-cols-[9rem_minmax(0,1fr)_8rem] sm:gap-x-8">
           <p class="col-span-2 text-2xs text-brand sm:col-span-1 sm:pt-1">
-            {m.current ? <>Dipost <time datetime={m.published}>{m.date}</time> oleh Braincore.id</> : <>Dipost {m.date} oleh {m.author.name}</>}
+            {m.current ? <>{t.blog.posted} <time datetime={m.published}>{m.date}</time> {t.blog.by} Braincore.id</> : <>{t.blog.posted} {m.date} {t.blog.by} {m.author.name}</>}
           </p>
           <div class="mt-2 min-w-0 sm:mt-0">
-            <Heading class="text-xl leading-snug"><a href={m.href} class="hover:text-brand">{m.cardTitle}</a></Heading>
+            <Heading class="text-xl leading-snug"><a href={m.href} class="hover:text-brand">{m.title}</a></Heading>
             {!compact && (
             <p class="mt-2 text-[0.975rem] leading-relaxed">
-              {m.card.excerpt}
+              {m.excerpt}
               {" "}
               {m.current ? (
-                <a class="link" href={m.href} aria-label={`Baca selengkapnya tentang ${m.card.shortTitle ?? m.cardTitle}`}>Baca selengkapnya</a>
+                <a class="link" href={m.href} aria-label={t.blog.readMoreAbout(m.shortTitle)}>{t.blog.readMore}</a>
               ) : (
-                <a class="link" href={m.href}>Read More</a>
+                <a class="link" href={m.href}>{t.blog.readMore}</a>
               )}
             </p>
             )}
           </div>
           <a href={m.href} class="mt-2 block self-start overflow-hidden rounded-sm sm:mt-0" tabindex="-1" aria-hidden="true">
-            <img src={src(m.card.image.src)} width={m.card.image.width} height={m.card.image.height} alt="" loading="lazy" decoding="async" class="h-auto w-full object-cover" />
+            <img src={src(m.image.src)} width={m.image.width} height={m.image.height} alt="" loading="lazy" decoding="async" class="h-auto w-full object-cover" />
           </a>
         </li>
       );

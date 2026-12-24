@@ -46,4 +46,21 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// English articles: text only. Date, author, layout and images come from the Indonesian article named in `source`.
+const blogEn = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/blog-en" }),
+  schema: z.object({
+    source: z.string().min(1),
+    title: z.string().min(1),
+    seoTitle: z.string().min(1).max(60),
+    description: z.string().min(120).max(160),
+    keywords: z.string().min(1),
+    excerpt: z.string().min(1),
+    coverAlt: z.string().min(1),
+    ogImageAlt: z.string().min(1),
+    // Set only when the Indonesian cover carries Indonesian text and a text-free cover exists.
+    image: z.object({ src: z.string().startsWith("/"), width: z.number().int(), height: z.number().int() }).optional(),
+  }),
+});
+
+export const collections = { blog, blogEn };

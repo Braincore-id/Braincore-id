@@ -1,0 +1,101 @@
+import type { ServiceText } from "../types";
+
+export const consultation: ServiceText = {
+  seo: {
+    title: "AI Project Consultant for Business & Research | Braincore",
+    metaTitle: "AI Project Consultant for Business & Research | Braincore",
+    description: "Consult the Braincore team about your AI project. Discuss your needs, a work plan, and how to apply AI in education, media, or your business.",
+    robots: "index, follow",
+    keywords: "AI consultation, AI project consultant, AI consultant Indonesia, machine learning consulting, computer vision, natural language processing",
+    canonical: "https://braincore.id/en/consultation",
+    og: {
+      type: "website",
+      locale: "en_US",
+      url: "https://braincore.id/en/consultation",
+      title: "AI Project Consultant for Business & Research | Braincore",
+      description: "Consult the Braincore team about your AI project. Discuss your needs, a work plan, and how to apply AI in education, media, or your business.",
+      image: "https://braincore.id/static/images/banner_consultation_en.webp",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "AI project stuck? Talk it through with us.",
+    },
+    twitter: {
+      card: "summary_large_image",
+      url: "https://braincore.id/en/consultation",
+      title: "AI Project Consultant for Business & Research | Braincore",
+      description: "Consult the Braincore team about your AI project. Discuss your needs, a work plan, and how to apply AI in education, media, or your business.",
+      image: "https://braincore.id/static/images/banner_consultation_en.webp",
+    },
+  },
+  faq: [
+    { q: "What can I consult Braincore about?", a: "You can discuss artificial intelligence projects and how you need to apply AI with the Braincore team." },
+    { q: "How do I start an AI consultation?", a: "Contact the Braincore team, tell us about your project, then schedule a consultation." },
+    { q: "What consultation formats are available?", a: "This consultation page offers consultations by chat and by video conference." },
+    { q: "Does Braincore take on custom project needs?", a: "Yes. Braincore offers a Custom Project option for needs you discuss directly with the team." },
+  ],
+  hero: {
+    title: "New breakthroughs with artificial intelligence",
+    lead: "Braincore.id offers AI consultations that help businesses and research teams work out how to apply artificial intelligence to their projects. You can consult with us by chat or by video conference.",
+    subtitle: "Building a smarter future with artificial intelligence",
+    cta: { href: "#skills", label: "Read about the service" },
+  },
+  intro: {
+    title: "Consultation",
+    text: "Talk through your AI project with Braincore",
+    statement: "We provide <i>end-to-end</i> solutions that work well in education, media, and other fields",
+    body: "Braincore.id brings AI solutions to your project. Our consulting service is run by an experienced team of experts and helps make your project, and you, more efficient and competitive. Consult with us now and see what artificial intelligence can do for your business.",
+  },
+  steps: [
+    { title: "Contact Our Team", text: "Tell us about your project and schedule a consultation with us" },
+    { title: "Consultation", text: "We consult with you to find a solution for your project" },
+    { title: "Architecture Design", text: "We design the solution to fit your project's use case" },
+    { title: "Development", text: "We build the AI solution with the chosen framework" },
+    { title: "Deployment", text: "We <i>deploy</i> the AI solution to <i>production</i>" },
+    { title: "Revisions", text: "We hand over the work, with revisions and maintenance of the AI solution" },
+  ],
+  pricing: {
+    text: "We offer AI consulting at an affordable price, guaranteed to be the lowest on the market",
+    plans: [
+      {
+        name: "Via Chat",
+        price: { amount: "0", unit: "free forever" },
+        features: [
+          "Tell us what your project needs",
+          "With an experienced AI consultant",
+          "Q&A for 24 hours",
+          { text: "Hands-on coding", excluded: true },
+          { text: "Video conference", excluded: true },
+        ],
+        cta: { label: "Choose This Plan", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my AI project.", newTab: true },
+      },
+      {
+        name: "Via Video Conference",
+        price: { amount: "150,000", unit: "per session" },
+        features: [
+          "Meet face to face online",
+          "Hands-on coding",
+          "Advice on your AI project",
+          "Best practices for AI projects",
+          "We teach you how to code it",
+          "1 minor revision",
+        ],
+        cta: { label: "Choose This Plan", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my AI project via video conference.", newTab: true },
+        featured: true,
+      },
+      {
+        name: "Custom Project",
+        price: { label: "Special Pricing", unit: "contact our team" },
+        features: [
+          "AI system design and build",
+          "Project documentation",
+          "Application architecture",
+          "We teach you how to code it",
+          "Deployment to the cloud",
+          "3 minor revisions",
+        ],
+        cta: { label: "Contact Our Team", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my custom project." },
+      },
+    ],
+    guarantee: { title: "Lowest Price Guarantee", text: "Our AI consulting gives your business the best solution at an affordable price. We guarantee the lowest price on the market, so feel free to ask us about the price of our AI consulting." },
+  },
+};

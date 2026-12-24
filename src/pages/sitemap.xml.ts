@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
-import { blogIndex, pages, type SitemapEntry } from "../data/sitemap";
+import { blogIndex, englishLastmod, pages, type SitemapEntry } from "../data/sitemap";
 import { portfolio } from "../data/portfolio";
+import { pairOf } from "../i18n/routes";
 import { getArticles } from "../lib/blog";
 
 function url({ path, lastmod, changefreq, priority }: SitemapEntry): string {
@@ -23,6 +24,12 @@ export const GET: APIRoute = async () => {
     blogIndex,
     ...articles,
   ];
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(url).join("\n")}\n</urlset>\n`;
+  // English pages follow in the same order, each with the frequency and priority of its Indonesian page.
+  const english: SitemapEntry[] = [];
+  for (const entry of entries) {
+    const en = (await pairOf(entry.path))?.en;
+    if (en) english.push({ ...entry, path: en, lastmod: englishLastmod });
+  }
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...entries, ...english].map(url).join("\n")}\n</urlset>\n`;
   return new Response(body, { headers: { "Content-Type": "application/xml" } });
 };

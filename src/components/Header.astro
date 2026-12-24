@@ -1,18 +1,25 @@
 ---
-import { consultationLink, moreNav, primaryNav } from "../data/navigation";
+import { text } from "../i18n";
+import { localize, type Lang } from "../i18n/routes";
 
 interface Props {
   current?: string;
+  lang: Lang;
+  /** Both addresses of this page; without them the language switch is left out. */
+  alternates?: Record<Lang, string>;
 }
 
-const { current } = Astro.props;
+const { current, lang, alternates } = Astro.props;
+const t = text[lang].ui;
+const { primary: primaryNav, moreLinks: moreNav, consultation: consultationLink } = t.nav;
+const codes: Lang[] = ["id", "en"];
 const here = (href: string) => (href === current ? "page" : undefined);
 const moreActive = moreNav.some((link) => link.href === current);
 ---
 
 <header class="on-dark sticky top-0 z-40 bg-navy text-white" data-header>
   <div class="wrap flex h-header items-center gap-4">
-    <a href="/" class="mr-auto -ml-1 flex min-h-11 items-center px-1">
+    <a href={localize("/", lang)} class="mr-auto -ml-1 flex min-h-11 items-center px-1">
       <img src="/static/images/brand/braincore-horizontal-white.svg" width="146" height="30" alt="Braincore" class="h-[26px] w-auto sm:h-[30px]" />
     </a>
     <button
@@ -26,16 +33,16 @@ const moreActive = moreNav.some((link) => link.href === current);
         <path class="menu-open-icon" d="M3 6h14M3 10h14M3 14h14" />
         <path class="menu-close-icon" d="M5 5l10 10M15 5L5 15" />
       </svg>
-      Menu
+      {t.nav.menu}
     </button>
-    <nav id="site-menu" aria-label="Navigasi utama" class="site-menu" data-menu>
+    <nav id="site-menu" aria-label={t.nav.label} class="site-menu" data-menu>
       <ul class="flex flex-col lg:flex-row lg:items-center lg:gap-1">
         {primaryNav.map((link) => (
           <li><a class="nav-link" href={link.href} aria-current={here(link.href)}>{link.label}</a></li>
         ))}
         <li class="more relative">
           <button type="button" class="nav-link more-button" aria-expanded="false" aria-controls="more-menu" data-more-button data-active={moreActive ? "" : undefined}>
-            Lainnya
+            {t.nav.more}
             <svg class="more-chevron size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
           </button>
           <ul id="more-menu" class="more-menu" data-more-menu>
@@ -45,6 +52,17 @@ const moreActive = moreNav.some((link) => link.href === current);
           </ul>
         </li>
       </ul>
+      {alternates && (
+        <ul class="lang-switch" aria-label={t.languages.label} data-lang-switch>
+          {codes.map((code) => (
+            <li>
+              <a class="lang-link" href={alternates[code]} hreflang={code} lang={code} aria-current={code === lang ? "true" : undefined}>
+                {code.toUpperCase()}<span class="sr-only"> {t.languages.names[code]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <a class="btn menu-cta" href={consultationLink.href} aria-current={here(consultationLink.href)}>{consultationLink.label}</a>
     </nav>
   </div>
@@ -78,6 +96,33 @@ const moreActive = moreNav.some((link) => link.href === current);
     text-decoration-color: var(--color-accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 0.55rem;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .lang-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    color: var(--color-haze);
+    transition: color 150ms;
+  }
+  .lang-link:hover {
+    color: var(--color-white);
+  }
+  .lang-link[aria-current="true"] {
+    color: var(--color-white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45rem;
   }
   .more-button[aria-expanded="true"] .more-chevron {
     transform: rotate(180deg);

@@ -1,0 +1,8 @@
+---
+import BlogIndex from "../../templates/BlogIndex.astro";
+import { englishCard, getEnglishArticles } from "../../lib/blog";
+
+const articles = (await getEnglishArticles()).map(englishCard);
+---
+
+<BlogIndex lang="en" articles={articles} />

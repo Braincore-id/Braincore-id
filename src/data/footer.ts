@@ -1,3 +1,7 @@
+import { footer as idFooter } from "../i18n/id/footer";
+import { localize, type Lang } from "../i18n/routes";
+import type { FooterText } from "../i18n/types";
+
 export interface FooterLink {
   href: string;
   label: string;
@@ -6,6 +10,7 @@ export interface FooterLink {
 export type SocialNetwork = "instagram" | "linkedin" | "twitter";
 
 export interface FooterProps {
+  lang?: Lang;
   newsletter: { title: string; text: string };
   shortcuts: { title: string; items: FooterLink[] };
   services: { title: string; items: FooterLink[] };
@@ -20,51 +25,52 @@ export const socialLinks: Record<SocialNetwork, { href: string; label: string }>
   twitter: { href: "https://twitter.com/braincore_id", label: "Twitter" },
 };
 
-const updates = { title: "Dapatkan Notifikasi Pembaruan", text: "Langganan untuk mendapatkan informasi dan promo menarik dari Braincore!" };
-const shortcuts = {
-  title: "Pintasan",
-  items: [
-    { href: "/", label: "Beranda" },
-    { href: "/#about", label: "Tentang" },
-    { href: "/#services", label: "Layanan" },
-    { href: "/#team", label: "Tim" },
-  ],
-};
-const ourServices = (withRobotics = true) => ({
-  title: "Layanan Kami",
-  items: [
-    { href: "/jasa-machine-learning", label: "Data Science" },
-    { href: "/jasa-machine-learning", label: "Machine Learning" },
-    { href: "/consultation", label: "AI" },
-    { href: "/jasa-pengembangan-iot", label: "IoT" },
-    ...(withRobotics ? [{ href: "/#services", label: "Robotika" }] : []),
-  ],
-});
-const social = (text = "Kami dapat ditemukan di beberapa platform berikut", networks: SocialNetwork[] = ["instagram", "linkedin"]) => ({
-  title: "Media Sosial Kami",
-  text,
-  networks,
-});
-const research = {
-  title: "Pintasan",
-  items: [
-    { href: "/", label: "Beranda" },
-    { href: "/#about", label: "Tentang" },
-    { href: "/publication", label: "Publikasi" },
-    { href: "/blog", label: "Blog" },
-  ],
-};
+export type FooterVariant = "default" | "home" | "fde" | "service" | "article" | "publication";
 
-export const defaultFooter: FooterProps = { newsletter: updates, shortcuts, services: ourServices(), social: social(), algoNetwork: "site_footer" };
-export const homeFooter: FooterProps = { ...defaultFooter, algoNetwork: "home_footer" };
-export const fdeFooter: FooterProps = { ...defaultFooter, algoNetwork: "fde_footer" };
-export const serviceFooter: FooterProps = { ...defaultFooter, social: social(undefined, ["instagram", "linkedin", "twitter"]) };
-export const articleFooter: FooterProps = { ...defaultFooter, services: ourServices(false), social: social("Temukan kami di platform berikut") };
+export function footers(text: FooterText, lang: Lang): Record<FooterVariant, FooterProps> {
+  const link = (href: string, label: string) => ({ href: localize(href, lang), label });
+  const shortcuts = {
+    title: text.shortcuts,
+    items: [link("/", text.links.home), link("/#about", text.links.about), link("/#services", text.links.services), link("/#team", text.links.team)],
+  };
+  const ourServices = (withRobotics = true) => ({
+    title: text.ourServices,
+    items: [
+      link("/jasa-machine-learning", text.services.dataScience),
+      link("/jasa-machine-learning", text.services.machineLearning),
+      link("/consultation", text.services.ai),
+      link("/jasa-pengembangan-iot", text.services.iot),
+      ...(withRobotics ? [link("/#services", text.services.robotics)] : []),
+    ],
+  });
+  const social = (socialText = text.socialText, networks: SocialNetwork[] = ["instagram", "linkedin"]) => ({ title: text.socialTitle, text: socialText, networks });
+  const research = {
+    title: text.shortcuts,
+    items: [link("/", text.links.home), link("/#about", text.links.about), link("/publication", text.links.publication), link("/blog", text.links.blog)],
+  };
+  const base: FooterProps = { lang, newsletter: text.updates, shortcuts, services: ourServices(), social: social(), algoNetwork: "site_footer" };
+  return {
+    default: base,
+    home: { ...base, algoNetwork: "home_footer" },
+    fde: { ...base, algoNetwork: "fde_footer" },
+    service: { ...base, social: social(undefined, ["instagram", "linkedin", "twitter"]) },
+    article: { ...base, services: ourServices(false), social: social(text.articleSocialText) },
+    publication: {
+      ...base,
+      newsletter: text.research,
+      shortcuts: research,
+      services: { title: text.researchAreasTitle, items: text.researchAreas.map((label) => ({ href: "#research-areas", label })) },
+    },
+  };
+}
 
+const id = footers(idFooter, "id");
+
+// The affiliate program is for partners in Indonesia, so its footer exists only in Indonesian.
 export const affiliateFooter: FooterProps = {
-  ...defaultFooter,
+  ...id.default,
   newsletter: { title: "Dapatkan Update dari Braincore", text: "Langganan untuk menerima insight AI, update layanan, dan kabar terbaru dari Braincore." },
-  shortcuts: research,
+  shortcuts: id.publication.shortcuts,
   services: {
     title: "Layanan",
     items: [
@@ -72,21 +78,6 @@ export const affiliateFooter: FooterProps = {
       { href: "/#services", label: "AI Custom Solution" },
       { href: "/#services", label: "Mentoring" },
       { href: "/affiliate", label: "Program Afiliasi" },
-    ],
-  },
-};
-
-export const publicationFooter: FooterProps = {
-  ...defaultFooter,
-  newsletter: { title: "Dapatkan Update Riset & Publikasi", text: "Langganan untuk menerima insight AI, update publikasi, dan kabar terbaru dari Braincore." },
-  shortcuts: research,
-  services: {
-    title: "Area Riset",
-    items: [
-      { href: "#research-areas", label: "Computer Vision" },
-      { href: "#research-areas", label: "NLP & Information Retrieval" },
-      { href: "#research-areas", label: "Machine Learning & Optimization" },
-      { href: "#research-areas", label: "Riset Lintas Domain" },
     ],
   },
 };

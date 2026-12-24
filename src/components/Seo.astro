@@ -1,4 +1,6 @@
 ---
+import { absolute } from "../i18n/routes";
+
 export interface SeoProps {
   title: string;
   metaTitle?: string;
@@ -10,13 +12,24 @@ export interface SeoProps {
   twitter?: Record<string, string>;
 }
 
-const { title, metaTitle, description, canonical, robots, keywords, og = {}, twitter = {} } = Astro.props as SeoProps;
+interface Props extends SeoProps {
+  alternates?: { id: string; en: string };
+}
+
+const { title, metaTitle, description, canonical, robots, keywords, og = {}, twitter = {}, alternates } = Astro.props as Props;
 ---
 
 <title>{title}</title>
 {metaTitle !== undefined && <meta name="title" content={metaTitle} />}
 {description !== undefined && <meta name="description" content={description} />}
 {canonical !== undefined && <link rel="canonical" href={canonical} />}
+{alternates && (
+  <>
+    <link rel="alternate" hreflang="id" href={absolute(alternates.id)} />
+    <link rel="alternate" hreflang="en" href={absolute(alternates.en)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(alternates.en)} />
+  </>
+)}
 {robots !== undefined && <meta name="robots" content={robots} />}
 {keywords !== undefined && <meta name="keywords" content={keywords} />}
 {Object.entries(og).map(([key, value]) => <meta property={`og:${key}`} content={value} />)}

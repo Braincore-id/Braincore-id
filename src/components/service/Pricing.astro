@@ -1,4 +1,7 @@
 ---
+import { text as site } from "../../i18n";
+import type { Lang } from "../../i18n/routes";
+
 export interface Plan {
   name: string;
   price: { amount?: string; label?: string; unit: string };
@@ -12,9 +15,12 @@ interface Props {
   text: string;
   plans: Plan[];
   guarantee: { title: string; text: string };
+  lang?: Lang;
 }
 
-const { title = "Pricing", text, plans, guarantee } = Astro.props;
+const { lang = "id" } = Astro.props;
+const t = site[lang].ui.service;
+const { title = t.pricingTitle, text, plans, guarantee } = Astro.props;
 ---
 
 <section id="pricing" aria-labelledby="pricing-title" class="py-section">
@@ -29,7 +35,7 @@ const { title = "Pricing", text, plans, guarantee } = Astro.props;
           <h3 class="text-xl">{plan.name}</h3>
           <p class="mt-4 flex min-h-10 flex-wrap items-baseline gap-x-2">
             {plan.price.amount ? (
-              <span class="font-serif text-4xl leading-none"><span class="mr-0.5 align-top text-base">Rp</span>{plan.price.amount}</span>
+              <span class="font-serif text-4xl leading-none"><span class="mr-0.5 align-top text-base">{t.currency}</span>{lang === "en" && " "}{plan.price.amount}</span>
             ) : (
               <strong class="font-serif text-2xl leading-none font-semibold">{plan.price.label}</strong>
             )}
@@ -40,7 +46,7 @@ const { title = "Pricing", text, plans, guarantee } = Astro.props;
               typeof feature === "string" ? (
                 <li class="flex gap-3"><span class="mt-2.5 h-px w-3 shrink-0 bg-accent" aria-hidden="true" /><span>{feature}</span></li>
               ) : (
-                <li class="flex gap-3 text-brand"><span class="mt-2.5 h-px w-3 shrink-0 bg-rule" aria-hidden="true" /><span><span class="sr-only">Tidak termasuk: </span><s>{feature.text}</s></span></li>
+                <li class="flex gap-3 text-brand"><span class="mt-2.5 h-px w-3 shrink-0 bg-rule" aria-hidden="true" /><span><span class="sr-only">{t.excluded}</span><s>{feature.text}</s></span></li>
               ),
             )}
           </ul>

@@ -1,0 +1,26 @@
+---
+import ArticleList from "../components/ArticleList.astro";
+import Base from "../layouts/Base.astro";
+import { text } from "../i18n";
+import { localize, type Lang } from "../i18n/routes";
+import type { ArticleCard } from "../lib/blog";
+
+interface Props {
+  lang: Lang;
+  articles: ArticleCard[];
+}
+
+const { lang, articles } = Astro.props;
+const t = text[lang].blog;
+const path = localize("/blog", lang);
+---
+
+<Base seo={t.seo} current={path} lang={lang} path={path}>
+  <div class="wrap pt-12 pb-section md:pt-20">
+    <header class="mb-10 border-b border-navy pb-6 md:mb-14">
+      <h1 class="text-display">{t.title}</h1>
+      <p class="mt-3 text-brand">{t.text}</p>
+    </header>
+    <ArticleList articles={articles} lang={lang} priority />
+  </div>
+</Base>

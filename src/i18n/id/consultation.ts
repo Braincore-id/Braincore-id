@@ -1,0 +1,100 @@
+import type { ServiceText } from "../types";
+
+export const consultation: ServiceText = {
+  seo: {
+    title: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+    metaTitle: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+    description: "Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda.",
+    robots: "index, follow",
+    keywords: "Proyek Data science, Machine Learning, Computer Vision, Natural Language Processing, Konsultasi Proyek AI",
+    canonical: "https://braincore.id/consultation",
+    og: {
+      type: "website",
+      url: "https://braincore.id/consultation",
+      title: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+      description: "Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda.",
+      image: "https://braincore.id/static/images/banner_consultation.webp",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "Proyek AI buntu? Bahas dengan Braincore",
+    },
+    twitter: {
+      card: "summary_large_image",
+      url: "https://braincore.id/consultation",
+      title: "Konsultan AI untuk Proyek Bisnis & Riset | Braincore.id",
+      description: "Konsultasikan proyek AI bersama tim Braincore. Bahas kebutuhan, rencana kerja, dan penerapan AI untuk pendidikan, media, atau bisnis Anda.",
+      image: "https://braincore.id/static/images/banner_consultation.webp",
+    },
+  },
+  faq: [
+    { q: "Apa yang bisa saya konsultasikan dengan Braincore?", a: "Anda bisa membahas proyek kecerdasan buatan dan kebutuhan penerapan AI bersama tim Braincore." },
+    { q: "Bagaimana cara memulai konsultasi AI?", a: "Hubungi tim Braincore, ceritakan proyek Anda, lalu atur jadwal konsultasi." },
+    { q: "Apa saja pilihan format konsultasinya?", a: "Halaman konsultasi menyediakan pilihan konsultasi lewat chat dan konferensi video." },
+    { q: "Apakah Braincore menangani kebutuhan proyek khusus?", a: "Ya. Braincore menyediakan opsi Custom Project untuk kebutuhan yang dibahas langsung bersama tim." },
+  ],
+  hero: {
+    title: "Terobosan baru dengan kecerdasan buatan",
+    lead: "Braincore.id menyediakan konsultasi AI untuk membantu bisnis dan tim riset membahas penerapan kecerdasan buatan pada proyek mereka. Konsultasi tersedia lewat chat atau konferensi video.",
+    subtitle: "Mewujudkan masa depan yang lebih cerdas dengan kecerdasan buatan",
+    cta: { href: "#skills", label: "Mulai Cari Tahu" },
+  },
+  intro: {
+    title: "Konsultasi",
+    text: "Konsultasikan proyek AI Anda bersama Braincore",
+    statement: "Kami menyediakan solusi <i>end-to-end</i> yang efektif diterapkan di bidang pendidikan, media, dan lainnya",
+    body: "Braincore.id membawa solusi AI untuk proyek Anda. Dikelola oleh tim ahli yang berpengalaman, kami menyediakan layanan konsultasi yang akan membantu meningkatkan efisiensi dan kompetitifitas proyek dan Anda. Konsultasikan sekarang dan rasakan manfaat dari kecerdasan buatan untuk bisnis Anda",
+  },
+  steps: [
+    { title: "Hubungi Tim Kami", text: "Ceritakan proyek Anda dan atur jadwal konsultasi bersama kami" },
+    { title: "Konsultasi", text: "Proses konsultasi untuk menemukan solusi atas proyek Anda" },
+    { title: "Rancang Bangun Arsitektur", text: "Merancang solusi yang akan diterapkan sesuai dengan kasus dari proyek Anda" },
+    { title: "Development", text: "Pengerjaan solusi kecerdasan buatan menggunakan framework pilihan" },
+    { title: "Deployment", text: "Proses <i>deployment</i> solusi kecerdasan buatan ke tahap <i>production</i>" },
+    { title: "Revisi", text: "Serah terima pengerjaan beserta revisi dan pemeliharaan solusi kecerdasan buatan" },
+  ],
+  pricing: {
+    text: "Kami menawarkan layanan konsultasi AI dengan harga yang terjangkau dan dijamin termurah di pasaran",
+    plans: [
+      {
+        name: "Via Chat",
+        price: { amount: "0", unit: "gratis selamanya" },
+        features: [
+          "Ceritakan kebutuhan proyek Anda",
+          "Bersama AI Consultant berpengalaman",
+          "Tanya jawab selama 24 jam",
+          { text: "Hands-on codingan", excluded: true },
+          { text: "Video conference", excluded: true },
+        ],
+        cta: { label: "Pilih Paket Ini", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal proyek AI saya.", newTab: true },
+      },
+      {
+        name: "Via Video Conference",
+        price: { amount: "150.000", unit: "per sesi" },
+        features: [
+          "Bertatap muka secara virtual",
+          "Hands-on codingan",
+          "Saran terkait proyek AI",
+          "Best practice mengerjakan proyek AI",
+          "Diajarkan cara ngodingnya",
+          "Revisi minor 1x",
+        ],
+        cta: { label: "Pilih Paket Ini", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal proyek AI saya via Video Conference.", newTab: true },
+        featured: true,
+      },
+      {
+        name: "Custom Project",
+        price: { label: "Harga Spesial", unit: "hubungi tim kami" },
+        features: [
+          "Rancang bangun sistem AI",
+          "Dokumentasi proyek",
+          "Pembuatan arsitektur aplikasi",
+          "Diajarkan cara ngodingnya",
+          "Pengerjaan deployment ke Cloud",
+          "Revisi minor 3x",
+        ],
+        cta: { label: "Hubungi Tim Kami", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal custom project milik saya." },
+      },
+    ],
+    guarantee: { title: "Jaminan Harga Termurah", text: "Layanan konsultasi AI kami tidak hanya memberikan solusi terbaik untuk bisnis Anda, tapi juga dengan harga yang terjangkau. Kami dijamin memberikan harga termurah di pasaran, jadi jangan ragu untuk bertanya kepada kami tentang harga layanan konsultasi AI kami" },
+  },
+};

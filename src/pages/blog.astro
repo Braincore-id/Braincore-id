@@ -1,40 +1,8 @@
 ---
-import ArticleList from "../components/ArticleList.astro";
-import Base from "../layouts/Base.astro";
-import { getArticles } from "../lib/blog";
+import BlogIndex from "../templates/BlogIndex.astro";
+import { articleCard, getArticles } from "../lib/blog";
 
-const articles = await getArticles();
-const url = "https://braincore.id/blog";
-const title = "Blog AI, Machine Learning & Computer Vision | Braincore.id";
-const description = "Artikel seputar kecerdasan buatan, machine learning, NLP, dan computer vision dari tim Braincore: konsep dasar, studi kasus, dan penerapannya di industri.";
-const image = "https://braincore.id/static/images/banner.webp";
-const seo = {
-  title,
-  metaTitle: title,
-  description,
-  canonical: url,
-  robots: "index, follow",
-  keywords: "Proyek Data science, Machine Learning, Computer Vision, Natural Language Processing, Konsultasi Proyek AI",
-  og: {
-    type: "website",
-    url,
-    title,
-    description,
-    image,
-    "image:width": "1200",
-    "image:height": "630",
-    "image:alt": "Jasa konsultasi dan pengerjaan proyek AI Braincore",
-  },
-  twitter: { card: "summary_large_image", url, title, description, image },
-};
+const articles = (await getArticles()).map(articleCard);
 ---
 
-<Base seo={seo} current="/blog">
-  <div class="wrap pt-12 pb-section md:pt-20">
-    <header class="mb-10 border-b border-navy pb-6 md:mb-14">
-      <h1 class="text-display">Blog Braincore</h1>
-      <p class="mt-3 text-brand">Tulisan dari Blog Braincore</p>
-    </header>
-    <ArticleList articles={articles} priority />
-  </div>
-</Base>
+<BlogIndex lang="id" articles={articles} />

@@ -1,4 +1,4 @@
-export const organization = {
+export const organization = (description: string) => ({
   "@context": "https://schema.org",
   "@type": [
     "Organization",
@@ -10,7 +10,7 @@ export const organization = {
   "url": "https://braincore.id/",
   "logo": "https://braincore.id/static/images/favicon.png",
   "image": "https://braincore.id/static/images/banner.webp",
-  "description": "Konsultan AI dan jasa machine learning, computer vision, NLP, dan IoT untuk bisnis dan riset di Indonesia.",
+  "description": description,
   "telephone": "+6281299851170",
   "email": "braincore.id@gmail.com",
   "address": {
@@ -29,4 +29,4 @@ export const organization = {
     "https://www.instagram.com/braincore.id/",
     "https://www.linkedin.com/company/braincore-id"
   ]
-};
+});

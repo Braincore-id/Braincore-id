@@ -19,3 +19,6 @@ export const pages: SitemapEntry[] = [
 ];
 
 export const blogIndex: SitemapEntry = { path: "/blog", lastmod: "2026-12-20T00:00:00+00:00", changefreq: "daily", priority: "0.8" };
+
+// English pages were first published with the English version of the site.
+export const englishLastmod = "2026-12-24T00:00:00+00:00";
