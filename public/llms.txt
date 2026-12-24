@@ -44,6 +44,12 @@
 - [Forward Deployed Engineer adalah: Peran dan Tugasnya](https://braincore.id/blog/forward-deployed-engineer-adalah)
 - [Klasifikasi dengan Random Forest untuk Skripsi: Contoh Python](https://braincore.id/blog/klasifikasi-random-forest-untuk-skripsi)
 - [Forecasting dengan ARIMA untuk Skripsi: Contoh Python](https://braincore.id/blog/forecasting-arima-untuk-skripsi)
+- [Analisis Sentimen Python: Contoh untuk Skripsi](https://braincore.id/blog/analisis-sentimen-python)
+- [Cara Membaca Confusion Matrix 2x2 dan 3x3](https://braincore.id/blog/cara-membaca-confusion-matrix)
+- [K-Means Clustering: Cara Menentukan Jumlah Cluster](https://braincore.id/blog/k-means-clustering-jumlah-cluster)
+- [Monitoring Suhu ESP32 dan DHT22 dengan Alarm](https://braincore.id/blog/monitoring-suhu-esp32)
+- [RAG AI: Cara AI Menjawab dari Dokumen Perusahaan](https://braincore.id/blog/rag-ai-dokumen-perusahaan)
+- [Regresi Linear dengan Python dan Cara Membacanya](https://braincore.id/blog/regresi-linear-python)
 
 ## Profil resmi
 
