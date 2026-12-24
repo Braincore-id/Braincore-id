@@ -2,27 +2,16 @@
 import SocialIcon from "./SocialIcon.astro";
 import { socialLinks, type FooterProps } from "../data/footer";
 import { text } from "../i18n";
+import { localize } from "../i18n/routes";
 
-const { lang = "id", newsletter, shortcuts, services, social, algoNetwork } = Astro.props as FooterProps;
+const { lang = "id", shortcuts, services, social, algoNetwork } = Astro.props as FooterProps;
 const t = text[lang].ui.footer;
 const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_medium=referral&utm_campaign=algo_network&utm_content=${algoNetwork}`;
 ---
 
 <footer class="on-dark bg-navy text-haze">
   <div class="wrap grid-12 gap-y-10 pt-section-sm pb-8 md:gap-y-14">
-    <div class="col-span-4 md:col-span-6 lg:col-span-5">
-      <h2 class="text-title text-white">{newsletter.title}</h2>
-      <p class="mt-3 max-w-md">{newsletter.text}</p>
-      <form action="" method="post" netlify class="mt-6 flex max-w-md flex-col gap-2">
-        <label for="newsletter-email" class="text-2xs text-haze">{t.emailLabel}</label>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <input id="newsletter-email" type="email" name="email" placeholder={t.emailPlaceholder} autocomplete="email" class="field min-w-0 flex-1 border-white bg-white" />
-          <input type="submit" value={t.subscribe} class="btn" />
-        </div>
-      </form>
-    </div>
-
-    <div class="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-8">
+    <div class="col-span-4 md:col-span-12 lg:col-span-4">
       <h2 class="font-medium text-white">Braincore.id</h2>
       <p class="mt-1">PT. ALGONACCI SOBAT NUSANTARA</p>
       <p class="mt-5 leading-relaxed">
@@ -49,7 +38,7 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
         {services.items.map((link) => <li><a class="footer-link" href={link.href}>{link.label}</a></li>)}
       </ul>
     </nav>
-    <div class="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-8">
+    <div class="col-span-4 md:col-span-6 lg:col-span-3">
       <h2 class="text-2xs text-sky">{social.title}</h2>
       <p class="mt-3">{social.text}</p>
       <ul class="mt-3 flex gap-2">
@@ -65,7 +54,10 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
   </div>
   <div class="wrap">
     <div class="flex flex-col gap-4 border-t border-rule-dark py-6 text-2xs sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; Copyright 2026 <strong class="font-medium text-white"><span>Braincore.id</span></strong>. {t.rights}</p>
+      <p class="flex flex-wrap items-center gap-x-6">
+        <span>&copy; 2026 <strong class="font-medium text-white">Braincore.id</strong>. {t.rights}</span>
+        <a class="link inline-flex min-h-11 items-center" href={localize("/kebijakan-privasi", lang)}>{t.privacy}</a>
+      </p>
       <a class="inline-flex min-h-11 items-center gap-2.5 text-white hover:text-sky" href={algoNetworkHref}>
         <img src="/static/images/algo-network/algo-network-white.svg" width="20" height="20" alt="" loading="lazy" />
         {t.algoNetwork}

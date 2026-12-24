@@ -64,7 +64,7 @@ export const technologies = [
   { name: "Arduino", href: "https://www.arduino.cc/", logo: "/static/images/technology/arduino.svg", width: 60, height: 60 },
   { name: "Raspberry Pi", href: "https://www.raspberrypi.org/", logo: "/static/images/raspi.jpeg", width: 80, height: 70 },
   { name: "ESP32", href: "http://esp32.net/", logo: "/static/images/esp32.jpg", width: 60, height: 60 },
-  { name: "ESP8266", href: "https://www.esp8266.com/", logo: "/static/images/esp8266.png", width: 100, height: 40 },
+  { name: "ESP8266", href: "https://www.espressif.com/en/products/socs/esp8266", logo: "/static/images/esp8266.png", width: 100, height: 40 },
   { name: "C++", href: "https://www.arduino.cc/", logo: "/static/images/technology/cplusplus.svg", width: 60, height: 60 },
   { name: "Node.js", href: "https://nodejs.org/en/", logo: "/static/images/technology/nodejs.svg", width: 60, height: 60 },
   { name: "React.js", href: "https://reactjs.org/", logo: "/static/images/react.png", width: 70, height: 60 },

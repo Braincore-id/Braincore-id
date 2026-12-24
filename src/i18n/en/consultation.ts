@@ -54,15 +54,16 @@ export const consultation: ServiceText = {
     { title: "Revisions", text: "We hand over the work, with revisions and maintenance of the AI solution" },
   ],
   pricing: {
-    text: "We offer AI consulting at an affordable price, guaranteed to be the lowest on the market",
+    text: "Affordable prices, with what you get spelled out. Start free by chat, then move to a video session or a custom project if you need one.",
     plans: [
       {
         name: "Via Chat",
+        audience: "For anyone just getting started",
         price: { amount: "0", unit: "free forever" },
         features: [
           "Tell us what your project needs",
           "With an experienced AI consultant",
-          "Q&A for 24 hours",
+          "Questions answered within 24 hours",
           { text: "Hands-on coding", excluded: true },
           { text: "Video conference", excluded: true },
         ],
@@ -70,20 +71,22 @@ export const consultation: ServiceText = {
       },
       {
         name: "Via Video Conference",
+        audience: "For students and individuals only",
         price: { amount: "150,000", unit: "per session" },
         features: [
-          "Meet face to face online",
-          "Hands-on coding",
-          "Advice on your AI project",
-          "Best practices for AI projects",
-          "We teach you how to code it",
+          "1 face-to-face online session, up to 2 hours",
+          "Hands-on coding, and we teach you how it works",
+          "Advice and best practices for your AI project",
+          "Code from the session",
+          "Short written notes",
+          "Video recording",
           "1 minor revision",
         ],
         cta: { label: "Choose This Plan", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my AI project via video conference.", newTab: true },
-        featured: true,
       },
       {
         name: "Custom Project",
+        audience: "For companies and institutions",
         price: { label: "Special Pricing", unit: "contact our team" },
         features: [
           "AI system design and build",
@@ -93,9 +96,10 @@ export const consultation: ServiceText = {
           "Deployment to the cloud",
           "3 minor revisions",
         ],
-        cta: { label: "Contact Our Team", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my custom project." },
+        cta: { label: "Contact Our Team", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my custom project.", newTab: true },
+        featured: true,
       },
     ],
-    guarantee: { title: "Lowest Price Guarantee", text: "Our AI consulting gives your business the best solution at an affordable price. We guarantee the lowest price on the market, so feel free to ask us about the price of our AI consulting." },
+    note: { title: "Company or institution project?", text: "Video sessions are for students and individuals. For a company or institution project, tell us what you need through Custom Project. We agree on the scope, the number of revisions, and the price before work starts." },
   },
 };

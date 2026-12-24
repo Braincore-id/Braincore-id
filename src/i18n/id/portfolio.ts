@@ -10,7 +10,7 @@ export const portfolio: PortfolioText = {
       name: "Face Recognition Attendance System",
       summary: "Sistem presensi dengan menggunakan Face Recognition untuk Travens Hotel.",
       client: "Travens",
-      date: "10 October 2023",
+      date: "10 Oktober 2023",
     },
     "door-lock-system-using-face-recognition": {
       title: "Door Lock System with Face Recognition | Braincore",
@@ -19,7 +19,7 @@ export const portfolio: PortfolioText = {
       name: "Door Lock System using Face Recognition",
       summary: "Sistem pengunci pintu dengan menggunakan Face Recognition.",
       client: "Travens",
-      date: "10 October 2023",
+      date: "10 Oktober 2023",
     },
     "custom-midi-controller": {
       title: "Portfolio Braincore - Custom Midi Controller",
@@ -27,8 +27,8 @@ export const portfolio: PortfolioText = {
       ogImageAlt: "Custom MIDI controller dengan tombol LED warna-warni",
       name: "Custom Midi Controller",
       summary: "Midi controller untuk perpindahan scene saat live streaming.",
-      client: "Individual",
-      date: "10 October 2023",
+      client: "Perorangan",
+      date: "10 Oktober 2023",
     },
     "water-meter-dashboard": {
       title: "Portfolio Braincore - Water Meter Dashboard",
@@ -45,7 +45,7 @@ export const portfolio: PortfolioText = {
       ogImageAlt: "Halaman final project kelas Computer Vision dengan enam pilihan tugas",
       name: "Computer Vision Class",
       summary: "Kelas bootcamp dengan final project berbagai kasus di computer vision",
-      client: "Individuals",
+      client: "Perorangan",
       date: "10 September 2023",
     },
     "monitoring-endapan-tambak-udang": {
@@ -63,7 +63,7 @@ export const portfolio: PortfolioText = {
       ogImageAlt: "Hasil klasifikasi penyakit jeruk dengan deskripsi, pencegahan, dan pengobatan",
       name: "Orange Diseases Classification",
       summary: "Klasifikasi jenis penyakit pada buah jeruk untuk diambil tindakan pencegahan dan pengobatan",
-      client: "Individu",
+      client: "Perorangan",
       date: "2 Juli 2023",
     },
     "landmark-detection": {

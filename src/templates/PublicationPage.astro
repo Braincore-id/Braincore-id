@@ -1,4 +1,5 @@
 ---
+import { statSync } from "node:fs";
 import Base from "../layouts/Base.astro";
 import LineArt from "../components/LineArt.astro";
 import Workflow from "../components/service/Workflow.astro";
@@ -34,6 +35,11 @@ const jsonLd = [
 const art = publicationHero();
 const years = [...new Set(publications.map((pub) => pub.year))].map((year) => ({ year, items: publications.filter((pub) => pub.year === year) }));
 const pubType = (type: string) => p.list.types[type] ?? type;
+const linkLabel = (link: { label: string; url: string }) => {
+  if (!link.url.startsWith("/static/")) return link.label;
+  const megabytes = statSync(`public${link.url}`).size / 1e6;
+  return `${link.label} (${megabytes.toLocaleString(t.ui.inLanguage, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB)`;
+};
 const pubDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => p.list.months[month] ?? month);
 
 const signals = ["Computer Vision", "NLP", "Information Retrieval", "Machine Learning"];
@@ -140,7 +146,7 @@ const signals = ["Computer Vision", "NLP", "Information Retrieval", "Machine Lea
                     {pub.volumeIssue && <><span aria-hidden="true"> · </span>{pub.volumeIssue}</>}
                   </p>
                   <ul class="mt-1 flex flex-wrap gap-x-6 text-2xs">
-                    {pub.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center">{link.label}</a></li>)}
+                    {pub.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center">{linkLabel(link)}</a></li>)}
                   </ul>
                 </li>
               ))}

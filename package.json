@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "node scripts/serve.mjs dist 8888",
     "check": "astro check",
-    "check:revamp": "python3 scripts/check_revamp.py",
+    "check:i18n": "python3 scripts/check_i18n.py",
     "astro": "astro"
   },
   "dependencies": {
@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
     "typescript": "^6.0.0"
   },
   "overrides": {

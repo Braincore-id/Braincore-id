@@ -20,6 +20,8 @@ const pages: Pair[] = [
   { id: "/fde", en: "/en/fde" },
   { id: "/publication", en: "/en/publication" },
   { id: "/blog", en: "/en/blog" },
+  { id: "/kebijakan-privasi", en: "/en/privacy" },
+  { id: "/terima-kasih", en: "/en/thank-you" },
   { id: "/affiliate", en: null },
 ];
 

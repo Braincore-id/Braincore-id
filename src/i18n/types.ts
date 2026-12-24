@@ -18,7 +18,6 @@ export interface Faq {
 
 /** Text of the shared footer; links are built from it in src/data/footer.ts. */
 export interface FooterText {
-  updates: { title: string; text: string };
   shortcuts: string;
   links: { home: string; about: string; services: string; team: string; publication: string; blog: string };
   ourServices: string;
@@ -26,7 +25,6 @@ export interface FooterText {
   socialTitle: string;
   socialText: string;
   articleSocialText: string;
-  research: { title: string; text: string };
   researchAreasTitle: string;
   researchAreas: string[];
 }
@@ -35,6 +33,12 @@ export interface ServiceGroup {
   label: string;
   page?: NavLink;
   items: { name: string; text: string }[];
+}
+
+export interface Offer {
+  title: string;
+  text: string;
+  href: string;
 }
 
 export interface Achievement {
@@ -56,10 +60,10 @@ export interface Member {
 
 export interface HomeText {
   seo: SeoProps;
-  hero: { title: string; lead: string; cta: string };
-  clients: { title: string; text: string };
+  hero: { title: string; lead: string; cta: NavLink; secondary: NavLink };
+  proof: { title: string; papers: { label: string; note: string }; clients: { label: string; note: string } };
   about: { kicker: string; background: string; paragraphs: [string, string]; vision: string; missions: string[] };
-  services: { title: string; text: string; fde: string; groups: ServiceGroup[] };
+  services: { title: string; text: string; offers: Offer[]; doors: (Offer & { label: string })[]; all: (count: number) => string; groups: ServiceGroup[] };
   algoNetwork: { title: string; units: Record<"orvix" | "omniflow" | "revolta" | "bizzagi" | "megalogic" | "ironline", string> };
   /** `rename` maps a work title or image alt in src/data/home.ts to this language. */
   portfolio: { title: string; rename: Record<string, string> };
@@ -79,7 +83,7 @@ export interface HomeText {
     call: string;
     whatsapp: string;
     mapTitle: string;
-    form: { name: string; email: string; subject: string; message: string; submit: string };
+    form: { name: string; email: string; subject: string; message: string; submit: string; trap: string; privacy: string; privacyLink: string };
   };
 }
 
@@ -89,7 +93,7 @@ export interface ServiceText {
   hero: { title: string; lead: string; subtitle: string; cta: NavLink };
   intro: { title: string; text: string; statement: string; body: string };
   steps: Step[];
-  pricing: { text: string; plans: Plan[]; guarantee: { title: string; text: string } };
+  pricing: { text: string; plans: Plan[]; note: { title: string; text: string } };
 }
 
 export interface FdeText {
@@ -124,6 +128,23 @@ export interface BlogIndexText {
   text: string;
 }
 
+export interface PrivacyText {
+  seo: SeoProps;
+  title: string;
+  updated: string;
+  intro: string;
+  sections: { title: string; paragraphs?: string[]; items?: { term: string; text: string }[] }[];
+  contact: { title: string; text: string };
+}
+
+/** Pages with one message and a way onward: form received, address not found. */
+export interface NoticeText {
+  title: string;
+  text: string;
+  primary: NavLink;
+  secondary: NavLink;
+}
+
 export interface PortfolioText {
   keywords: string;
   /** Keyed by slug in src/data/portfolio.ts; a missing slug fails the build. */
@@ -141,12 +162,10 @@ export interface Ui {
   languages: { label: string; names: Record<Lang, string> };
   breadcrumb: string;
   footer: {
-    emailLabel: string;
-    emailPlaceholder: string;
-    subscribe: string;
     phone: string;
     email: string;
     rights: string;
+    privacy: string;
     algoNetwork: string;
     socialLabel: (network: string) => string;
   };
@@ -193,4 +212,6 @@ export interface SiteText {
   publication: PublicationText;
   blog: BlogIndexText;
   portfolio: PortfolioText;
+  privacy: PrivacyText;
+  thanks: NoticeText;
 }

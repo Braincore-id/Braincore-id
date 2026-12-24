@@ -1,7 +1,7 @@
-"""Check the English pages against their Indonesian pairs: python3 scripts/check_i18n.py <base-dist> [dist].
+"""Check the English pages against their Indonesian pairs: python3 scripts/check_i18n.py [--base <dist>] [dist].
 
-<base-dist> is `dist` built from ffc6073, the last commit before the English pages (see README).
-Prints PASS/FAIL per invariant (EN-01 to EN-08, EN-12) and exits 1 on any failure.
+With --base it also requires the Indonesian pages to equal another build (EN-01, EN-02), for changes that must not touch them.
+Prints PASS/FAIL per invariant and exits 1 on any failure.
 `--prove` breaks one hreflang, one price and one sentence in a copy of [dist] and requires the check to catch each one.
 """
 
@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://braincore.id"
 ALLOW = json.loads((ROOT / "scripts/i18n-exceptions.json").read_text())
-NO_PAIR = {"/affiliate", "/googlecc734209f2f77a32"}
+NO_PAIR = {"/404", "/affiliate", "/googlecc734209f2f77a32"}
 SKIP = {"script", "style", "noscript", "template", "svg"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "td", "th", "dt", "dd", "summary", "figcaption", "blockquote", "div", "section", "label", "button", "a", "span", "time", "small", "strong", "em", "b", "i", "br"}
@@ -100,7 +100,7 @@ class Page(HTMLParser):
             text, attrs = self.script["text"], self.script["attrs"]
             if attrs.get("type") == "application/ld+json":
                 self.json_ld.append(json.loads(text))
-            elif re.search(r"googletagmanager|gtag\(|dataLayer", text + attrs.get("src", "")):
+            elif re.search(r"googletagmanager|gtag\(|gtm\.start", text + attrs.get("src", "")):
                 self.analytics.append(re.sub(r"\s+", " ", text).strip() + attrs.get("src", ""))
             elif attrs.get("src"):
                 self.scripts.append(attrs["src"])
@@ -214,7 +214,7 @@ def gz(data):
 
 def check(base, dist):
     fail, evidence = {}, {}
-    new, old = load(dist), load(base)
+    new, old = load(dist), load(base) if base else {}
 
     def bad(key, message):
         fail.setdefault(key, []).append(message)
@@ -224,7 +224,8 @@ def check(base, dist):
     def entries(root):
         return [tuple((child.tag, (child.text or "").strip()) for child in u) for u in ET.parse(root / "sitemap.xml").getroot().iter(f"{ns}url")]
 
-    base_entries, new_entries = entries(base), entries(dist)
+    new_entries = entries(dist)
+    base_entries = entries(base) if base else [e for e in new_entries if not is_en(urlsplit(dict(e)[f"{ns}loc"]).path)]
     new_locs = [dict(e)[f"{ns}loc"] for e in new_entries]
     if new_entries[: len(base_entries)] != base_entries:
         bad("EN-01", "Indonesian sitemap entries differ from the base build")
@@ -232,7 +233,7 @@ def check(base, dist):
         if not is_en(urlsplit(loc).path):
             bad("EN-01", f"sitemap entry after the Indonesian block is not English: {loc}")
     changed = 0
-    for f in base.rglob("*"):
+    for f in base.rglob("*") if base else ():
         rel = f.relative_to(base).as_posix()
         if f.is_dir() or rel.endswith((".html", "sitemap.xml")) or rel.startswith("_astro/") or rel in ALLOW["changed_files"]:
             continue
@@ -240,7 +241,8 @@ def check(base, dist):
         if not g.exists() or g.read_bytes() != f.read_bytes():
             changed += 1
             bad("EN-01", f"old file changed or missing: {rel}")
-    evidence["EN-01"] = f"{len(base_entries)} Indonesian sitemap entries identical, {len(new_locs) - len(base_entries)} English entries after them, old files checked ({changed} changed)"
+    if base:
+        evidence["EN-01"] = f"{len(base_entries)} Indonesian sitemap entries identical, {len(new_locs) - len(base_entries)} English entries after them, old files checked ({changed} changed)"
 
     # EN-02: Indonesian html equals the base build apart from hreflang, the switcher and "Baca selengkapnya".
     same = 0
@@ -254,7 +256,8 @@ def check(base, dist):
             bad("EN-02", f"{url} differs near: base {a[max(0, i - 60) : i + 80]!r} / new {b[max(0, i - 60) : i + 80]!r}")
         else:
             same += 1
-    evidence["EN-02"] = f"{same}/{len(old)} Indonesian pages equal to the base build after removing hreflang and the switcher"
+    if base:
+        evidence["EN-02"] = f"{same}/{len(old)} Indonesian pages equal to the base build after removing hreflang and the switcher"
 
     # EN-03: one English pair per Indonesian page, reciprocal hreflang with x-default on the English page.
     pairs = {}
@@ -294,9 +297,12 @@ def check(base, dist):
     for id_url, en_url in pairs.items():
         page = new[en_url][1]
         title, desc = page.title.strip(), page.meta.get("description", "")
-        if page.lang != "en" or page.canonical != [SITE + en_url] or page.meta.get("og:locale") != "en_US":
+        indexed = "noindex" not in page.meta.get("robots", "")
+        if page.lang != "en":
+            bad("SEO", f"{en_url} lang is {page.lang}")
+        if indexed and (page.canonical != [SITE + en_url] or page.meta.get("og:locale") != "en_US"):
             bad("SEO", f"{en_url} lang/canonical/og:locale wrong: {page.lang} {page.canonical} {page.meta.get('og:locale')}")
-        if len(title) > 60 or not 120 <= len(desc) <= 160:
+        if indexed and (len(title) > 60 or not 120 <= len(desc) <= 160):
             bad("SEO", f"{en_url} title {len(title)} chars, description {len(desc)} chars")
         if page.h1 != 1:
             bad("SEO", f"{en_url} has {page.h1} h1")
@@ -342,13 +348,13 @@ def check(base, dist):
                     bad("JSON-LD", f"{en_url} breadcrumb starts at {first}")
 
         # EN-07 and EN-08.
-        if [(f["method"], f["action"], f["netlify"], f["fields"]) for f in page.forms] != [(f["method"], f["action"], f["netlify"], f["fields"]) for f in new[id_url][1].forms]:
+        if [(f["method"], f["action"], f["netlify"], f["fields"]) for f in page.forms] != [(f["method"], pairs.get(f["action"], f["action"]), f["netlify"], f["fields"]) for f in new[id_url][1].forms]:
             bad("EN-07", f"{en_url} forms differ from {id_url}")
         if page.analytics != new[id_url][1].analytics:
             bad("EN-08", f"{en_url} analytics differ from {id_url}")
     evidence["EN-04"] = f"{checked_texts} text blocks, attributes, meta and JSON-LD strings scanned on {len(pairs)} English pages, no em dash"
     evidence["EN-05"] = f"number sets match on {len(pairs)} pairs (code blocks excluded; exceptions in i18n-exceptions.json)"
-    evidence["EN-07"] = f"forms identical on {len(pairs)} pairs"
+    evidence["EN-07"] = f"forms match on {len(pairs)} pairs"
     with_gtm = sum(1 for en_url in pairs.values() if new[en_url][1].analytics)
     evidence["EN-08"] = f"GTM and analytics snippets identical on {len(pairs)} pairs ({with_gtm} carry GTM, the rest have none in either language, as in the base build)"
     evidence["SEO"] = "lang en, self canonical, og:locale en_US, title <= 60, description 120-160, one h1, unique titles"
@@ -393,6 +399,8 @@ def check(base, dist):
 
 def report(fail, evidence):
     for key in ["EN-01", "EN-02", "EN-03", "EN-04", "EN-05", "EN-06", "EN-07", "EN-08", "EN-12", "SEO", "JSON-LD"]:
+        if key not in fail and key not in evidence:
+            continue
         if key in fail:
             print(f"FAIL {key}")
             for line in fail[key][:15]:
@@ -426,10 +434,9 @@ def prove(base, dist):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--prove"]
-    if not args:
-        sys.exit(__doc__)
-    base = Path(args[0])
-    dist = Path(args[1]) if len(args) > 1 else ROOT / "dist"
+    base = Path(args.pop(args.index("--base") + 1)) if "--base" in args else None
+    args = [a for a in args if a != "--base"]
+    dist = Path(args[0]) if args else ROOT / "dist"
     if "--prove" in sys.argv:
         sys.exit(0 if prove(base, dist) else 1)
     fail, evidence = check(base, dist)

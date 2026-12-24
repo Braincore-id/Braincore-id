@@ -28,7 +28,7 @@ card:
   lazy: true
   excerpt: "Hari ini, kecerdasan buatan (AI) telah menjadi bagian yang tidak terpisahkan dari kehidupan manusia. Dengan kemajuan ....."
 sitemap:
-  lastmod: "2022-12-31T12:00:00+00:00"
+  lastmod: "2023-10-10T12:00:00+00:00"
   changefreq: "daily"
   priority: "0.8"
 ---

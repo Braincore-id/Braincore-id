@@ -2,7 +2,7 @@ import { photo } from "../../data/home";
 import type { HomeText } from "../types";
 
 const title = "Konsultan AI & Jasa Machine Learning Indonesia | Braincore";
-const description = "Konsultan AI dan jasa machine learning Indonesia. Tim Braincore membantu pelajar, profesional, dan bisnis merancang serta menjalankan proyek AI.";
+const description = "Konsultan AI dan jasa machine learning Indonesia. Tim Braincore membantu bisnis dan institusi merancang, membangun, dan menjalankan proyek AI.";
 
 export const home: HomeText = {
   seo: {
@@ -32,10 +32,15 @@ export const home: HomeText = {
   },
   hero: {
     title: "Jasa Konsultasi dan Pengerjaan Proyek AI",
-    lead: "Data Science, Machine Learning, dan Artificial Intelligence untuk pelajar dan pekerja profesional.",
-    cta: "Mulai Cari Tahu",
+    lead: "Kami membantu bisnis dan institusi merancang, membangun, dan menjalankan sistem AI, machine learning, dan IoT sampai dipakai oleh timnya.",
+    cta: { label: "Diskusikan proyek", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin mendiskusikan proyek AI untuk perusahaan/institusi saya." },
+    secondary: { label: "Lihat portfolio", href: "#portfolio" },
   },
-  clients: { title: "Client & Mitra Kami", text: "Beberapa klien dan mitra kami" },
+  proof: {
+    title: "Rekam jejak Braincore",
+    papers: { label: "publikasi ilmiah", note: "Jurnal nasional dan konferensi IEEE" },
+    clients: { label: "klien dan mitra", note: "Kampus, instansi pemerintah, dan perusahaan" },
+  },
   about: {
     kicker: "Tentang Braincore.id",
     background: "Latar Belakang",
@@ -51,8 +56,17 @@ export const home: HomeText = {
   },
   services: {
     title: "Layanan",
-    text: "Braincore.id menawarkan berbagai layanan yang dapat membantu masyarakat umum dalam manfaat Kecerdasan Buatan dalam berbagai bidang terutama pada bidang edukasi.",
-    fde: "Bangun software dan AI yang siap dipakai tim Anda.",
+    text: "Mulai dari salah satu dari tiga layanan ini. Daftar lengkapnya ada di bawah.",
+    offers: [
+      { title: "Konsultasi AI", text: "Bahas masalah, data, dan rencana kerja sebelum Anda mengeluarkan biaya pengembangan. Mulai gratis lewat chat.", href: "/consultation" },
+      { title: "Pembuatan sistem AI", text: "Model machine learning, computer vision, dan NLP, dari pengolahan data sampai terpasang di server.", href: "/jasa-machine-learning" },
+      { title: "Pengembangan IoT", text: "Perakitan perangkat, program, dan pemeliharaan yang terhubung ke aplikasi Anda.", href: "/jasa-pengembangan-iot" },
+    ],
+    doors: [
+      { title: "Butuh engineer di dalam tim Anda?", text: "Forward Deployed Engineer kami bekerja bersama tim Anda sampai software dan AI-nya siap dipakai.", href: "/fde", label: "Forward Deployed Engineering" },
+      { title: "Pelajar atau individu?", text: "Sesi video Rp150.000, maksimal 2 jam. Anda dapat kode, catatan ringkas, dan rekamannya.", href: "/consultation#pricing", label: "Lihat paket sesi" },
+    ],
+    all: (count) => `Lihat semua ${count} layanan`,
     groups: [
       {
         label: "Data dan statistik",
@@ -71,7 +85,7 @@ export const home: HomeText = {
           { name: "Face Recognition", text: "Sistem deteksi wajah untuk berbagai keperluan" },
           { name: "Objects Counting", text: "Algoritma penghitung jumlah objek" },
           { name: "Optical Character Recognition", text: "Ekstraksi dokumen berupa KTP, Curriculum Vitae, dll" },
-          { name: "Object Detection", text: "Deteksi object dengan menggunakan arsitektur Deep Learning" },
+          { name: "Object Detection", text: "Deteksi objek dengan arsitektur Deep Learning" },
           { name: "Image Classification", text: "Klasifikasi gambar menggunakan data yang sudah disediakan" },
         ],
       },
@@ -119,30 +133,30 @@ export const home: HomeText = {
     text: "Braincore.id fokus menggunakan teknologi terbaru dalam melakukan rancang bangun sistem cerdas, berikut adalah teknologi yang kami gunakan.",
   },
   consultation: {
-    title: "Belum menemukan yang kamu inginkan?",
-    text: "Kamu bisa berkonsultasi dengan kami perihal proyek yang ingin dikerjakan.",
-    cta: "Konsultasi disini",
+    title: "Belum menemukan yang Anda cari?",
+    text: "Ceritakan proyek yang ingin dikerjakan, lalu kita bahas bersama.",
+    cta: "Konsultasi di sini",
   },
   achievements: {
-    title: "Achievements",
+    title: "Prestasi",
     text: "Beberapa prestasi yang sudah ditorehkan oleh Braincore dalam berbagai ajang kompetisi teknologi",
     items: [
-      { title: "AI Creation - Braincore", category: "Competition", image: photo("ai_creation.webp", 1600, 901, "AI Creation Batch 1 - Tahseen.id"), source: "https://www.instagram.com/p/CYboEJthwSC" },
-      { title: "Compfest 14 AIC", category: "Competition", image: photo("compfest.webp", 957, 681, "Fasilkom UI Compfest AI Innovation Challenge"), source: "https://ittelkom-pwt.ac.id/ikuti-ui-comfest-14-tim-braincore-berhasil-raih-predikat-honorable-mention" },
-      { title: "AI Creation - Braincore", category: "Competition", image: photo("ai_creation_1.webp", 2048, 1536, "AI Creation Batch 1 - Braincore.id"), source: "https://www.instagram.com/p/CYboEJthwSC" },
-      { title: "Stuntrack - ITTS", category: "Competition Mentorship", image: photo("stuntrack.webp", 1600, 1198, "Stuntrack IT Telkom Surabaya"), source: "https://ittelkom-sby.ac.id/enam-mahasiswa-ittelkom-surabaya-raih-pendanaan-proyek-dan-kolaborasi-strategis-dengan-plan-indonesia" },
-      { title: "SCOPPI - BAPPEDA Sukabumi", category: "AI Software", image: photo("scoppi-bappenas.webp", 1600, 1200, "SCOPPI di BAPPENAS"), source: "https://jurnalsukabumi.com/2023/07/05/sosialisasi-program-scoppi-bappeda-kota-sukabumi-tampung-usulan-masyarakat/" },
-      { title: "Dinkes DKI Jakarta", category: "AI Software", image: photo("dinkes.webp", 1600, 1200, "Dinkes DKI Jakarta") },
-      { title: "BAPPEDA Sukabumi", category: "AI Software", image: photo("bappeda.webp", 900, 1063, "BAPEDDA Sukabumi - SCOPPI"), source: "https://jurnalsukabumi.com/2023/07/05/sosialisasi-program-scoppi-bappeda-kota-sukabumi-tampung-usulan-masyarakat/" },
-      { title: "Big Data Challenge", category: "Competition", image: photo("bdc.webp", 768, 1024, "Big Data Challenge"), source: "https://timesindonesia.co.id/indonesia-positif/465966/ub-malang-berhasil-menang-dua-kategori-di-satria-data-2023" },
-      { title: "Jatim Developer Day", category: "Annual Event", image: photo("jdd.webp", 1280, 960, "Jatim Developer Day") },
-      { title: "Workshop Big Data Analytics POLTEKAD", category: "Technical Workshop", image: photo("poltekad.webp", 1600, 1200, "Workshop Big Data Analytics POLTEKAD"), source: "https://www.instagram.com/poltekad_official/p/DCAu1g4zTj5" },
+      { title: "AI Creation - Braincore", category: "Kompetisi", image: photo("ai_creation.webp", 1600, 901, "AI Creation Batch 1 - Tahseen.id"), source: "https://www.instagram.com/p/CYboEJthwSC" },
+      { title: "Compfest 14 AIC", category: "Kompetisi", image: photo("compfest.webp", 957, 681, "Fasilkom UI Compfest AI Innovation Challenge"), source: "https://web.archive.org/web/20240618101834/https://ittelkom-pwt.ac.id/ikuti-ui-comfest-14-tim-braincore-berhasil-raih-predikat-honorable-mention" },
+      { title: "AI Creation - Braincore", category: "Kompetisi", image: photo("ai_creation_1.webp", 2048, 1536, "AI Creation Batch 1 - Braincore.id"), source: "https://www.instagram.com/p/CYboEJthwSC" },
+      { title: "Stuntrack - ITTS", category: "Pendampingan Kompetisi", image: photo("stuntrack.webp", 1600, 1198, "Stuntrack IT Telkom Surabaya"), source: "https://web.archive.org/web/20231130100245/https://ittelkom-sby.ac.id/enam-mahasiswa-ittelkom-surabaya-raih-pendanaan-proyek-dan-kolaborasi-strategis-dengan-plan-indonesia" },
+      { title: "SCOPPI - BAPPEDA Sukabumi", category: "Software AI", image: photo("scoppi-bappenas.webp", 1600, 1200, "SCOPPI di BAPPENAS"), source: "https://jurnalsukabumi.com/2023/07/05/sosialisasi-program-scoppi-bappeda-kota-sukabumi-tampung-usulan-masyarakat/" },
+      { title: "Dinkes DKI Jakarta", category: "Software AI", image: photo("dinkes.webp", 1600, 1200, "Dinkes DKI Jakarta") },
+      { title: "BAPPEDA Sukabumi", category: "Software AI", image: photo("bappeda.webp", 900, 1063, "BAPEDDA Sukabumi - SCOPPI"), source: "https://jurnalsukabumi.com/2023/07/05/sosialisasi-program-scoppi-bappeda-kota-sukabumi-tampung-usulan-masyarakat/" },
+      { title: "Big Data Challenge", category: "Kompetisi", image: photo("bdc.webp", 768, 1024, "Big Data Challenge"), source: "https://timesindonesia.co.id/indonesia-positif/465966/ub-malang-berhasil-menang-dua-kategori-di-satria-data-2023" },
+      { title: "Jatim Developer Day", category: "Acara Tahunan", image: photo("jdd.webp", 1280, 960, "Jatim Developer Day") },
+      { title: "Workshop Big Data Analytics POLTEKAD", category: "Workshop Teknis", image: photo("poltekad.webp", 1600, 1200, "Workshop Big Data Analytics POLTEKAD"), source: "https://www.instagram.com/poltekad_official/p/DCAu1g4zTj5" },
     ],
   },
   team: {
-    title: "Team",
+    title: "Tim",
     text: "Dalam perkembangan Braincore.id, ada tim hebat yang berisikan orang-orang luar biasa yang ahli di bidangnya masing-masing dan saling bekerja sama dalam pengembangan Braincore.id",
-    interests: "Area of interest:",
+    interests: "Bidang minat:",
     members: [
       {
         name: "Eric Julianto",
@@ -179,9 +193,9 @@ export const home: HomeText = {
       },
     ],
   },
-  media: { title: "Highlighted On", text: "Braincore telah beberapa kali diliput oleh media berikut ini" },
+  media: { title: "Diliput oleh", text: "Braincore telah beberapa kali diliput oleh media berikut ini" },
   faq: {
-    title: "Frequently Asked Questions",
+    title: "Pertanyaan Umum",
     text: "Kumpulan pertanyaan yang sering ditanyakan",
     items: [
       {
@@ -209,12 +223,12 @@ export const home: HomeText = {
   blog: { title: "Blog", text: "Tulisan dari Blog Braincore", all: "Semua tulisan" },
   contact: {
     title: "Kontak",
-    text: "Ada yang ingin disampaikan atau ditanyakan? Silahkan isi form di bawah ini",
-    location: "Location:",
-    email: "Email:",
-    call: "Call:",
+    text: "Ada yang ingin disampaikan atau ditanyakan? Silakan isi form di bawah ini.",
+    location: "Alamat",
+    email: "Email",
+    call: "WhatsApp",
     whatsapp: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal proyek AI saya.",
     mapTitle: "Peta lokasi Braincore",
-    form: { name: "Nama", email: "Email", subject: "Subjek", message: "Pesan", submit: "Kirim" },
+    form: { name: "Nama", email: "Email", subject: "Subjek", message: "Pesan", submit: "Kirim", trap: "Jangan isi kolom ini", privacy: "Data ini hanya kami pakai untuk membalas pesan Anda.", privacyLink: "Kebijakan privasi" },
   },
 };

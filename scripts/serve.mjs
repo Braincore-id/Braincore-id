@@ -82,9 +82,9 @@ createServer((req, res) => {
   }
   if (!found) {
     res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
-    return res.end("Not Found");
+    return res.end(file("/404.html") ? readFileSync(file("/404.html")) : "Not Found");
   }
-  const extra = Object.assign({}, ...headers.filter((h) => h.for === pathname).map((h) => h.values));
+  const extra = Object.assign({}, ...headers.filter((h) => h.for === "/*" || h.for === pathname).map((h) => h.values));
   res.writeHead(200, { "Content-Type": types[extname(found.file).toLowerCase()] ?? "application/octet-stream", ...extra });
   createReadStream(found.file).pipe(res);
 }).listen(port, () => console.log(`Serving ${root} on http://localhost:${port}`));

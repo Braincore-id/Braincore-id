@@ -27,7 +27,7 @@ card:
   excerpt: "Marketing atau pemasaran adalah salah satu elemen utama dalam menjalankan usaha yang sustainable ....."
 order: 1
 sitemap:
-  lastmod: "2022-12-31T12:00:00+00:00"
+  lastmod: "2023-09-14T12:00:00+00:00"
   changefreq: "daily"
   priority: "0.8"
 ---

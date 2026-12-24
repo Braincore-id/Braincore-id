@@ -26,7 +26,7 @@ card:
   excerpt: "Kecerdasan Buatan, atau sering disingkat AI (Artificial Intelligence), adalah bidang dalam ilmu ...."
 order: 2
 sitemap:
-  lastmod: "2022-12-31T12:00:00+00:00"
+  lastmod: "2023-09-14T12:00:00+00:00"
   changefreq: "daily"
   priority: "0.8"
 ---

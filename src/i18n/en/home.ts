@@ -35,10 +35,15 @@ export const home: HomeText = {
   },
   hero: {
     title: "AI Consulting and Project Development",
-    lead: "Data science, machine learning, and artificial intelligence for students and working professionals.",
-    cta: "Read about Braincore",
+    lead: "We help businesses and institutions design, build, and run AI, machine learning, and IoT systems that their teams actually use.",
+    cta: { label: "Discuss your project", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like to discuss an AI project for my company/institution." },
+    secondary: { label: "See our work", href: "#portfolio" },
   },
-  clients: { title: "Clients & Partners", text: "Some of our clients and partners" },
+  proof: {
+    title: "Braincore's track record",
+    papers: { label: "scientific publications", note: "National journals and IEEE conferences" },
+    clients: { label: "clients and partners", note: "Universities, government agencies, and companies" },
+  },
   about: {
     kicker: "About Braincore.id",
     background: "Background",
@@ -54,8 +59,17 @@ export const home: HomeText = {
   },
   services: {
     title: "Services",
-    text: "Braincore.id offers a range of services that help the general public benefit from artificial intelligence in many fields, especially education.",
-    fde: "Build software and AI that are ready for your team to use.",
+    text: "Start with one of these three services. The full list is below.",
+    offers: [
+      { title: "AI consulting", text: "Work through the problem, the data, and the plan before you spend on development. Start free by chat.", href: "/consultation" },
+      { title: "AI system development", text: "Machine learning, computer vision, and NLP models, from preparing the data to running on a server.", href: "/jasa-machine-learning" },
+      { title: "IoT development", text: "Device assembly, programming, and maintenance, connected to your apps.", href: "/jasa-pengembangan-iot" },
+    ],
+    doors: [
+      { title: "Need an engineer inside your team?", text: "Our Forward Deployed Engineers work alongside your team until the software and AI are ready to use.", href: "/fde", label: "Forward Deployed Engineering" },
+      { title: "Student or individual?", text: "A video session is IDR 150,000 for up to 2 hours. You keep the code, short notes, and the recording.", href: "/consultation#pricing", label: "See the session plan" },
+    ],
+    all: (count) => `See all ${count} services`,
     groups: [
       {
         label: "Data and statistics",
@@ -131,9 +145,9 @@ export const home: HomeText = {
     text: "Some of the results Braincore has earned in technology competitions",
     items: [
       { title: "AI Creation - Braincore", category: "Competition", image: photo("ai_creation.webp", 1600, 901, "AI Creation Batch 1 - Tahseen.id"), source: "https://www.instagram.com/p/CYboEJthwSC" },
-      { title: "Compfest 14 AIC", category: "Competition", image: photo("compfest.webp", 957, 681, "Fasilkom UI Compfest AI Innovation Challenge"), source: "https://ittelkom-pwt.ac.id/ikuti-ui-comfest-14-tim-braincore-berhasil-raih-predikat-honorable-mention" },
+      { title: "Compfest 14 AIC", category: "Competition", image: photo("compfest.webp", 957, 681, "Fasilkom UI Compfest AI Innovation Challenge"), source: "https://web.archive.org/web/20240618101834/https://ittelkom-pwt.ac.id/ikuti-ui-comfest-14-tim-braincore-berhasil-raih-predikat-honorable-mention" },
       { title: "AI Creation - Braincore", category: "Competition", image: photo("ai_creation_1.webp", 2048, 1536, "AI Creation Batch 1 - Braincore.id"), source: "https://www.instagram.com/p/CYboEJthwSC" },
-      { title: "Stuntrack - ITTS", category: "Competition Mentorship", image: photo("stuntrack.webp", 1600, 1198, "Stuntrack IT Telkom Surabaya"), source: "https://ittelkom-sby.ac.id/enam-mahasiswa-ittelkom-surabaya-raih-pendanaan-proyek-dan-kolaborasi-strategis-dengan-plan-indonesia" },
+      { title: "Stuntrack - ITTS", category: "Competition Mentorship", image: photo("stuntrack.webp", 1600, 1198, "Stuntrack IT Telkom Surabaya"), source: "https://web.archive.org/web/20231130100245/https://ittelkom-sby.ac.id/enam-mahasiswa-ittelkom-surabaya-raih-pendanaan-proyek-dan-kolaborasi-strategis-dengan-plan-indonesia" },
       { title: "SCOPPI - BAPPEDA Sukabumi", category: "AI Software", image: photo("scoppi-bappenas.webp", 1600, 1200, "SCOPPI at BAPPENAS"), source: "https://jurnalsukabumi.com/2023/07/05/sosialisasi-program-scoppi-bappeda-kota-sukabumi-tampung-usulan-masyarakat/" },
       { title: "Dinkes DKI Jakarta", category: "AI Software", image: photo("dinkes.webp", 1600, 1200, "Dinkes DKI Jakarta") },
       { title: "BAPPEDA Sukabumi", category: "AI Software", image: photo("bappeda.webp", 900, 1063, "BAPEDDA Sukabumi - SCOPPI"), source: "https://jurnalsukabumi.com/2023/07/05/sosialisasi-program-scoppi-bappeda-kota-sukabumi-tampung-usulan-masyarakat/" },
@@ -213,11 +227,11 @@ export const home: HomeText = {
   contact: {
     title: "Contact",
     text: "Have something to tell us or a question to ask? Fill in the form below.",
-    location: "Location:",
-    email: "Email:",
-    call: "Call:",
+    location: "Address",
+    email: "Email",
+    call: "WhatsApp",
     whatsapp: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my AI project.",
     mapTitle: "Map of the Braincore office",
-    form: { name: "Name", email: "Email", subject: "Subject", message: "Message", submit: "Send" },
+    form: { name: "Name", email: "Email", subject: "Subject", message: "Message", submit: "Send", trap: "Leave this field empty", privacy: "We only use this data to reply to your message.", privacyLink: "Privacy policy" },
   },
 };

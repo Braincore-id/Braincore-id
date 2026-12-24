@@ -42,7 +42,7 @@ export const consultation: ServiceText = {
     title: "Konsultasi",
     text: "Konsultasikan proyek AI Anda bersama Braincore",
     statement: "Kami menyediakan solusi <i>end-to-end</i> yang efektif diterapkan di bidang pendidikan, media, dan lainnya",
-    body: "Braincore.id membawa solusi AI untuk proyek Anda. Dikelola oleh tim ahli yang berpengalaman, kami menyediakan layanan konsultasi yang akan membantu meningkatkan efisiensi dan kompetitifitas proyek dan Anda. Konsultasikan sekarang dan rasakan manfaat dari kecerdasan buatan untuk bisnis Anda",
+    body: "Braincore.id membawa solusi AI untuk proyek Anda. Dikelola oleh tim ahli yang berpengalaman, kami menyediakan layanan konsultasi yang membantu proyek Anda berjalan lebih efisien dan kompetitif. Ceritakan kebutuhan Anda, lalu kita bahas cara menerapkannya di bisnis Anda.",
   },
   steps: [
     { title: "Hubungi Tim Kami", text: "Ceritakan proyek Anda dan atur jadwal konsultasi bersama kami" },
@@ -53,15 +53,16 @@ export const consultation: ServiceText = {
     { title: "Revisi", text: "Serah terima pengerjaan beserta revisi dan pemeliharaan solusi kecerdasan buatan" },
   ],
   pricing: {
-    text: "Kami menawarkan layanan konsultasi AI dengan harga yang terjangkau dan dijamin termurah di pasaran",
+    text: "Harga terjangkau dengan isi paket yang jelas. Mulai gratis lewat chat, lanjut ke sesi video atau proyek khusus kalau perlu.",
     plans: [
       {
         name: "Via Chat",
+        audience: "Untuk siapa saja yang baru mulai",
         price: { amount: "0", unit: "gratis selamanya" },
         features: [
           "Ceritakan kebutuhan proyek Anda",
           "Bersama AI Consultant berpengalaman",
-          "Tanya jawab selama 24 jam",
+          "Pertanyaan dibalas maksimal 24 jam",
           { text: "Hands-on codingan", excluded: true },
           { text: "Video conference", excluded: true },
         ],
@@ -69,20 +70,22 @@ export const consultation: ServiceText = {
       },
       {
         name: "Via Video Conference",
+        audience: "Khusus pelajar dan individu",
         price: { amount: "150.000", unit: "per sesi" },
         features: [
-          "Bertatap muka secara virtual",
-          "Hands-on codingan",
-          "Saran terkait proyek AI",
-          "Best practice mengerjakan proyek AI",
-          "Diajarkan cara ngodingnya",
+          "1 sesi tatap muka virtual, maksimal 2 jam",
+          "Hands-on codingan, sekaligus diajarkan caranya",
+          "Saran dan best practice untuk proyek AI Anda",
+          "Kode dari sesi",
+          "Catatan ringkas",
+          "Rekaman video",
           "Revisi minor 1x",
         ],
         cta: { label: "Pilih Paket Ini", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal proyek AI saya via Video Conference.", newTab: true },
-        featured: true,
       },
       {
         name: "Custom Project",
+        audience: "Untuk perusahaan dan institusi",
         price: { label: "Harga Spesial", unit: "hubungi tim kami" },
         features: [
           "Rancang bangun sistem AI",
@@ -92,9 +95,10 @@ export const consultation: ServiceText = {
           "Pengerjaan deployment ke Cloud",
           "Revisi minor 3x",
         ],
-        cta: { label: "Hubungi Tim Kami", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal custom project milik saya." },
+        cta: { label: "Hubungi Tim Kami", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin konsultasi perihal custom project milik saya.", newTab: true },
+        featured: true,
       },
     ],
-    guarantee: { title: "Jaminan Harga Termurah", text: "Layanan konsultasi AI kami tidak hanya memberikan solusi terbaik untuk bisnis Anda, tapi juga dengan harga yang terjangkau. Kami dijamin memberikan harga termurah di pasaran, jadi jangan ragu untuk bertanya kepada kami tentang harga layanan konsultasi AI kami" },
+    note: { title: "Proyek perusahaan atau institusi?", text: "Sesi video ditujukan untuk pelajar dan individu. Untuk proyek perusahaan atau institusi, ceritakan kebutuhannya lewat Custom Project. Cakupan, jumlah revisi, dan harganya kami sepakati dulu sebelum pengerjaan dimulai." },
   },
 };

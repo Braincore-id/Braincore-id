@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { blogIndex, englishLastmod, pages, type SitemapEntry } from "../data/sitemap";
+import { blogIndex, englishLastmod, pages, revamp, type SitemapEntry } from "../data/sitemap";
 import { portfolio } from "../data/portfolio";
 import { pairOf } from "../i18n/routes";
 import { getArticles } from "../lib/blog";
@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
   );
   const entries: SitemapEntry[] = [
     ...pages,
-    ...portfolio.map((project) => ({ path: `/portfolio/${project.slug}`, lastmod: "2022-12-31T12:00:00+00:00", changefreq: "daily", priority: "0.8" })),
+    ...portfolio.map((project) => ({ path: `/portfolio/${project.slug}`, ...revamp, priority: "0.8" })),
     blogIndex,
     ...articles,
   ];

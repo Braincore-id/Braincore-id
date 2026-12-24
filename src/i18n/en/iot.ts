@@ -51,15 +51,15 @@ export const iot: ServiceText = {
     { title: "Consultation and Revisions", text: "Consultation sessions, revisions, and explanations of your IoT project when you need them" },
   ],
   pricing: {
-    text: "We offer IoT development services at an affordable price, guaranteed to be the lowest on the market",
+    text: "Affordable prices, with what you get spelled out, from assembling the device to maintaining it.",
     plans: [
       {
         name: "IoT Device Assembly",
         price: { amount: "1,000,000", unit: "per project" },
         features: [
-          "Tell us what your project needs",
-          "With an experienced IoT consultant",
-          "Q&A for 24 hours",
+          "A prototype assembled around what your project needs",
+          "Built with an experienced IoT consultant",
+          "Questions answered within 24 hours",
           "Arduino/ESP code",
           "Schematic files",
         ],
@@ -69,12 +69,11 @@ export const iot: ServiceText = {
         name: "IoT Device Maintenance",
         price: { amount: "2,500,000", unit: "per project" },
         features: [
-          "Unlimited consultation",
           "Electrical design",
-          "Advice on project risk mitigation",
-          "Best practices for installing IoT devices",
-          "Step-by-step guidance",
           "Integration with existing apps, servers, and a custom domain",
+          "Unlimited consultation",
+          "Advice on risk mitigation and installation best practices",
+          "Step-by-step guidance",
         ],
         cta: { label: "Choose This Plan", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my IoT project via video conference.", newTab: true },
         featured: true,
@@ -93,6 +92,6 @@ export const iot: ServiceText = {
         cta: { label: "Contact Our Team", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my custom IoT project.", newTab: true },
       },
     ],
-    guarantee: { title: "Lowest Price Guarantee", text: "Our IoT development services give your projects and needs the best solution at an affordable price. We are committed to offering the best deal on the market, so you can ask about the price of our IoT development services with full confidence." },
+    note: { title: "Need something outside these plans?", text: "Tell us about the device, the location, and the goal through Custom Project. We agree on the scope and the price before work starts." },
   },
 };

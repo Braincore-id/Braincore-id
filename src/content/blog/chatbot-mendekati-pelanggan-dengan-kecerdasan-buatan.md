@@ -25,7 +25,10 @@ card:
     alt: "Chatbot: Mendekati Pelanggan dengan Kecerdasan Buatan"
   lazy: true
   excerpt: "Seiring dengan perkembangan teknologi, penggunaan chatbot sebagai alat ..."
-sitemap: false
+sitemap:
+  lastmod: "2023-11-07T00:00:00+00:00"
+  changefreq: "monthly"
+  priority: "0.8"
 ---
 
 Seiring dengan perkembangan teknologi, penggunaan chatbot sebagai alat komunikasi dengan pelanggan semakin populer dalam dunia bisnis. Chatbot merupakan sebuah program komputer yang dirancang untuk meniru percakapan dengan manusia melalui suatu aplikasi, situs web, atau platform media sosial. Dengan adanya kecerdasan buatan yang dimiliki oleh chatbot, saat ini banyak perusahaan yang memanfaatkannya untuk mendekati pelanggan dengan lebih efektif dan efisien.

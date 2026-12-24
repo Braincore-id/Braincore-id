@@ -4,6 +4,7 @@ import type { Lang } from "../../i18n/routes";
 
 export interface Plan {
   name: string;
+  audience?: string;
   price: { amount?: string; label?: string; unit: string };
   features: (string | { text: string; excluded: true })[];
   cta: { label: string; href: string; newTab?: boolean };
@@ -14,13 +15,13 @@ interface Props {
   title?: string;
   text: string;
   plans: Plan[];
-  guarantee: { title: string; text: string };
+  note: { title: string; text: string };
   lang?: Lang;
 }
 
 const { lang = "id" } = Astro.props;
 const t = site[lang].ui.service;
-const { title = t.pricingTitle, text, plans, guarantee } = Astro.props;
+const { title = t.pricingTitle, text, plans, note } = Astro.props;
 ---
 
 <section id="pricing" aria-labelledby="pricing-title" class="py-section">
@@ -33,6 +34,7 @@ const { title = t.pricingTitle, text, plans, guarantee } = Astro.props;
       {plans.map((plan, i) => (
         <article class:list={["flex flex-col py-8 md:px-8 md:py-10", i > 0 && "border-t border-rule md:border-t-0 md:border-l", i === 0 && "md:pl-0", i === plans.length - 1 && "md:pr-0"]}>
           <h3 class="text-xl">{plan.name}</h3>
+          {plan.audience && <p class="mt-1 text-[0.95rem] text-brand">{plan.audience}</p>}
           <p class="mt-4 flex min-h-10 flex-wrap items-baseline gap-x-2">
             {plan.price.amount ? (
               <span class="font-serif text-4xl leading-none"><span class="mr-0.5 align-top text-base">{t.currency}</span>{lang === "en" && " "}{plan.price.amount}</span>
@@ -55,8 +57,8 @@ const { title = t.pricingTitle, text, plans, guarantee } = Astro.props;
       ))}
     </div>
     <div class="mt-12 grid-12 gap-y-3 md:mt-16">
-      <h3 class="col-span-4 text-xl md:col-span-4">{guarantee.title}</h3>
-      <p class="col-span-4 max-w-[58ch] leading-relaxed md:col-span-7 md:col-start-6">{guarantee.text}</p>
+      <h3 class="col-span-4 text-xl md:col-span-4">{note.title}</h3>
+      <p class="col-span-4 max-w-[58ch] leading-relaxed md:col-span-7 md:col-start-6">{note.text}</p>
     </div>
   </div>
 </section>

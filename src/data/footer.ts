@@ -11,7 +11,6 @@ export type SocialNetwork = "instagram" | "linkedin" | "twitter";
 
 export interface FooterProps {
   lang?: Lang;
-  newsletter: { title: string; text: string };
   shortcuts: { title: string; items: FooterLink[] };
   services: { title: string; items: FooterLink[] };
   social: { title: string; text: string; networks: SocialNetwork[] };
@@ -48,7 +47,7 @@ export function footers(text: FooterText, lang: Lang): Record<FooterVariant, Foo
     title: text.shortcuts,
     items: [link("/", text.links.home), link("/#about", text.links.about), link("/publication", text.links.publication), link("/blog", text.links.blog)],
   };
-  const base: FooterProps = { lang, newsletter: text.updates, shortcuts, services: ourServices(), social: social(), algoNetwork: "site_footer" };
+  const base: FooterProps = { lang, shortcuts, services: ourServices(), social: social(), algoNetwork: "site_footer" };
   return {
     default: base,
     home: { ...base, algoNetwork: "home_footer" },
@@ -57,7 +56,6 @@ export function footers(text: FooterText, lang: Lang): Record<FooterVariant, Foo
     article: { ...base, services: ourServices(false), social: social(text.articleSocialText) },
     publication: {
       ...base,
-      newsletter: text.research,
       shortcuts: research,
       services: { title: text.researchAreasTitle, items: text.researchAreas.map((label) => ({ href: "#research-areas", label })) },
     },
@@ -69,7 +67,6 @@ const id = footers(idFooter, "id");
 // The affiliate program is for partners in Indonesia, so its footer exists only in Indonesian.
 export const affiliateFooter: FooterProps = {
   ...id.default,
-  newsletter: { title: "Dapatkan Update dari Braincore", text: "Langganan untuk menerima insight AI, update layanan, dan kabar terbaru dari Braincore." },
   shortcuts: id.publication.shortcuts,
   services: {
     title: "Layanan",

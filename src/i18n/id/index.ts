@@ -6,5 +6,7 @@ export { home } from "./home";
 export { iot } from "./iot";
 export { machineLearning } from "./machineLearning";
 export { portfolio } from "./portfolio";
+export { privacy } from "./privacy";
 export { publication } from "./publication";
+export { thanks } from "./thanks";
 export { ui } from "./ui";

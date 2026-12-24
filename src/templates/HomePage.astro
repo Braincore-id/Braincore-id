@@ -53,6 +53,7 @@ const [lead, ...moreWorks] = works.map((work) => ({ ...work, title: rename(work.
 // Descending sizes after the lead piece: two halves, three thirds, four quarters.
 const workSpan = (i: number) => (i < 2 ? "md:col-span-5" : i < 4 ? "md:col-span-6" : i < 7 ? "md:col-span-4" : "md:col-span-3");
 const [mainShot, secondShot, ...otherShots] = h.achievements.items;
+const serviceCount = h.services.groups.reduce((sum, group) => sum + group.items.length, 0);
 const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publication.list.months[month] ?? month);
 ---
 
@@ -66,19 +67,29 @@ const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publ
       <p class="mt-5 max-w-[34rem] font-serif text-lg leading-relaxed text-haze md:text-xl">
         {h.hero.lead}
       </p>
-      <div class="mt-8">
-        <a href="#about" class="btn">{h.hero.cta}</a>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <a href={h.hero.cta.href} target="_blank" rel="noopener" class="btn">{h.hero.cta.label}</a>
+        <a href={h.hero.secondary.href} class="link inline-flex min-h-11 items-center">{h.hero.secondary.label}</a>
       </div>
     </div>
   </section>
 
   <section id="clients" aria-labelledby="clients-title" class="py-section-sm">
-    <div class="wrap grid-12 gap-y-8">
-      <div class="col-span-4 md:col-span-3">
-        <h2 id="clients-title" class="text-xl">{h.clients.title}</h2>
-        <p class="mt-1 text-brand">{h.clients.text}</p>
-      </div>
-      <ul class="col-span-4 flex flex-wrap items-center gap-x-10 gap-y-7 md:col-span-9 md:gap-x-12">
+    <div class="wrap grid-12 items-start gap-y-9">
+      <h2 id="clients-title" class="sr-only">{h.proof.title}</h2>
+      <dl class="col-span-4 grid grid-cols-2 gap-x-6 md:col-span-5 md:gap-x-8">
+        <div class="flex flex-col">
+          <dt class="order-2 mt-2 font-medium"><a href={l("/publication")} class="link">{h.proof.papers.label}</a></dt>
+          <dd class="order-1 font-serif text-5xl leading-none md:text-6xl">{publications.length}</dd>
+          <dd class="order-3 mt-1 text-[0.95rem] leading-snug text-brand">{h.proof.papers.note}</dd>
+        </div>
+        <div class="flex flex-col">
+          <dt class="order-2 mt-2 font-medium">{h.proof.clients.label}</dt>
+          <dd class="order-1 font-serif text-5xl leading-none md:text-6xl">{clients.length}</dd>
+          <dd class="order-3 mt-1 text-[0.95rem] leading-snug text-brand">{h.proof.clients.note}</dd>
+        </div>
+      </dl>
+      <ul class="col-span-4 flex flex-wrap items-center gap-x-9 gap-y-6 md:col-span-7 md:gap-x-10">
         {clients.map((logo) => (
           <li><img src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} loading="lazy" decoding="async" class="logo-h w-auto object-contain" style={`--h:${logo.h}px`} /></li>
         ))}
@@ -105,38 +116,56 @@ const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publ
     </div>
   </section>
 
-  <section id="services" class="bg-mist py-section">
+  <section id="services" aria-labelledby="services-title" class="bg-mist py-section">
     <div class="wrap">
       <div class="grid-12 gap-y-8">
-        <div class="col-span-4 md:col-span-5">
-          <h2 class="text-title">{h.services.title}</h2>
-          <p class="mt-4 max-w-md">{h.services.text}</p>
+        <div class="col-span-4 md:col-span-4">
+          <h2 id="services-title" class="text-title">{h.services.title}</h2>
+          <p class="mt-4 max-w-sm">{h.services.text}</p>
         </div>
-        <div class="col-span-4 md:col-span-6 md:col-start-7">
-          <a href={l("/fde")} class="group block border-t-2 border-navy pt-5">
-            <span class="block text-title underline decoration-accent decoration-2 underline-offset-8 group-hover:text-brand">Forward Deployed Engineering</span>
-            <span class="mt-3 block font-serif text-lg text-brand">{h.services.fde}</span>
-          </a>
+        <ol class="rule-list col-span-4 border-y border-rule md:col-span-8">
+          {h.services.offers.map((offer) => (
+            <li>
+              <a href={l(offer.href)} class="group grid gap-x-8 gap-y-2 py-6 md:grid-cols-[minmax(0,17rem)_1fr] md:py-8">
+                <h3 class="text-2xl leading-tight underline decoration-accent decoration-2 underline-offset-8 group-hover:text-brand">{offer.title}</h3>
+                <p class="mt-1 font-serif text-lg leading-relaxed text-brand md:mt-0">{offer.text}</p>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="col-span-4 grid gap-x-8 gap-y-7 md:col-span-8 md:col-start-5 md:grid-cols-2">
+          {h.services.doors.map((door) => (
+            <div>
+              <h3 class="font-medium">{door.title}</h3>
+              <p class="mt-1 text-[0.975rem] leading-snug text-brand">{door.text}</p>
+              <a class="link inline-flex min-h-11 items-center" href={l(door.href)}>{door.label}</a>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div class="mt-12 space-y-8 md:mt-24 md:space-y-16">
-        {h.services.groups.map((group) => (
-          <div class="grid-12 gap-y-4">
-            <div class="col-span-4 flex items-center justify-between gap-4 md:col-span-3 md:block">
-              <h3 class="font-medium">{group.label}</h3>
-              {group.page && <a class="link inline-flex min-h-11 items-center text-2xs md:mt-1" href={l(group.page.href)}>{group.page.label}</a>}
-            </div>
-            <ul class="rule-list col-span-4 border-y border-rule md:col-span-9">
-              {group.items.map((item) => (
-                <li class="py-2.5 leading-snug sm:grid sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-x-8 sm:py-3.5 sm:leading-relaxed">
-                  <h4 class="inline text-base font-medium sm:block">{item.name}</h4>
-                  <p class="inline text-[0.975rem] text-brand before:content-['_'] sm:block sm:text-base sm:before:content-none">{item.text}</p>
-                </li>
-              ))}
-            </ul>
+      <div class="faq mt-10 border-y border-rule md:mt-14">
+        <details>
+          <summary>{h.services.all(serviceCount)}</summary>
+          <div class="space-y-8 pt-4 pb-10 md:space-y-14 md:pt-8 md:pb-14">
+            {h.services.groups.map((group) => (
+              <div class="grid-12 gap-y-4">
+                <div class="col-span-4 flex items-center justify-between gap-4 md:col-span-3 md:block">
+                  <h3 class="font-medium">{group.label}</h3>
+                  {group.page && <a class="link inline-flex min-h-11 items-center text-2xs md:mt-1" href={l(group.page.href)}>{group.page.label}</a>}
+                </div>
+                <ul class="rule-list col-span-4 border-y border-rule md:col-span-9">
+                  {group.items.map((item) => (
+                    <li class="py-2.5 leading-snug sm:grid sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-x-8 sm:py-3.5 sm:leading-relaxed">
+                      <h4 class="inline text-base font-medium sm:block">{item.name}</h4>
+                      <p class="inline text-[0.975rem] text-brand before:content-['_'] sm:block sm:text-base sm:before:content-none">{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
+        </details>
       </div>
     </div>
   </section>
@@ -344,7 +373,8 @@ const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publ
           class="mt-8 h-[200px] w-full rounded-sm border border-rule bg-white md:h-[260px]"
           allowfullscreen></iframe>
       </div>
-      <form action="" method="post" class="php-email-form col-span-4 grid grid-cols-2 gap-x-4 gap-y-5 self-start md:col-span-6 md:col-start-7 md:gap-x-5" netlify>
+      <form name="form 1" action={l("/terima-kasih")} method="post" class="php-email-form col-span-4 grid grid-cols-2 gap-x-4 gap-y-5 self-start md:col-span-6 md:col-start-7 md:gap-x-5" netlify netlify-honeypot="bot-field" data-contact-form>
+        <p class="hidden"><label>{h.contact.form.trap} <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
         <div>
           <label for="name" class="text-2xs text-brand">{h.contact.form.name}</label>
           <input type="text" name="name" class="field mt-1.5" id="name" autocomplete="name" required />
@@ -362,7 +392,8 @@ const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publ
           <textarea class="field mt-1.5" name="message" id="message" rows="4" required></textarea>
         </div>
         <div class="col-span-2">
-          <input type="submit" value={h.contact.form.submit} class="btn" />
+          <p class="text-2xs text-brand">{h.contact.form.privacy} <a href={l("/kebijakan-privasi")} class="link">{h.contact.form.privacyLink}</a></p>
+          <input type="submit" value={h.contact.form.submit} class="btn mt-4" />
         </div>
       </form>
     </div>

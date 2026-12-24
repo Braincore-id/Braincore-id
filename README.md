@@ -120,28 +120,13 @@ ogImageAlt: "Alt gambar OG dalam bahasa Inggris"
 ---
 ```
 
-`scripts/check_i18n.py` membandingkan `dist/` dengan build `ffc6073` (commit terakhir sebelum versi Inggris): sitemap dan file lama tidak berubah, halaman Indonesia sama kecuali hreflang dan pengalih bahasa, hreflang timbal balik, tidak ada teks Indonesia di halaman Inggris, angka yang sama di setiap pasangan, tautan internal Inggris, form, tag analitik, ukuran CSS dan JS, serta title, description, dan JSON-LD halaman Inggris.
+`scripts/check_i18n.py` memeriksa `dist/`: hreflang timbal balik, tidak ada teks Indonesia di halaman Inggris, angka yang sama di setiap pasangan, tautan internal Inggris, form, tag analitik, ukuran CSS dan JS, serta title, description, dan JSON-LD halaman Inggris.
 
 ```sh
-git worktree add ../braincore-ffc6073 ffc6073
-(cd ../braincore-ffc6073 && npm ci && npm run build)
 npm run build
-python3 scripts/check_i18n.py ../braincore-ffc6073/dist
-python3 scripts/check_i18n.py ../braincore-ffc6073/dist --prove   # rusak satu hreflang, satu harga, satu kalimat dan pastikan tertangkap
+npm run check:i18n
+python3 scripts/check_i18n.py --prove          # rusak satu hreflang, satu harga, satu kalimat dan pastikan tertangkap
+python3 scripts/check_i18n.py --base <dist-lama> # untuk perubahan yang tidak boleh menyentuh halaman Indonesia
 ```
 
 Pengecualian yang disengaja (contoh data berbahasa Indonesia di artikel, `llms.txt`) tercatat di `scripts/i18n-exceptions.json`.
-
-## Memeriksa revamp
-
-`scripts/check_revamp.py` membandingkan `dist/` dengan hasil build cabang dasar: daftar halaman dan sitemap, redirect dan header `netlify.toml`, title, meta, canonical, Open Graph, Twitter, JSON-LD, H1 dan semua teks yang terlihat, harga, nomor telepon, email, tautan WhatsApp, form, tag analitik, hash setiap gambar, PDF, dan file verifikasi, atribut gambar, serta ukuran CSS, JS, dan line art per halaman.
-
-```sh
-git worktree add ../braincore-base <ref-dasar>
-(cd ../braincore-base && npm ci && npm run build)
-npm run build
-python3 scripts/check_revamp.py ../braincore-base/dist <ref-dasar>
-python3 scripts/check_revamp.py ../braincore-base/dist <ref-dasar> --prove   # rusak satu kalimat, satu harga, satu URL dan pastikan tertangkap
-```
-
-Perbedaan yang disengaja (perbaikan typo, banner OG FDE, teks yang dihapus, halaman dan artikel baru, `llms.txt`) tercatat beserta alasannya di `scripts/revamp-exceptions.json`. Untuk situs lama, `<ref-dasar>` adalah `origin/main` dan folder dasarnya cukup `git archive origin/main | tar -x -C ../braincore-base` karena situs lama tidak perlu di-build.

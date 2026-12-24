@@ -51,15 +51,15 @@ export const machineLearning: ServiceText = {
     { title: "Consultation and Revisions", text: "Consultation sessions, revisions, and explanations of your machine learning project when you need them" },
   ],
   pricing: {
-    text: "We offer machine learning services at an affordable price, guaranteed to be the lowest on the market",
+    text: "Affordable prices, with what you get spelled out, from building the model to deploying it.",
     plans: [
       {
         name: "Machine Learning Model Development",
         price: { amount: "1,000,000", unit: "per project" },
         features: [
-          "Tell us what your project needs",
-          "With an experienced AI consultant",
-          "Q&A for 24 hours",
+          "A model built around what your project needs",
+          "Built with an experienced AI consultant",
+          "Questions answered within 24 hours",
           "Code in Jupyter Notebook / Google Colab",
           "Model file",
         ],
@@ -69,12 +69,11 @@ export const machineLearning: ServiceText = {
         name: "Deployment",
         price: { amount: "1,500,000", unit: "per app" },
         features: [
+          "A web app built with the Flask framework",
+          "Installed on a server with a custom domain",
           "Unlimited consultation",
-          "Built with the Flask framework",
-          "Advice on your machine learning project",
-          "Best practices for deploying machine learning apps",
+          "Advice and best practices for deployment",
           "Step-by-step guidance",
-          "Integration with a server and custom domain",
         ],
         cta: { label: "Choose This Plan", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my AI project via video conference.", newTab: true },
         featured: true,
@@ -93,6 +92,6 @@ export const machineLearning: ServiceText = {
         cta: { label: "Contact Our Team", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like a consultation about my custom AI project.", newTab: true },
       },
     ],
-    guarantee: { title: "Lowest Price Guarantee", text: "Our machine learning services give your work and projects the best solution at an affordable price. We guarantee the lowest price on the market, so feel free to ask us about the price of our machine learning services." },
+    note: { title: "Need something outside these plans?", text: "Tell us about your data, goal, and deadline through Custom Project. We agree on the scope, the number of revisions, and the price before work starts." },
   },
 };

@@ -18,13 +18,14 @@ const moreActive = moreNav.some((link) => link.href === current);
 ---
 
 <header class="on-dark sticky top-0 z-40 bg-navy text-white" data-header>
-  <div class="wrap flex h-header items-center gap-4">
+  <div class="wrap flex h-header items-center gap-2 lg:gap-4">
     <a href={localize("/", lang)} class="mr-auto -ml-1 flex min-h-11 items-center px-1">
-      <img src="/static/images/brand/braincore-horizontal-white.svg" width="146" height="30" alt="Braincore" class="h-[26px] w-auto sm:h-[30px]" />
+      <img src="/static/images/brand/braincore-horizontal-white.svg" width="146" height="30" alt="Braincore" class="h-[22px] w-auto min-[22.5rem]:h-[26px] sm:h-[30px]" />
     </a>
+    <a class="btn bar-cta lg:hidden" href={consultationLink.href} aria-current={here(consultationLink.href)}>{consultationLink.label}</a>
     <button
       type="button"
-      class="menu-button flex min-h-11 items-center gap-2.5 rounded-sm px-3 font-medium lg:hidden"
+      class="menu-button flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-sm px-2 font-medium sm:px-3 lg:hidden"
       aria-expanded="false"
       aria-controls="site-menu"
       data-menu-button
@@ -33,7 +34,7 @@ const moreActive = moreNav.some((link) => link.href === current);
         <path class="menu-open-icon" d="M3 6h14M3 10h14M3 14h14" />
         <path class="menu-close-icon" d="M5 5l10 10M15 5L5 15" />
       </svg>
-      {t.nav.menu}
+      <span class="sr-only sm:not-sr-only">{t.nav.menu}</span>
     </button>
     <nav id="site-menu" aria-label={t.nav.label} class="site-menu" data-menu>
       <ul class="flex flex-col lg:flex-row lg:items-center lg:gap-1">
@@ -69,6 +70,10 @@ const moreActive = moreNav.some((link) => link.href === current);
 </header>
 
 <style is:global>
+  .bar-cta {
+    padding-inline: 0.875rem;
+    font-size: 0.9375rem;
+  }
   .menu-button .menu-close-icon,
   .menu-button[aria-expanded="true"] .menu-open-icon {
     display: none;
@@ -176,7 +181,7 @@ const moreActive = moreNav.some((link) => link.href === current);
       font-size: 1.0625rem;
     }
     .site-menu .menu-cta {
-      align-self: flex-start;
+      display: none;
     }
     .site-menu .lang-link {
       justify-content: flex-start;
