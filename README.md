@@ -40,9 +40,11 @@ python3 specification/algo-network-referrals/referrals.spec.py http://localhost:
 | `src/components/service/` | Bagian yang dipakai halaman jasa: hero, intro, alur kerja bernomor, harga, FAQ |
 | `src/lib/art.ts`, `src/lib/compositions.ts` | Line art braincore yang dihitung saat build menjadi SVG statis, dan komposisinya per halaman (lebar dan ponsel) |
 | `src/scripts/site.ts` | Satu-satunya JavaScript situs: menu ponsel, menu "Lainnya", penampil foto pencapaian |
-| `src/data/` | Isi beranda, navigasi, footer per halaman, publikasi, portofolio, data organisasi, entri sitemap |
-| `src/pages/` | Halaman. `blog/[slug].astro` dan `portfolio/[slug].astro` membuat halaman dari data |
-| `src/content/blog/` | Artikel blog, satu file Markdown per artikel |
+| `src/data/` | Data yang sama di dua bahasa: footer per halaman, publikasi, gambar dan tautan portofolio, data organisasi, entri sitemap |
+| `src/i18n/` | Dua bahasa. `routes.ts` adalah tabel pasangan halaman Indonesia dan Inggris yang dipakai hreflang, pengalih bahasa, sitemap, dan tautan internal. `types.ts` mendefinisikan semua teks; `id/` dan `en/` mengisinya |
+| `src/templates/` | Satu template per jenis halaman, dipakai kedua bahasa |
+| `src/pages/` | Halaman tipis yang memanggil template. Versi Inggris di `en.astro` dan `en/` |
+| `src/content/blog/`, `src/content/blog-en/` | Artikel blog, satu file Markdown per artikel, dan terjemahan Inggrisnya |
 | `public/` | File statis yang disalin apa adanya: `static/` (gambar, PDF), `public/` lama, `robots.txt`, `llms.txt`, file verifikasi |
 
 URL halaman tetap memakai berkas `.html` (`build.format: "preserve"`), jadi `dist/` punya bentuk yang sama dengan situs HTML statis sebelumnya. Folder `public/public/` adalah folder `public/` lama dan tetap tersaji di `/public/...`.
@@ -98,6 +100,38 @@ Isi dengan Markdown biasa: **tebal**, *miring*, [tautan](/consultation), daftar 
 
 Setelah menambah artikel, jalankan `npm run build` dan `npm run check`.
 
+## Versi Inggris
+
+Setiap halaman Indonesia kecuali `/affiliate` punya pasangan di `/en`. Alamatnya diatur di `src/i18n/routes.ts`; slug portofolio sama di dua bahasa, slug artikel Inggris adalah nama file di `src/content/blog-en/`.
+
+- Teks halaman ada di `src/i18n/id/` dan `src/i18n/en/` dengan tipe yang sama dari `src/i18n/types.ts`, jadi teks Inggris yang hilang membuat `npm run check` gagal.
+- Artikel Inggris ditulis di `src/content/blog-en/<slug-inggris>.md` dengan `source: <slug-indonesia>`. Tanggal, penulis, gaya, dan gambar diambil dari artikel Indonesia; field `image` opsional mengganti sampulnya. Build gagal kalau sebuah artikel Indonesia tidak punya pasangan atau punya dua.
+
+```markdown
+---
+source: "apa-itu-ai"
+title: "What Is AI?"
+seoTitle: "What Is AI? Artificial Intelligence Explained Simply"
+description: "120 sampai 160 karakter."
+keywords: "what is AI, artificial intelligence"
+excerpt: "Ringkasan untuk kartu di /en/blog."
+coverAlt: "Alt sampul dalam bahasa Inggris"
+ogImageAlt: "Alt gambar OG dalam bahasa Inggris"
+---
+```
+
+`scripts/check_i18n.py` membandingkan `dist/` dengan build `ffc6073` (commit terakhir sebelum versi Inggris): sitemap dan file lama tidak berubah, halaman Indonesia sama kecuali hreflang dan pengalih bahasa, hreflang timbal balik, tidak ada teks Indonesia di halaman Inggris, angka yang sama di setiap pasangan, tautan internal Inggris, form, tag analitik, ukuran CSS dan JS, serta title, description, dan JSON-LD halaman Inggris.
+
+```sh
+git worktree add ../braincore-ffc6073 ffc6073
+(cd ../braincore-ffc6073 && npm ci && npm run build)
+npm run build
+python3 scripts/check_i18n.py ../braincore-ffc6073/dist
+python3 scripts/check_i18n.py ../braincore-ffc6073/dist --prove   # rusak satu hreflang, satu harga, satu kalimat dan pastikan tertangkap
+```
+
+Pengecualian yang disengaja (contoh data berbahasa Indonesia di artikel, `llms.txt`) tercatat di `scripts/i18n-exceptions.json`.
+
 ## Memeriksa revamp
 
 `scripts/check_revamp.py` membandingkan `dist/` dengan hasil build cabang dasar: daftar halaman dan sitemap, redirect dan header `netlify.toml`, title, meta, canonical, Open Graph, Twitter, JSON-LD, H1 dan semua teks yang terlihat, harga, nomor telepon, email, tautan WhatsApp, form, tag analitik, hash setiap gambar, PDF, dan file verifikasi, atribut gambar, serta ukuran CSS, JS, dan line art per halaman.
@@ -110,4 +144,4 @@ python3 scripts/check_revamp.py ../braincore-base/dist <ref-dasar>
 python3 scripts/check_revamp.py ../braincore-base/dist <ref-dasar> --prove   # rusak satu kalimat, satu harga, satu URL dan pastikan tertangkap
 ```
 
-Perbedaan yang disengaja (perbaikan typo, banner OG FDE, teks yang dihapus) tercatat beserta alasannya di `scripts/revamp-exceptions.json`.
+Perbedaan yang disengaja (perbaikan typo, banner OG FDE, teks yang dihapus, halaman dan artikel baru, `llms.txt`) tercatat beserta alasannya di `scripts/revamp-exceptions.json`. Untuk situs lama, `<ref-dasar>` adalah `origin/main` dan folder dasarnya cukup `git archive origin/main | tar -x -C ../braincore-base` karena situs lama tidak perlu di-build.

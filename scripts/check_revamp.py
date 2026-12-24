@@ -189,6 +189,10 @@ def corrected(text):
     return text
 
 
+def added_ok(url):
+    return any(url in rule.get("paths", []) or url.startswith(tuple(rule.get("prefixes", []))) for rule in EXCEPTIONS["added_pages"])
+
+
 def allowed(url, key):
     rule = EXCEPTIONS[key].get(url)
     if key == "seo":
@@ -226,10 +230,13 @@ def check(base_dist, base_ref, dist):
     site_forms = {form_key(f) for p in parsed for f in p.forms}
 
     # INV-01
-    if set(base_pages) != set(new_pages):
-        failures["INV-01"].append(f"pages missing {sorted(set(base_pages) - set(new_pages))} added {sorted(set(new_pages) - set(base_pages))}")
-    if sitemap(base_dist) != sitemap(dist):
-        failures["INV-01"].append(f"sitemap differs: missing {sorted(set(sitemap(base_dist)) - set(sitemap(dist)))}, added {sorted(set(sitemap(dist)) - set(sitemap(base_dist)))}")
+    added_pages = {u for u in set(new_pages) - set(base_pages) if not added_ok(u)}
+    if set(base_pages) - set(new_pages) or added_pages:
+        failures["INV-01"].append(f"pages missing {sorted(set(base_pages) - set(new_pages))} added {sorted(added_pages)}")
+    old_locs, new_locs = sitemap(base_dist), sitemap(dist)
+    added_locs = [loc for loc in new_locs if loc not in old_locs and not added_ok(loc.removeprefix("https://braincore.id") or "/")]
+    if set(old_locs) - set(new_locs) or added_locs:
+        failures["INV-01"].append(f"sitemap differs: missing {sorted(set(old_locs) - set(new_locs))}, added {sorted(added_locs)}")
     old_toml = tomllib.loads(subprocess.run(["git", "show", f"{base_ref}:netlify.toml"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     new_toml = tomllib.loads((ROOT / "netlify.toml").read_text())
     for key in ("redirects", "headers"):
@@ -318,7 +325,7 @@ def check(base_dist, base_ref, dist):
     for rel, path in base_files.items():
         if rel.endswith(".html") and rel not in EXCEPTIONS["verification_files"]:
             continue
-        if rel in ("sitemap.xml",) or rel.startswith(REMOVED_PREFIXES) or rel in REMOVED_FILES or rel in REPO_DOCS:
+        if rel in ("sitemap.xml",) or rel.startswith(REMOVED_PREFIXES) or rel in REMOVED_FILES or rel in REPO_DOCS or rel in EXCEPTIONS["changed_files"]:
             continue
         target = dist / rel
         checked += 1

@@ -6,7 +6,8 @@
     "ditermukan": "ditemukan",
     "Penngumpulan": "Pengumpulan",
     "Water Mater": "Water Meter",
-    "dipertanggung jawabkan": "dipertanggungjawabkan"
+    "dipertanggung jawabkan": "dipertanggungjawabkan",
+    "Read More": "Baca selengkapnya"
   },
   "seo": {
     "/fde": {
@@ -84,5 +85,32 @@
         "reason": "Jejak navigasi kini dipisah garis miring; kedua tautan tetap ada."
       }
     ]
-  }
+  },
+  "added_pages": [
+    {
+      "paths": [
+        "/blog/analisis-sentimen-python",
+        "/blog/cara-membaca-confusion-matrix",
+        "/blog/k-means-clustering-jumlah-cluster",
+        "/blog/monitoring-suhu-esp32",
+        "/blog/rag-ai-dokumen-perusahaan",
+        "/blog/regresi-linear-python"
+      ],
+      "reason": "Enam artikel panduan baru dari commit 06209be, belum ada di situs lama."
+    },
+    {
+      "paths": [
+        "/en"
+      ],
+      "prefixes": [
+        "/en/"
+      ],
+      "reason": "Versi Inggris situs (PR feat/revamp-en)."
+    }
+  ],
+  "changed_files": {
+    "llms.txt": "Daftar enam artikel baru (06209be) dan bagian English ditambahkan.",
+    "netlify.toml": "Situs lama mempublikasikan root repo; revamp mempublikasikan dist/, jadi file konfigurasi ini tidak ikut terbit. Redirect dan header tetap dicek di INV-01."
+  },
+  "corrections_note": "Read More -> Baca selengkapnya: tombol kartu artikel lama diterjemahkan, perubahan yang diizinkan di brief versi Inggris."
 }
