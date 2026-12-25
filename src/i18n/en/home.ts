@@ -192,7 +192,7 @@ export const home: HomeText = {
         role: "Data Scientist",
         interests: "Artificial Intelligence, Data Analytics, Machine Learning",
         photo: { src: "/static/images/team/dian.webp", width: 768, height: 773, alt: "Dian Alhusari" },
-        links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/dian-alhusari-2500b71b6" }],
+        links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/dianalhusari" }],
       },
     ],
   },
