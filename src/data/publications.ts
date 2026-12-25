@@ -2,6 +2,7 @@ export interface Publication {
   year: number;
   type: string;
   title: string;
+  titleLang?: "id";
   titleUrl: string;
   authors: string;
   venue: string;
@@ -17,6 +18,7 @@ const entries: Publication[] = [
       year: 2024,
       type: "Jurnal Nasional",
       title: "Implementasi DeepFace untuk Analisis Ekspresi Wajah pada Debat Calon Wakil Presiden Republik Indonesia",
+      titleLang: "id",
       titleUrl: "/static/publication/2024-deepface-analisis-ekspresi-wajah-debat.pdf",
       authors: "Eric Julianto, Safrizal Ardana Ardiyansa, Theophanie Scholastica Tanzil, Haidar Ahmad Fajri, Natasha Clarissa Maharani",
       venue: "Jurnal Sistem dan Teknologi Informasi (JSTI)",
@@ -210,6 +212,7 @@ const entries: Publication[] = [
       year: 2025,
       type: "Jurnal Nasional",
       title: "Segmentasi Citra Daun Tomat Berpenyakit dengan Metode K-Means Clustering pada Ruang Warna HSV",
+      titleLang: "id",
       titleUrl: "/static/publication/2025-kmeans-segmentasi-daun-tomat-hsv.pdf",
       authors: "Haidar Ahmad Fajri, Safrizal Ardana Ardiyansa, Eric Julianto",
       venue: "The Indonesian Journal of Computer Science",
@@ -255,6 +258,7 @@ const entries: Publication[] = [
       year: 2024,
       type: "Jurnal Nasional",
       title: "Implementasi Speech Recognition Whisper pada Debat Calon Wakil Presiden Republik Indonesia",
+      titleLang: "id",
       titleUrl: "https://www.researchgate.net/publication/383158344_Implementasi_Speech_Recognition_Whisper_pada_Debat_Calon_Wakil_Presiden_Republik_Indonesia",
       authors: "Roissyah Fernanda Khoiroh, Eric Julianto, Safrizal Ardana Ardiyansa, Haidar Ahmad Fajri, Aryaguna Abi Rafdi Yasa, Brian Sangapta",
       venue: "Explore",

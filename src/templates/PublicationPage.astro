@@ -137,7 +137,7 @@ const signals = ["Computer Vision", "NLP", "Information Retrieval", "Machine Lea
                 <li class="py-6 first:pt-1 md:first:pt-0">
                   <p class="text-2xs text-brand">{pubType(pub.type)}</p>
                   <h4 class="mt-1 max-w-[52rem] font-serif text-xl leading-snug font-normal md:text-[1.375rem]">
-                    <a href={pub.titleUrl} target="_blank" rel="noopener" class="hover:text-brand hover:underline">{pub.title}</a>
+                    <a href={pub.titleUrl} lang={pub.titleLang} target="_blank" rel="noopener" class="hover:text-brand hover:underline">{pub.title}</a>
                   </h4>
                   <p class="mt-2 max-w-[52rem] text-[0.95rem] leading-snug">{pub.authors}</p>
                   <p class="mt-1 text-[0.95rem] text-brand">
