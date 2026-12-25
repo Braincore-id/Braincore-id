@@ -1,0 +1,29 @@
+---
+import LineArt from "../LineArt.astro";
+import type { Art } from "../../lib/art";
+
+interface Props {
+  art: { wide: Art; narrow: Art };
+  title: string;
+  lead: string;
+  subtitle: string;
+  cta?: { href: string; label: string };
+  titleId?: string;
+}
+
+const { art, title, lead, subtitle, cta, titleId } = Astro.props;
+---
+
+<section id="hero" aria-labelledby={titleId} class="on-dark relative isolate overflow-hidden bg-navy text-white">
+  <LineArt art={art.narrow} animate class="block h-[34svh] min-h-40 max-h-80 w-full md:hidden" align="xMidYMid slice" />
+  <div class="wrap grid-12 md:min-h-[38rem] lg:min-h-[42rem]">
+    <div class="col-span-4 flex flex-col justify-end pt-2 pb-14 md:col-span-6 md:py-20 lg:col-span-6">
+      <h1 id={titleId} class="text-display">{title}</h1>
+      <p class="mt-5 max-w-[34rem] font-serif text-lg leading-relaxed text-haze md:text-xl">{lead}</p>
+      <h2 class="mt-6 max-w-[34rem] text-base font-normal leading-relaxed text-sky">{subtitle}</h2>
+      <slot />
+      {cta && <div class="mt-8"><a href={cta.href} class="btn">{cta.label}</a></div>}
+    </div>
+  </div>
+  <LineArt art={art.wide} animate class="absolute inset-y-0 right-0 -z-10 hidden h-full w-[52%] md:block" align="xMidYMid meet" />
+</section>

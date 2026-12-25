@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "@fontsource/jost/latin-400.css";
+@import "@fontsource/jost/latin-500.css";
+@import "@fontsource/jost/latin-600.css";
+@import "@fontsource/source-serif-4/latin-400.css";
+@import "@fontsource/source-serif-4/latin-400-italic.css";
+@import "@fontsource/source-serif-4/latin-600.css";
+
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-navy: #223a61;
+  --color-brand: #37517e;
+  --color-accent: #47b2e4;
+  --color-sky: #8bd8f3;
+  --color-mist: #f3f5fa;
+  --color-haze: #c3d0e6;
+  --color-rule: #d8dfeb;
+  --color-rule-dark: #3d5580;
+  --color-field: #6f88b3;
+  --color-code: #16294a;
+
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --text-2xs: 0.8125rem;
+  --text-2xs--line-height: 1.4;
+  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-display--line-height: 1.08;
+  --text-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-title--line-height: 1.15;
+  --text-statement: clamp(1.25rem, 0.95rem + 1.3vw, 2.125rem);
+  --text-statement--line-height: 1.32;
+
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
+  --spacing-section: clamp(3rem, 1.3rem + 6.6vw, 8rem);
+  --spacing-section-sm: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --spacing-header: 4.5rem;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  --container-page: 80rem;
+  --container-read: 42.5rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-navy antialiased;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-medium text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  summary,
+  label[for],
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sky);
+  }
+  ::selection {
+    background: var(--color-sky);
+    color: var(--color-navy);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-page px-gutter;
+  }
+  .logo-h {
+    height: calc(var(--h) * 0.82);
+    @variant md {
+      height: var(--h);
+    }
+  }
+  .grid-12 {
+    @apply grid grid-cols-4 gap-x-6 md:grid-cols-12 md:gap-x-8;
+  }
+  .kicker {
+    @apply text-2xs font-medium tracking-wide text-brand;
+  }
+  .on-dark .kicker {
+    @apply text-sky;
+  }
+  .link {
+    @apply text-brand underline decoration-1 underline-offset-4 decoration-brand/40 transition-colors duration-150 hover:decoration-brand;
+  }
+  .on-dark .link {
+    @apply text-white decoration-white/40 hover:decoration-white;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-accent px-5 py-2.5 font-medium text-navy transition-[background-color,transform] duration-150 hover:bg-sky active:translate-y-px;
+  }
+  .btn-line {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-current px-5 py-2.5 font-medium transition-colors duration-150 hover:bg-navy hover:text-white active:translate-y-px;
+  }
+  .on-dark .btn-line {
+    @apply text-white hover:bg-white hover:text-navy;
+  }
+  .field {
+    @apply block w-full rounded-sm border border-field bg-white px-3.5 py-2.5 text-base text-navy transition-colors duration-150 placeholder:text-[#5f7091] hover:border-brand focus-visible:border-navy;
+  }
+  .rule-list > * + * {
+    @apply border-t border-rule;
+  }
+  .on-dark .rule-list > * + *,
+  .on-dark.rule-list > * + * {
+    @apply border-rule-dark;
+  }
+  .faq summary {
+    @apply flex min-h-11 list-none items-start justify-between gap-6 py-4 font-medium;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "";
+    @apply mt-2.5 size-2.5 shrink-0 rotate-45 border-r-2 border-b-2 border-brand transition-transform duration-200;
+  }
+  .faq details[open] > summary::after {
+    @apply mt-3.5 -rotate-135;
+  }
+  .faq summary:hover {
+    @apply text-brand;
+  }
+}
+
+/* Long-form articles: serif reading column, code and tables scroll inside their own box. */
+@layer components {
+  .article {
+    @apply font-serif text-[1.1875rem] leading-[1.7] text-navy;
+    overflow-wrap: break-word;
+  }
+  .article > * + * {
+    margin-top: 1.15em;
+  }
+  .article h1,
+  .article h2,
+  .article h3 {
+    @apply font-sans font-medium text-navy;
+  }
+  .article h1 {
+    @apply text-title;
+  }
+  .article h2 {
+    @apply mt-[2.2em] text-[1.5rem] leading-snug;
+  }
+  .article h3 {
+    @apply mt-[1.8em] text-[1.2rem] leading-snug;
+  }
+  .article a {
+    @apply text-brand underline decoration-1 underline-offset-4 decoration-brand/40 hover:decoration-brand;
+  }
+  .article ul,
+  .article ol {
+    @apply pl-6;
+  }
+  .article ul {
+    @apply list-disc;
+  }
+  .article ol {
+    @apply list-decimal;
+  }
+  .article li + li {
+    margin-top: 0.45em;
+  }
+  .article li::marker {
+    @apply text-brand;
+  }
+  /* Older articles put paragraphs straight inside lists; keep them apart and let the item read as a subheading. */
+  .article :is(ol, ul) > p {
+    margin-block: 0.6em 1.1em;
+  }
+  .article :is(ol, ul) > p + li {
+    @apply mt-6 font-sans text-lg font-medium;
+  }
+  .article strong {
+    @apply font-semibold;
+  }
+  .article img {
+    @apply h-auto max-w-full rounded-sm;
+  }
+  .article pre {
+    @apply max-w-full overflow-x-auto rounded-md bg-code px-5 py-4 font-mono text-[0.875rem] leading-[1.65] text-mist;
+    tab-size: 4;
+  }
+  .article pre code {
+    @apply bg-transparent p-0 text-inherit;
+    white-space: pre;
+    font: inherit;
+  }
+  .article :not(pre) > code {
+    @apply rounded-sm bg-mist px-1 py-0.5 font-mono text-[0.85em] text-navy;
+    overflow-wrap: anywhere;
+  }
+  .article pre.article-output {
+    @apply border border-rule bg-mist text-navy;
+  }
+  .article pre:focus-visible {
+    outline-color: var(--color-accent);
+  }
+  .article table {
+    @apply block max-w-full overflow-x-auto font-sans text-[0.95rem] leading-snug;
+    border-collapse: collapse;
+  }
+  .article th,
+  .article td {
+    @apply border-b border-rule px-3 py-2 text-left align-top;
+  }
+  .article th {
+    @apply border-b-navy font-medium whitespace-nowrap;
+  }
+  .article blockquote {
+    @apply border-l-2 border-accent pl-5 italic;
+  }
+  .article hr {
+    @apply border-rule;
+  }
+  .article .article-cta {
+    @apply inline-flex min-h-11 items-center rounded-sm bg-accent px-5 py-2.5 font-sans font-medium text-navy no-underline hover:bg-sky;
+  }
+}
+
+/* Hero line art draws itself once; the accent route follows the lines, the dots land last. */
+@media (prefers-reduced-motion: no-preference) {
+  .art-draw .art-line,
+  .art-draw .art-route {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: art-draw 0.95s var(--ease-out-soft) forwards;
+  }
+  .art-draw .art-route {
+    animation-duration: 0.7s;
+    animation-delay: 0.5s;
+  }
+  .art-draw .art-dot {
+    opacity: 0;
+    animation: art-appear 0.3s ease-out 1.1s forwards;
+  }
+  .art-draw .art-fade {
+    opacity: 0;
+    animation: art-appear 0.6s ease-out forwards;
+  }
+}
+@keyframes art-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes art-appear {
+  to {
+    opacity: 1;
+  }
+}

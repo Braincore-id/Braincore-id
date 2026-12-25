@@ -1,0 +1,20 @@
+{
+  "changed_files": [
+    "llms.txt",
+    "README.md"
+  ],
+  "indonesian": {
+    "*": [],
+    "/en/blog/sentiment-analysis-python": [
+      "pelayanan belum memuaskan",
+      "ini tidak"
+    ],
+    "/en/blog/how-to-read-a-confusion-matrix": [
+      "\"tidak ada\" (absent)"
+    ]
+  },
+  "indonesian_reason": "Contoh data berbahasa Indonesia yang memang dibahas di artikel, selalu dengan terjemahan dalam kurung.",
+  "numbers": {},
+  "links": {},
+  "changed_files_reason": "llms.txt mendapat bagian English di akhir; bagian Indonesia tidak berubah. README.md disalin ke dist dan diperbarui dengan dokumentasi versi Inggris."
+}

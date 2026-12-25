@@ -1,0 +1,217 @@
+---
+import { text } from "../i18n";
+import { localize, type Lang } from "../i18n/routes";
+
+interface Props {
+  current?: string;
+  lang: Lang;
+  /** Both addresses of this page; without them the language switch is left out. */
+  alternates?: Record<Lang, string>;
+}
+
+const { current, lang, alternates } = Astro.props;
+const t = text[lang].ui;
+const { primary: primaryNav, moreLinks: moreNav, consultation: consultationLink } = t.nav;
+const codes: Lang[] = ["id", "en"];
+const here = (href: string) => (href === current ? "page" : undefined);
+const moreActive = moreNav.some((link) => link.href === current);
+---
+
+<header class="on-dark sticky top-0 z-40 bg-navy text-white" data-header>
+  <div class="wrap flex h-header items-center gap-2 lg:gap-4">
+    <a href={localize("/", lang)} class="mr-auto -ml-1 flex min-h-11 items-center px-1">
+      <img src="/static/images/brand/braincore-horizontal-white.svg" width="146" height="30" alt="Braincore" class="h-[22px] w-auto min-[22.5rem]:h-[26px] sm:h-[30px]" />
+    </a>
+    <a class="btn bar-cta lg:hidden" href={consultationLink.href} aria-current={here(consultationLink.href)}>{consultationLink.label}</a>
+    <button
+      type="button"
+      class="menu-button flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-sm px-2 font-medium sm:px-3 lg:hidden"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-button
+    >
+      <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path class="menu-open-icon" d="M3 6h14M3 10h14M3 14h14" />
+        <path class="menu-close-icon" d="M5 5l10 10M15 5L5 15" />
+      </svg>
+      <span class="sr-only sm:not-sr-only">{t.nav.menu}</span>
+    </button>
+    <nav id="site-menu" aria-label={t.nav.label} class="site-menu" data-menu>
+      <ul class="flex flex-col lg:flex-row lg:items-center lg:gap-1">
+        {primaryNav.map((link) => (
+          <li><a class="nav-link" href={link.href} aria-current={here(link.href)}>{link.label}</a></li>
+        ))}
+        <li class="more relative">
+          <button type="button" class="nav-link more-button" aria-expanded="false" aria-controls="more-menu" data-more-button data-active={moreActive ? "" : undefined}>
+            {t.nav.more}
+            <svg class="more-chevron size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+          </button>
+          <ul id="more-menu" class="more-menu" data-more-menu>
+            {moreNav.map((link) => (
+              <li><a class="nav-link" href={link.href} aria-current={here(link.href)}>{link.label}</a></li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+      {alternates && (
+        <ul class="lang-switch" aria-label={t.languages.label} data-lang-switch>
+          {codes.map((code) => (
+            <li>
+              <a class="lang-link" href={alternates[code]} hreflang={code} lang={code} aria-current={code === lang ? "true" : undefined}>
+                {code.toUpperCase()}<span class="sr-only"> {t.languages.names[code]}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <a class="btn menu-cta" href={consultationLink.href} aria-current={here(consultationLink.href)}>{consultationLink.label}</a>
+    </nav>
+  </div>
+</header>
+
+<style is:global>
+  .bar-cta {
+    padding-inline: 0.875rem;
+    font-size: 0.9375rem;
+  }
+  .menu-button .menu-close-icon,
+  .menu-button[aria-expanded="true"] .menu-open-icon {
+    display: none;
+  }
+  .menu-button[aria-expanded="true"] .menu-close-icon {
+    display: block;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-haze);
+    transition: color 150ms;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"],
+  .more-button[data-active] {
+    color: var(--color-white);
+  }
+  .nav-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.55rem;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .lang-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    color: var(--color-haze);
+    transition: color 150ms;
+  }
+  .lang-link:hover {
+    color: var(--color-white);
+  }
+  .lang-link[aria-current="true"] {
+    color: var(--color-white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45rem;
+  }
+  .more-button[aria-expanded="true"] .more-chevron {
+    transform: rotate(180deg);
+  }
+  .more-chevron {
+    transition: transform 150ms;
+  }
+  html:not(.js) [data-header] > div {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 0.5rem;
+  }
+  html:not(.js) .menu-button {
+    display: none;
+  }
+  @media (width < 64rem) {
+    html:not(.js) .site-menu {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 1rem;
+      padding-bottom: 1rem;
+    }
+    .js .site-menu {
+      display: none;
+    }
+    .js .site-menu[data-open] {
+      display: flex;
+      position: fixed;
+      inset: var(--spacing-header) 0 0 0;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 2rem;
+      padding: 1.5rem var(--spacing-gutter) 2.5rem;
+      background: var(--color-navy);
+      border-top: 1px solid var(--color-rule-dark);
+    }
+    .site-menu .nav-link {
+      font-size: 1.25rem;
+      padding-inline: 0;
+    }
+    .site-menu .more-button {
+      display: none;
+    }
+    .site-menu .more-menu {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-rule-dark);
+    }
+    .site-menu .more-menu .nav-link {
+      font-size: 1.0625rem;
+    }
+    .site-menu .menu-cta {
+      display: none;
+    }
+    .site-menu .lang-link {
+      justify-content: flex-start;
+    }
+  }
+  @media (width >= 64rem) {
+    .site-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .js .more-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      min-width: 13rem;
+      padding: 0.5rem;
+      background: var(--color-navy);
+      border: 1px solid var(--color-rule-dark);
+      border-radius: var(--radius-md);
+    }
+    .js .more-menu[data-open] {
+      display: block;
+    }
+    html:not(.js) .more-menu {
+      display: flex;
+    }
+    html:not(.js) .more-button {
+      display: none;
+    }
+  }
+</style>

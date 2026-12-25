@@ -1,0 +1,14 @@
+---
+import NoticePage from "../templates/NoticePage.astro";
+
+const notice = {
+  title: "Halaman tidak ditemukan",
+  text: "Alamatnya mungkin salah ketik atau halamannya sudah dipindah.",
+  primary: { label: "Ke beranda", href: "/" },
+  secondary: { label: "Lihat layanan", href: "/#services" },
+};
+---
+
+<NoticePage lang="id" path="/404" notice={notice}>
+  <p lang="en" class="mt-10 text-brand">Page not found. <a class="link" href="/en">Go to the English homepage</a>.</p>
+</NoticePage>

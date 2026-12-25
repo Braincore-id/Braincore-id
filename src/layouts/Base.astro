@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Seo, { type SeoProps } from "../components/Seo.astro";
+import { footers, type FooterProps } from "../data/footer";
+import { organization } from "../data/organization";
+import { text } from "../i18n";
+import { pairOf, type Lang } from "../i18n/routes";
+
+interface Props {
+  seo: SeoProps;
+  /** This page's own path; it finds the page's pair in the other language. */
+  path: string;
+  lang?: Lang;
+  jsonLd?: object[];
+  organization?: boolean;
+  viewport?: string;
+  analytics?: "legacy" | "fde" | false;
+  footer?: FooterProps;
+  current?: string;
+}
+
+const {
+  seo,
+  path,
+  lang = "id",
+  jsonLd = [],
+  organization: withOrganization = true,
+  viewport = "width=device-width, initial-scale=1.0",
+  analytics = "legacy",
+  footer,
+  current,
+} = Astro.props;
+const t = text[lang];
+const pair = await pairOf(path);
+const alternates = pair?.en ? { id: pair.id, en: pair.en } : undefined;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    {analytics && <Analytics part="head" variant={analytics} />}
+    <meta charset="utf-8" />
+    <meta name="viewport" content={viewport} />
+    <link href="/static/images/favicon.png" rel="icon" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <Seo {...seo} alternates={alternates} />
+    {jsonLd.map((data) => <JsonLd data={data} />)}
+    {withOrganization && <JsonLd data={organization(t.ui.organizationDescription)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    {analytics && <Analytics part="body" variant={analytics} />}
+    <a class="sr-only z-50 rounded-sm bg-white font-medium text-navy focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-3" href="#konten">{t.ui.skipLink}</a>
+    <Header current={current} lang={lang} alternates={alternates} />
+    <main id="konten">
+      <slot />
+    </main>
+    <Footer {...footer ?? footers(t.footer, lang).default} lang={lang} />
+    <script>
+      import "../scripts/site.ts";
+    </script>
+  </body>
+</html>

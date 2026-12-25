@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Pricing from "../components/service/Pricing.astro";
+import ServiceFaq from "../components/service/ServiceFaq.astro";
+import ServiceHero from "../components/service/ServiceHero.astro";
+import ServiceIntro from "../components/service/ServiceIntro.astro";
+import Workflow from "../components/service/Workflow.astro";
+import { footers, type FooterVariant } from "../data/footer";
+import { text } from "../i18n";
+import { localize, type Lang } from "../i18n/routes";
+import { consultationHero, iotHero, machineLearningHero } from "../lib/compositions";
+
+const pages = {
+  consultation: { path: "/consultation", art: consultationHero, footer: "default" },
+  machineLearning: { path: "/jasa-machine-learning", art: machineLearningHero, footer: "service" },
+  iot: { path: "/jasa-pengembangan-iot", art: iotHero, footer: "service" },
+} satisfies Record<string, { path: string; art: () => unknown; footer: FooterVariant }>;
+
+interface Props {
+  lang: Lang;
+  page: keyof typeof pages;
+}
+
+const { lang, page } = Astro.props;
+const t = text[lang];
+const c = t[page];
+const { art, footer } = pages[page];
+const path = localize(pages[page].path, lang);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: c.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<Base seo={c.seo} jsonLd={jsonLd} footer={footers(t.footer, lang)[footer]} current={path} lang={lang} path={path}>
+  <ServiceHero art={art()} title={c.hero.title} lead={c.hero.lead} subtitle={c.hero.subtitle} cta={c.hero.cta} />
+  <ServiceIntro {...c.intro} />
+  <Workflow steps={c.steps} lang={lang} />
+  <Pricing text={c.pricing.text} plans={c.pricing.plans} note={c.pricing.note} lang={lang} />
+  <ServiceFaq items={c.faq} lang={lang} />
+</Base>

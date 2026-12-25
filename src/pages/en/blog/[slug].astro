@@ -1,0 +1,36 @@
+---
+import ArticlePage from "../../../templates/ArticlePage.astro";
+import { getEnglishArticles, type EnglishArticle } from "../../../lib/blog";
+
+export async function getStaticPaths() {
+  return (await getEnglishArticles()).map((article) => ({ params: { slug: article.entry.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: EnglishArticle };
+const { entry, source } = article;
+const data = entry.data;
+const cover = data.image ? { ...data.image, alt: data.coverAlt } : { ...source.data.cover, alt: data.coverAlt };
+---
+
+<ArticlePage
+  lang="en"
+  article={{
+    path: `/en/blog/${entry.id}`,
+    title: data.title,
+    headline: data.title,
+    seoTitle: data.seoTitle,
+    metaTitle: data.seoTitle,
+    ogTitle: data.seoTitle,
+    twitterTitle: data.seoTitle,
+    description: data.description,
+    keywords: data.keywords,
+    ogImage: data.image ? { ...data.image, alt: data.ogImageAlt } : { ...source.data.ogImage, alt: data.ogImageAlt },
+    cover,
+    html: entry.rendered?.html ?? "",
+    published: source.data.published,
+    current: source.data.variant === "current",
+    author: source.data.author,
+    organization: source.data.organization,
+    titleInBody: source.data.titleInBody,
+  }}
+/>

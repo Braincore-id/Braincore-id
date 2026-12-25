@@ -1,0 +1,18 @@
+---
+import { text } from "../i18n";
+import type { Lang } from "../i18n/routes";
+
+const { lang = "id" } = Astro.props as { lang?: Lang };
+const t = text[lang].ui.photoViewer;
+---
+
+<dialog data-viewer class="m-auto max-h-[92svh] max-w-[min(92vw,72rem)] bg-transparent p-0 backdrop:bg-navy/90" aria-label={t.label}>
+  <figure class="flex flex-col items-end gap-3">
+    <button type="button" class="on-dark inline-flex min-h-11 items-center gap-2 rounded-sm px-3 font-medium text-white hover:text-sky" data-viewer-close>
+      {t.close}
+      <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+    </button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="1" height="1" alt="" loading="lazy" class="max-h-[78svh] w-auto rounded-sm object-contain" />
+    <figcaption class="self-start text-white" data-viewer-caption></figcaption>
+  </figure>
+</dialog>

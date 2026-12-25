@@ -1,0 +1,193 @@
+---
+import Base from "../layouts/Base.astro";
+import LineArt from "../components/LineArt.astro";
+import Workflow, { type Step } from "../components/service/Workflow.astro";
+import type { SeoProps } from "../components/Seo.astro";
+import { affiliateFooter } from "../data/footer";
+import { affiliateHero } from "../lib/compositions";
+
+const seo: SeoProps = {
+  title: "Braincore.id - Program Afiliasi",
+  metaTitle: "Braincore Affiliate Program",
+  description: "Dapatkan komisi hingga 15% dari nilai proyek dengan mereferensikan layanan AI Braincore — konsultasi, custom AI solution, dan mentoring.",
+  robots: "index, follow",
+  keywords: "program afiliasi Braincore, affiliate AI, komisi konsultasi AI, referral AI Indonesia, affiliate program Braincore",
+  canonical: "https://braincore.id/affiliate",
+  og: {
+    type: "website",
+    url: "https://braincore.id/affiliate",
+    title: "Braincore Affiliate Program",
+    description: "Dapatkan komisi hingga 15% dari nilai proyek dengan mereferensikan layanan AI Braincore.",
+    image: "https://braincore.id/static/images/banner_affiliate.webp",
+    "image:width": "1200",
+    "image:height": "630",
+    "image:alt": "Program afiliasi Braincore, komisi hingga 15% dari nilai proyek",
+  },
+  twitter: {
+    card: "summary_large_image",
+    url: "https://braincore.id/affiliate",
+    title: "Braincore Affiliate Program",
+    description: "Dapatkan komisi hingga 15% dari nilai proyek dengan mereferensikan layanan AI Braincore.",
+    image: "https://braincore.id/static/images/banner_affiliate.webp",
+  },
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Braincore Affiliate Program",
+    description: "Dapatkan komisi hingga 15% dari nilai proyek dengan mereferensikan layanan AI Braincore.",
+    url: "https://braincore.id/affiliate",
+  },
+];
+
+const art = affiliateHero();
+
+const steps: Step[] = [
+  { title: "Daftar sebagai Afiliasi", text: "Isi form singkat via WhatsApp. Tim kami akan verifikasi dan memberikan kode referral unik untukmu." },
+  { title: "Referensikan Layanan", text: "Bagikan kode referral-mu ke kolega, perusahaan, atau komunitas yang membutuhkan solusi AI." },
+  { title: "Dapatkan Komisi", text: "Begitu proyek deal dan klien membayar, komisi kamu langsung ditransfer sesuai kesepakatan." },
+];
+
+const services = [
+  { title: "Konsultasi AI", text: "Sesi diskusi dan advisory untuk perusahaan yang ingin mengadopsi AI — dari assessment kebutuhan sampai penyusunan roadmap." },
+  { title: "AI Custom Solution", text: "Pengerjaan solusi AI end-to-end: computer vision, NLP, forecasting, hingga integrasi sistem untuk kebutuhan spesifik bisnis." },
+  { title: "Mentoring", text: "Program pelatihan dan pendampingan untuk tim internal, mahasiswa, atau profesional yang ingin upgrade skill AI." },
+];
+
+const tiers = [
+  { label: "Bronze", range: "Rp 5jt &ndash; Rp 50jt", pct: "10%", text: "Proyek skala kecil hingga menengah. Cocok untuk konsultasi awal atau pilot project." },
+  { label: "Silver", note: "Paling Diminati", range: "Rp 50jt &ndash; Rp 200jt", pct: "12%", text: "Proyek menengah. Paling sering terjadi — custom solution untuk kebutuhan bisnis spesifik." },
+  { label: "Gold", range: "&gt; Rp 200jt", pct: "15%", text: "Proyek enterprise atau multi-phase. Solusi AI skala besar dengan integrasi menyeluruh." },
+];
+
+const benefits = [
+  { title: "Komisi Kompetitif", text: "10&ndash;15% dari nilai proyek, ditransfer langsung setelah pembayaran klien." },
+  { title: "Tanpa Target", text: "Tidak ada minimal referral. Satu klien deal pun langsung dapat komisi." },
+  { title: "Berlaku Selamanya", text: "Komisi berlaku untuk setiap proyek dari klien yang kamu referensikan, tanpa batas waktu." },
+  { title: "Kredibilitas Brand", text: "Braincore sudah dipercaya puluhan klien sejak 2021 dengan portfolio yang bisa kamu tunjukkan." },
+];
+
+const faq = [
+  { q: "Siapa yang bisa jadi afiliasi?", a: "Siapa saja — mahasiswa, profesional, konsultan, pemilik komunitas, atau siapapun yang punya koneksi ke pihak yang butuh solusi AI." },
+  { q: "Bagaimana komisi dihitung?", a: "Komisi dihitung dari nilai proyek setelah PPN. Misal proyek Rp 100jt, komisi 12% = Rp 12jt ditransfer setelah pembayaran klien lunas." },
+  { q: "Kapan komisi dibayarkan?", a: "Dalam 7 hari kerja setelah pembayaran klien diterima. Kamu akan dapat notifikasi dan bukti transfer." },
+  { q: "Bagaimana cara tracking referral saya?", a: "Setiap afiliasi mendapat kode referral unik. Klien menyebutkan kode ini saat inquiry, dan kami catat di sistem internal." },
+];
+---
+
+<Base seo={seo} jsonLd={jsonLd} footer={affiliateFooter} current="/affiliate" path="/affiliate">
+  <section id="affiliate-hero" aria-labelledby="affiliate-title" class="on-dark overflow-hidden bg-navy text-white">
+    <div class="wrap grid-12 items-center gap-y-6 pt-8 pb-14 md:min-h-[38rem] md:py-16">
+      <div class="col-span-4 md:col-span-6">
+        <p class="kicker">Program Afiliasi Braincore</p>
+        <h1 id="affiliate-title" class="mt-5 max-w-[15ch] text-display">Referensikan solusi AI dan dapatkan komisi.</h1>
+        <p class="mt-5 max-w-[34rem] font-serif text-lg leading-relaxed text-haze md:text-xl">
+          Kenal seseorang yang butuh konsultasi AI, custom solution, atau mentoring?
+          Referensikan ke Braincore dan dapatkan komisi hingga <strong class="font-semibold text-white">15%</strong> dari nilai proyek.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#how-it-works" class="btn-line">Cara Kerja</a>
+          <a href={"https://api.whatsapp.com/send?phone=6281299851170&text=Halo, saya tertarik join program afiliasi Braincore."} target="_blank" rel="noopener" class="btn">Daftar Afiliasi</a>
+        </div>
+      </div>
+      <figure class="order-first col-span-4 md:order-none md:col-span-6 md:col-start-7">
+        <div class="relative mx-auto w-full max-w-[14rem] md:max-w-[32rem]">
+          <LineArt art={art.narrow} animate class="block h-auto w-full md:hidden" />
+          <LineArt art={art.wide} animate class="hidden h-auto w-full md:block" />
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span class="text-2xs text-sky">Komisi</span>
+            <span class="font-serif text-5xl leading-none md:text-8xl">15%</span>
+            <span class="mt-2 text-sm text-haze md:text-base">dari nilai proyek</span>
+          </div>
+        </div>
+        <figcaption class="mx-auto mt-4 max-w-xs text-center text-sm text-haze">Berlaku untuk konsultasi, AI custom solution, dan program mentoring.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Workflow id="how-it-works" title="Cara Kerja" text="Tiga langkah mudah untuk mulai menghasilkan komisi bersama Braincore." steps={steps} />
+
+  <section id="affiliate-services" aria-labelledby="affiliate-services-title" class="py-section">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-4">
+        <h2 id="affiliate-services-title" class="text-title">Layanan yang Bisa Direferensikan</h2>
+        <p class="mt-3 max-w-sm text-brand">Tiga lini bisnis Braincore yang bisa kamu bantu promosikan.</p>
+      </div>
+      <ul class="rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+        {services.map((service) => (
+          <li class="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[12rem_1fr]">
+            <h3 class="text-lg">{service.title}</h3>
+            <p class="leading-relaxed">{service.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="affiliate-commission" aria-labelledby="affiliate-commission-title" class="border-t border-rule py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-3">
+        <h2 id="affiliate-commission-title" class="col-span-4 text-title md:col-span-5">Skema Komisi</h2>
+        <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">Transparan, proporsional dengan nilai proyek. Semakin besar proyek, semakin besar komisi.</p>
+      </div>
+      <div class="mt-10 grid border-y border-rule md:mt-14 md:grid-cols-3">
+        {tiers.map((tier, i) => (
+          <article class:list={["py-8 md:px-8 md:py-10", i > 0 && "border-t border-rule md:border-t-0 md:border-l", i === 0 && "md:pl-0", i === tiers.length - 1 && "md:pr-0"]}>
+            <h3 class="flex flex-wrap items-baseline gap-x-3 text-xl">{tier.label}{tier.note && <span class="text-2xs font-normal text-brand">{tier.note}</span>}</h3>
+            <p class="mt-1 text-brand" set:html={tier.range} />
+            <p class="mt-6 font-serif text-6xl leading-none">{tier.pct}</p>
+            <p class="mt-6 max-w-xs leading-relaxed">{tier.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="affiliate-benefits" aria-labelledby="affiliate-benefits-title" class="bg-mist py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-3">
+        <h2 id="affiliate-benefits-title" class="col-span-4 text-title md:col-span-5">Kenapa Join Program Ini?</h2>
+        <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">Lebih dari sekadar komisi — kamu jadi bagian dari ekosistem AI Indonesia.</p>
+      </div>
+      <ul class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+        {benefits.map((benefit) => (
+          <li class="border-t border-navy pt-5">
+            <h3 class="text-lg">{benefit.title}</h3>
+            <p class="mt-2 leading-relaxed text-brand" set:html={benefit.text} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="affiliate-faq" aria-labelledby="affiliate-faq-title" class="py-section">
+    <div class="wrap grid-12 gap-y-8">
+      <h2 id="affiliate-faq-title" class="col-span-4 text-title md:col-span-4">Pertanyaan Umum</h2>
+      <div class="faq rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+        {faq.map((item, i) => (
+          <details open={i === 0}>
+            <summary><h3 class="text-lg">{item.q}</h3></summary>
+            <p class="max-w-[58ch] pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="affiliate-cta-title" class="on-dark bg-navy py-section-sm text-white">
+    <div class="wrap grid-12 items-end gap-y-8">
+      <div class="col-span-4 md:col-span-8">
+        <h2 id="affiliate-cta-title" class="text-title">Siap dapat penghasilan tambahan?</h2>
+        <p class="mt-4 max-w-2xl text-haze">
+          Daftar sekarang, cukup kirim pesan ke WhatsApp kami. Tidak ada biaya pendaftaran &mdash; langsung
+          mulai referensikan dan dapatkan komisi dari proyek pertama.
+        </p>
+      </div>
+      <div class="col-span-4 md:justify-self-end">
+        <a href="https://api.whatsapp.com/send?phone=6281299851170&text=Halo, saya tertarik join program afiliasi Braincore. Bisa dibantu info selengkapnya?" target="_blank" rel="noopener" class="btn">Daftar Sekarang</a>
+      </div>
+    </div>
+  </section>
+</Base>

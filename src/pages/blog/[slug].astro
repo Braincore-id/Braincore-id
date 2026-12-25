@@ -1,0 +1,34 @@
+---
+import ArticlePage from "../../templates/ArticlePage.astro";
+import { getArticles, type Article } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props as { article: Article };
+const data = article.data;
+---
+
+<ArticlePage
+  lang="id"
+  article={{
+    path: `/blog/${article.id}`,
+    title: data.title,
+    headline: data.headline ?? data.title,
+    seoTitle: data.seoTitle,
+    metaTitle: data.metaTitle ?? data.seoTitle,
+    ogTitle: data.ogTitle ?? data.seoTitle,
+    twitterTitle: data.twitterTitle ?? data.seoTitle,
+    description: data.description,
+    keywords: data.keywords,
+    ogImage: data.ogImage,
+    cover: data.cover,
+    html: article.rendered?.html ?? "",
+    published: data.published,
+    current: data.variant === "current",
+    author: data.author,
+    organization: data.organization,
+    titleInBody: data.titleInBody,
+  }}
+/>

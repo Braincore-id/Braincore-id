@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { text } from "../i18n";
+import { localize, type Lang } from "../i18n/routes";
+
+const { lang } = Astro.props as { lang: Lang };
+const p = text[lang].privacy;
+const path = localize("/kebijakan-privasi", lang);
+---
+
+<Base seo={p.seo} current={path} lang={lang} path={path}>
+  <div class="wrap pt-12 pb-section md:pt-20">
+    <header class="max-w-read">
+      <h1 class="text-display">{p.title}</h1>
+      <p class="mt-3 text-brand">{p.updated}</p>
+      <p class="mt-6 font-serif text-xl leading-relaxed">{p.intro}</p>
+    </header>
+    <div class="mt-10 md:mt-14">
+      {p.sections.map((section) => (
+        <section class="grid-12 gap-y-3 border-t border-rule py-8">
+          <h2 class="col-span-4 text-xl md:col-span-4">{section.title}</h2>
+          <div class="col-span-4 max-w-[62ch] md:col-span-8">
+            {section.paragraphs?.map((paragraph) => <p class="not-first:mt-4">{paragraph}</p>)}
+            {section.items && (
+              <dl class="space-y-4">
+                {section.items.map((item) => (
+                  <div class="sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-6">
+                    <dt class="font-medium">{item.term}</dt>
+                    <dd>{item.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </section>
+      ))}
+      <section class="grid-12 gap-y-3 border-y border-rule py-8">
+        <h2 class="col-span-4 text-xl md:col-span-4">{p.contact.title}</h2>
+        <p class="col-span-4 max-w-[62ch] md:col-span-8">{p.contact.text} <a class="link" href="mailto:hi@braincore.id">hi@braincore.id</a>.</p>
+      </section>
+    </div>
+  </div>
+</Base>

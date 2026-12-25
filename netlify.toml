@@ -1,4 +1,6 @@
 [build]
+  command = "npm run build"
+  publish = "dist"
   node_version = "22"
 
 [build.environment]
@@ -46,6 +48,16 @@
   from = "/static/publication/braincore_rnd.png"
   to = "/static/publication/braincore_rnd.jpg"
   status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Report-Only until the console stays clean with the real GTM tags; then rename it to Content-Security-Policy.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.googletagmanager.com https://www.google.com; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
 
 [[headers]]
   for = "/static/publication/2024-deepface-analisis-ekspresi-wajah-debat.pdf"

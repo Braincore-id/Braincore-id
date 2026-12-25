@@ -1,0 +1,25 @@
+---
+import { text } from "../../i18n";
+import type { Lang } from "../../i18n/routes";
+
+interface Props {
+  items: { q: string; a: string }[];
+  lang?: Lang;
+}
+
+const { items, lang = "id" } = Astro.props;
+---
+
+<section id="faq" aria-labelledby="service-faq-title" class="border-t border-rule py-section">
+  <div class="wrap grid-12 gap-y-8">
+    <h2 id="service-faq-title" class="col-span-4 text-title md:col-span-4">{text[lang].ui.service.faqTitle}</h2>
+    <div class="faq rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+      {items.map((item, i) => (
+        <details open={i === 0}>
+          <summary><h3 class="text-lg">{item.q}</h3></summary>
+          <p class="max-w-[58ch] pb-6 font-serif text-lg leading-relaxed">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

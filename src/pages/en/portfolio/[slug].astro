@@ -1,0 +1,12 @@
+---
+import PortfolioPage from "../../../templates/PortfolioPage.astro";
+import { portfolio, type PortfolioProject } from "../../../data/portfolio";
+
+export function getStaticPaths() {
+  return portfolio.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: portfolio[(i + 1) % portfolio.length] } }));
+}
+
+const { project, next } = Astro.props as { project: PortfolioProject; next: PortfolioProject };
+---
+
+<PortfolioPage lang="en" project={project} next={next} />

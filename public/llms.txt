@@ -1,0 +1,110 @@
+# Braincore.id
+
+> Konsultan AI dan jasa machine learning, computer vision, NLP, dan IoT untuk bisnis dan riset di Indonesia.
+
+## Layanan
+
+- [Forward Deployed Engineer (FDE)](https://braincore.id/fde): Forward Deployed Engineer Braincore bekerja bersama tim klien untuk membangun perangkat lunak, mengintegrasikan AI, dan mendampingi rilis.
+- [Konsultasi AI](https://braincore.id/consultation): Konsultasi proyek AI lewat chat atau konferensi video.
+- [Jasa Machine Learning](https://braincore.id/jasa-machine-learning): Pembuatan model, deployment, dan proyek khusus.
+- [Jasa Pengembangan IoT](https://braincore.id/jasa-pengembangan-iot): Perakitan dan pemeliharaan perangkat IoT serta proyek khusus.
+
+## Halaman penting
+
+- [Beranda](https://braincore.id/)
+- [Publikasi dan riset](https://braincore.id/publication)
+- [Water Meter Dashboard](https://braincore.id/portfolio/water-meter-dashboard)
+- [Blog](https://braincore.id/blog)
+
+## Artikel blog
+
+- [Apa itu AI?](https://braincore.id/blog/apa-itu-ai)
+- [Pemanfaatan Machine Learning Dalam Marketing](https://braincore.id/blog/pemanfaatan-machine-learning-dalam-marketing)
+- [Meningkatkan Daya Saing UMKM dengan Kecerdasan Buatan (AI)](https://braincore.id/blog/meningkatkan-daya-saing-umkm-dengan-kecerdasan-buatan-ai)
+- [Ethical AI: Tantangan dan Solusi](https://braincore.id/blog/ethical-ai-tantangan-dan-solusi)
+- [Prediksi dan Peramalan Bisnis dengan Machine Learning](https://braincore.id/blog/prediksi-dan-peramalan-bisnis-dengan-machine-learning)
+- [Kecerdasan Buatan dan Keamanan Siber](https://braincore.id/blog/kecerdasan-buatan-dan-keamanan-siber)
+- [AI dalam Pertanian: Meningkatkan Hasil dan Efisiensi](https://braincore.id/blog/ai-dalam-pertanian-meningkatkan-hasil-dan-efisiensi)
+- [Bagaimana Recommendation System berfungsi dalam memberikan rekomendasi kepada pengguna?](https://braincore.id/blog/bagaimana-recommendation-system-berfungsi-dalam-memberikan-rekomendasi-kepada-pengguna)
+- [Tools Seorang Data Scientist](https://braincore.id/blog/tools-seorang-data-scientist)
+- [Bagaimana AI Melihat dan Memahami Gambar](https://braincore.id/blog/bagaimana-ai-melihat-dan-memahami-gambar)
+- [Menerapkan Computer Vision dalam Pengenalan Wajah: Teknologi dan Kasus Penggunaan](https://braincore.id/blog/menerapkan-computer-vision-dalam-pengenalan-wajah-teknologi-dan-kasus-penggunaan)
+- [Computer Vision dalam Penginderaan Medis: Diagnosa yang Cepat dan Akurat](https://braincore.id/blog/computer-vision-dalam-penginderaan-medis-diagnosa-yang-cepat-dan-akurat)
+- [Computer Vision untuk Analisis Data Geospasial: Membuka Wawasan dari Gambar Satelit](https://braincore.id/blog/computer-vision-untuk-analisis-data-geospasial-membuka-wawasan-dari-gambar-satelit)
+- [Keamanan Visual: Bagaimana Computer Vision Meningkatkan Pengawasan dan Keamanan Fisik](https://braincore.id/blog/keamanan-visual-bagaimana-computer-vision-meningkatkan-pengawasan-dan-keamanan-fisik)
+- [Kecerdasan Visual dalam Manufaktur: Bagaimana Computer Vision Mengubah Proses Produksi](https://braincore.id/blog/kecerdasan-visual-dalam-manufaktur-bagaimana-computer-vision-mengubah-proses-produksi)
+- [Mendeteksi Anomali dengan Computer Vision: Solusi Keamanan dan Kualitas Modern](https://braincore.id/blog/mendeteksi-anomali-dengan-computer-vision)
+- [Pencitraan Komputer Dalam Otomatisasi Produksi Untuk Perusahaan](https://braincore.id/blog/pencitraan-komputer-dalam-otomatisasi-produksi-untuk-perusahaan)
+- [Penerapan Computer Vision dalam Kendaraan Otonom: Visi Masa Depan Transportasi](https://braincore.id/blog/penerapan-computer-vision-dalam-kendaraan-otonom-visi-masa-depan-transportasi)
+- [Pengantar ke Natural Language Processing: Komputer dan Bahasa Manusia](https://braincore.id/blog/pengantar-ke-natural-language-processing-komputer-dan-bahasa-manusia)
+- [Revolusi Belanja Online: Pengalaman Belanja yang Dipersonalisasi dengan Computer Vision](https://braincore.id/blog/revolusi-belanja-online-pengalaman-belanja-yang-dipersonalisasi-dengan-computer-vision)
+- [Tahapan dan Durasi Proyek Machine Learning](https://braincore.id/blog/tahapan-proyek-machine-learning)
+- [Cara Memilih Konsultan AI untuk Bisnis](https://braincore.id/blog/cara-memilih-konsultan-ai)
+- [Contoh Penerapan IoT di Industri dan Cara Memulainya](https://braincore.id/blog/penerapan-iot-di-industri)
+- [Forward Deployed Engineer adalah: Peran dan Tugasnya](https://braincore.id/blog/forward-deployed-engineer-adalah)
+- [Klasifikasi dengan Random Forest untuk Skripsi: Contoh Python](https://braincore.id/blog/klasifikasi-random-forest-untuk-skripsi)
+- [Forecasting dengan ARIMA untuk Skripsi: Contoh Python](https://braincore.id/blog/forecasting-arima-untuk-skripsi)
+- [Analisis Sentimen Python: Contoh untuk Skripsi](https://braincore.id/blog/analisis-sentimen-python)
+- [Cara Membaca Confusion Matrix 2x2 dan 3x3](https://braincore.id/blog/cara-membaca-confusion-matrix)
+- [K-Means Clustering: Cara Menentukan Jumlah Cluster](https://braincore.id/blog/k-means-clustering-jumlah-cluster)
+- [Monitoring Suhu ESP32 dan DHT22 dengan Alarm](https://braincore.id/blog/monitoring-suhu-esp32)
+- [RAG AI: Cara AI Menjawab dari Dokumen Perusahaan](https://braincore.id/blog/rag-ai-dokumen-perusahaan)
+- [Regresi Linear dengan Python dan Cara Membacanya](https://braincore.id/blog/regresi-linear-python)
+
+## Profil resmi
+
+- [Instagram](https://www.instagram.com/braincore.id/)
+- [LinkedIn](https://www.linkedin.com/company/braincore-id)
+
+## English
+
+Braincore is an AI consultant in Indonesia offering machine learning, computer vision, NLP, and IoT services for businesses and research teams.
+
+### Services
+
+- [Forward Deployed Engineer (FDE)](https://braincore.id/en/fde): Braincore's Forward Deployed Engineers work with the client's team to build software, integrate AI, and support the release.
+- [AI Consultation](https://braincore.id/en/consultation): AI project consultations by chat or video conference.
+- [Machine Learning Services](https://braincore.id/en/machine-learning-services): Model development, deployment, and custom projects.
+- [IoT Development Services](https://braincore.id/en/iot-development): IoT device assembly and maintenance, plus custom projects.
+
+### Key pages
+
+- [Home](https://braincore.id/en)
+- [Publications and research](https://braincore.id/en/publication)
+- [Water Meter Dashboard](https://braincore.id/en/portfolio/water-meter-dashboard)
+- [Blog](https://braincore.id/en/blog)
+
+### Blog articles
+
+- [What Is AI?](https://braincore.id/en/blog/what-is-ai)
+- [Using Machine Learning in Marketing](https://braincore.id/en/blog/machine-learning-in-marketing)
+- [Making Small Businesses More Competitive with Artificial Intelligence (AI)](https://braincore.id/en/blog/ai-for-small-businesses)
+- [Ethical AI: Challenges and Solutions](https://braincore.id/en/blog/ethical-ai-challenges-and-solutions)
+- [Business Prediction and Forecasting with Machine Learning](https://braincore.id/en/blog/business-forecasting-with-machine-learning)
+- [Artificial Intelligence and Cybersecurity](https://braincore.id/en/blog/ai-in-cybersecurity)
+- [AI in Agriculture: Improving Yields and Efficiency](https://braincore.id/en/blog/ai-in-agriculture)
+- [How Does a Recommendation System Make Recommendations to Users?](https://braincore.id/en/blog/how-recommendation-systems-work)
+- [Tools Every Data Scientist Uses](https://braincore.id/en/blog/data-scientist-tools)
+- [How AI Sees and Understands Images](https://braincore.id/en/blog/how-ai-sees-images)
+- [Applying Computer Vision to Face Recognition: Technology and Use Cases](https://braincore.id/en/blog/face-recognition-technology-and-use-cases)
+- [Computer Vision in Medical Imaging: Fast and Accurate Diagnosis](https://braincore.id/en/blog/computer-vision-in-medical-imaging)
+- [Computer Vision for Geospatial Data Analysis: Insights from Satellite Imagery](https://braincore.id/en/blog/computer-vision-for-satellite-imagery)
+- [Visual Security: How Computer Vision Improves Surveillance and Physical Security](https://braincore.id/en/blog/computer-vision-for-security-surveillance)
+- [Visual Intelligence in Manufacturing: How Computer Vision Is Changing Production](https://braincore.id/en/blog/computer-vision-in-manufacturing)
+- [Anomaly Detection with Computer Vision](https://braincore.id/en/blog/anomaly-detection-with-computer-vision)
+- [Computer Vision in Production Automation for Companies](https://braincore.id/en/blog/computer-vision-for-production-automation)
+- [Computer Vision in Autonomous Vehicles: A Vision for the Future of Transportation](https://braincore.id/en/blog/computer-vision-in-autonomous-vehicles)
+- [Introduction to Natural Language Processing: Computers and Human Language](https://braincore.id/en/blog/introduction-to-natural-language-processing)
+- [The Online Shopping Revolution: Personalized Shopping with Computer Vision](https://braincore.id/en/blog/computer-vision-in-online-shopping)
+- [Machine Learning Project Stages and Timeline](https://braincore.id/en/blog/machine-learning-project-stages)
+- [How to Choose an AI Consultant for Your Business](https://braincore.id/en/blog/how-to-choose-an-ai-consultant)
+- [IoT in Industry: An Example and How to Get Started](https://braincore.id/en/blog/iot-in-industry-examples)
+- [What Is a Forward Deployed Engineer? Role and Responsibilities](https://braincore.id/en/blog/what-is-a-forward-deployed-engineer)
+- [Random Forest Classification for an Undergraduate Thesis: A Python Example](https://braincore.id/en/blog/random-forest-classification-python)
+- [ARIMA Forecasting for an Undergraduate Thesis: A Python Example](https://braincore.id/en/blog/arima-forecasting-python)
+- [Sentiment Analysis in Python: A Worked Example for Your Thesis](https://braincore.id/en/blog/sentiment-analysis-python)
+- [How to Read a 2x2 and 3x3 Confusion Matrix](https://braincore.id/en/blog/how-to-read-a-confusion-matrix)
+- [K-Means Clustering: How to Choose the Number of Clusters](https://braincore.id/en/blog/k-means-choosing-number-of-clusters)
+- [ESP32 and DHT22 Temperature Monitoring with an Alarm](https://braincore.id/en/blog/esp32-dht22-temperature-monitoring)
+- [RAG AI: How AI Answers from Company Documents](https://braincore.id/en/blog/rag-for-company-documents)
+- [Linear Regression in Python and How to Read the Results](https://braincore.id/en/blog/linear-regression-python)

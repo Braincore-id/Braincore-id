@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { localize, type Lang } from "../i18n/routes";
+import type { NoticeText } from "../i18n/types";
+
+interface Props {
+  lang: Lang;
+  path: string;
+  notice: NoticeText;
+}
+
+const { lang, path, notice } = Astro.props;
+const external = notice.primary.href.startsWith("http");
+---
+
+<Base seo={{ title: `${notice.title} | Braincore.id`, robots: "noindex, follow" }} lang={lang} path={path}>
+  <section class="wrap flex min-h-[60svh] flex-col justify-center py-section">
+    <h1 class="max-w-[16ch] text-display">{notice.title}</h1>
+    <p class="mt-5 max-w-[34rem] font-serif text-xl leading-relaxed text-brand">{notice.text}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+      <a class="btn" href={localize(notice.primary.href, lang)} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{notice.primary.label}</a>
+      <a class="link inline-flex min-h-11 items-center" href={localize(notice.secondary.href, lang)}>{notice.secondary.label}</a>
+    </div>
+    <slot />
+  </section>
+</Base>

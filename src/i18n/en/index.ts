@@ -1,0 +1,12 @@
+export { blog } from "./blog";
+export { consultation } from "./consultation";
+export { fde } from "./fde";
+export { footer } from "./footer";
+export { home } from "./home";
+export { iot } from "./iot";
+export { machineLearning } from "./machineLearning";
+export { portfolio } from "./portfolio";
+export { privacy } from "./privacy";
+export { publication } from "./publication";
+export { thanks } from "./thanks";
+export { ui } from "./ui";

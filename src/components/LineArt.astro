@@ -1,0 +1,26 @@
+---
+import type { Art } from "../lib/art";
+
+interface Props {
+  art: Art;
+  class?: string;
+  animate?: boolean;
+  align?: string;
+}
+
+const { art, class: className, animate = false, align = "xMidYMid meet" } = Astro.props;
+---
+
+<svg
+  class:list={[className, animate && "art-draw"]}
+  viewBox={`0 0 ${art.width} ${art.height}`}
+  width={art.width}
+  height={art.height}
+  preserveAspectRatio={align}
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={art.body}
+/>
