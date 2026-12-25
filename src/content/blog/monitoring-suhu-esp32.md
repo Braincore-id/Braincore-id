@@ -12,6 +12,8 @@ cover:
 ogImage:
   src: "/static/images/blog/monitoring-suhu-esp32.webp"
   alt: "Kurva suhu sehari dengan satu lonjakan sesaat dan satu bagian yang bertahan di atas batas"
+author:
+  name: "Azzar Budiyanto"
 variant: "current"
 articleContent: true
 card:

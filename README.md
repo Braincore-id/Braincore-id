@@ -92,7 +92,8 @@ Isi dengan Markdown biasa: **tebal**, *miring*, [tautan](/consultation), daftar 
 ```
 
 - Simpan gambar di `public/static/images/blog/`.
-- `variant: "current"` memakai footer dan baris "Dipost" gaya artikel terbaru (penulis Braincore.id). Tanpa field ini artikel memakai gaya lama dan butuh `author: { name, url, newTab }`.
+- `variant: "current"` memakai footer dan baris "Dipost" gaya artikel terbaru. Tanpa field ini artikel memakai gaya lama.
+- `author: { name, url, newTab }` mengisi nama penulis di artikel, daftar, dan data terstruktur. `url` opsional; tanpa `author`, penulisnya Braincore.id.
 - Subjudul ditulis sebagai `## Subjudul` atau HTML `<h2>` tanpa kelas; gayanya datang dari `.article` di `src/styles/global.css`. Artikel dengan tiga subjudul atau lebih otomatis mendapat daftar isi. HTML lain, misalnya blok kode `<pre class="article-code">`, boleh langsung ditulis di dalam file.
 - `/blog` mengurutkan artikel dari `published` terbaru. Untuk beberapa artikel di tanggal yang sama, isi `order` (angka kecil tampil lebih dulu).
 - `sitemap: false` mengeluarkan artikel dari sitemap.

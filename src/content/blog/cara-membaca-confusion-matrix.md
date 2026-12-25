@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/cara-membaca-confusion-matrix.webp"
   alt: "Matriks tiga kali tiga dengan garis rapat di diagonal dan garis jarang di luar diagonal"
+author:
+  name: "Dian Alhusari"
+  url: "https://www.linkedin.com/in/dian-alhusari-2500b71b6"
+  newTab: true
 variant: "current"
 articleContent: true
 card:

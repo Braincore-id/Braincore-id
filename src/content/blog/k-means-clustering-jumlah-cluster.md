@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/k-means-clustering-jumlah-cluster.webp"
   alt: "Tiga kelompok titik yang masing-masing terhubung ke titik pusatnya"
+author:
+  name: "Dian Alhusari"
+  url: "https://www.linkedin.com/in/dian-alhusari-2500b71b6"
+  newTab: true
 variant: "current"
 articleContent: true
 card:
