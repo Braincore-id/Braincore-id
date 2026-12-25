@@ -14,7 +14,7 @@ ogImage:
   alt: "Lengan robot industri dan tablet berisi dashboard"
 author:
   name: "Dian Alhusari"
-  url: "https://www.linkedin.com/in/dian-alhusari-2500b71b6"
+  url: "https://www.linkedin.com/in/dianalhusari"
   newTab: true
 card:
   image:
