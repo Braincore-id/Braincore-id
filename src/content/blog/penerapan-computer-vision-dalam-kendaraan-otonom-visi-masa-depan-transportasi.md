@@ -14,7 +14,7 @@ ogImage:
   alt: "Penumpang membaca di dalam mobil dengan tampilan self driving"
 author:
   name: "Dian Alhusari"
-  url: "https://www.linkedin.com/in/dian-alhusari-2500b71b6"
+  url: "https://www.linkedin.com/in/dianalhusari"
   newTab: true
 card:
   image:

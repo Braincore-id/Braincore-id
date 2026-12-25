@@ -14,7 +14,7 @@ ogImage:
   alt: "Sebaran titik dengan garis regresi dan jarak residual tiap titik"
 author:
   name: "Dian Alhusari"
-  url: "https://www.linkedin.com/in/dian-alhusari-2500b71b6"
+  url: "https://www.linkedin.com/in/dianalhusari"
   newTab: true
 variant: "current"
 articleContent: true
