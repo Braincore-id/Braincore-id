@@ -8,5 +8,6 @@ export { machineLearning } from "./machineLearning";
 export { portfolio } from "./portfolio";
 export { privacy } from "./privacy";
 export { publication } from "./publication";
+export { sendFailed } from "./sendFailed";
 export { thanks } from "./thanks";
 export { ui } from "./ui";

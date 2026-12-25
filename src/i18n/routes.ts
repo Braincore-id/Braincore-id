@@ -22,6 +22,7 @@ const pages: Pair[] = [
   { id: "/blog", en: "/en/blog" },
   { id: "/kebijakan-privasi", en: "/en/privacy" },
   { id: "/terima-kasih", en: "/en/thank-you" },
+  { id: "/pesan-gagal", en: "/en/message-failed" },
   { id: "/affiliate", en: null },
 ];
 
