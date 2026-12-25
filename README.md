@@ -23,6 +23,15 @@ npm run preview   # sajikan dist/ di http://localhost:8888 dengan aturan rute Ne
 
 Netlify menjalankan `npm run build` dan menerbitkan `dist/` (lihat `netlify.toml`). Redirect dan header juga diatur di `netlify.toml`.
 
+### Cloudflare
+
+Situs disiapkan untuk pindah ke Cloudflare Workers. Selama DNS masih ke Netlify, dua konfigurasi hidup berdampingan: ubah redirect dan header di `netlify.toml` serta di `public/_redirects` dan `public/_headers`.
+
+- `wrangler.jsonc` mengatur Worker `braincore-id` dan domainnya.
+- `worker/index.js` menerima form kontak di alamat yang sama dengan Netlify Forms (`/terima-kasih` dan `/en/thank-you`), lalu mengirimnya lewat Cloudflare Email. Kalau gagal, pengirim melihat `/pesan-gagal` atau `/en/message-failed`.
+- Penerima form disimpan di secret `CONTACT_TO` dan harus terverifikasi di Email Routing.
+- `npm test` menguji form. `npx wrangler@4 dev --var CONTACT_TO:tes@example.com` menjalankan situs dengan aturan Cloudflare; emailnya hanya disimulasikan.
+
 `npm run preview` memakai `scripts/serve.mjs`, server lokal tanpa dependensi yang meniru pretty URL Netlify (`/fde` dan `/fde.html` sama-sama jalan, `/blog/` diarahkan ke `/blog`) serta redirect dan header dari `netlify.toml`. Spesifikasi di `specification/` bisa dijalankan terhadapnya:
 
 ```sh

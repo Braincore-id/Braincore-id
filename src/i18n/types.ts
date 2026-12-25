@@ -214,4 +214,5 @@ export interface SiteText {
   portfolio: PortfolioText;
   privacy: PrivacyText;
   thanks: NoticeText;
+  sendFailed: NoticeText;
 }

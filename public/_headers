@@ -1,0 +1,34 @@
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com https://www.google.com; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+
+/static/publication/2024-deepface-analisis-ekspresi-wajah-debat.pdf
+  Link: <https://braincore.id/static/publication/2024-deepface-analisis-ekspresi-wajah-debat.pdf>; rel="canonical"
+
+/static/publication/2024-heart-attack-rf-bat-greedy.pdf
+  Link: <https://braincore.id/static/publication/2024-heart-attack-rf-bat-greedy.pdf>; rel="canonical"
+
+/static/publication/2024-network-attack-classification-nn-imputation.pdf
+  Link: <https://braincore.id/static/publication/2024-network-attack-classification-nn-imputation.pdf>; rel="canonical"
+
+/static/publication/2024-speech-recognition-whisper-debat.pdf
+  Link: <https://braincore.id/static/publication/2024-speech-recognition-whisper-debat.pdf>; rel="canonical"
+
+/static/publication/2025-bgiwoa-svm-diabetes-barekeng.pdf
+  Link: <https://braincore.id/static/publication/2025-bgiwoa-svm-diabetes-barekeng.pdf>; rel="canonical"
+
+/static/publication/2025-explainable-brain-tumor-mobilenet-gradcam.pdf
+  Link: <https://braincore.id/static/publication/2025-explainable-brain-tumor-mobilenet-gradcam.pdf>; rel="canonical"
+
+/static/publication/2025-kmeans-segmentasi-daun-tomat-hsv.pdf
+  Link: <https://braincore.id/static/publication/2025-kmeans-segmentasi-daun-tomat-hsv.pdf>; rel="canonical"
+
+/static/publication/2026-optimizing-decentralization.pdf
+  Link: <https://braincore.id/static/publication/2026-optimizing-decentralization.pdf>; rel="canonical"
+
+https://:host.sociopath-xyz.workers.dev/*
+  X-Robots-Tag: noindex

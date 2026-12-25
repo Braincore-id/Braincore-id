@@ -38,7 +38,8 @@ export const privacy: PrivacyText = {
     {
       title: "Layanan pihak lain di situs ini",
       items: [
-        { term: "Netlify", text: "Menyimpan situs ini dan kiriman form kontak." },
+        { term: "Cloudflare", text: "Menyimpan situs ini dan meneruskan kiriman form kontak ke email kami." },
+        { term: "Google (Gmail)", text: "Menyimpan email dari form kontak." },
         { term: "WhatsApp", text: "Dipakai kalau Anda menekan tombol WhatsApp. Percakapannya mengikuti kebijakan WhatsApp." },
         { term: "Google Tag Manager", text: "Dipakai untuk mengukur kunjungan dan klik tombol. Google bisa menyimpan cookie di browser Anda." },
         { term: "Google Maps", text: "Menampilkan peta kantor di beranda dan bisa menyimpan cookie dari Google." },

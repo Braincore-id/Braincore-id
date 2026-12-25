@@ -39,7 +39,8 @@ export const privacy: PrivacyText = {
     {
       title: "Other services on this site",
       items: [
-        { term: "Netlify", text: "Hosts this site and stores contact form submissions." },
+        { term: "Cloudflare", text: "Hosts this site and forwards contact form submissions to our email." },
+        { term: "Google (Gmail)", text: "Stores the emails from the contact form." },
         { term: "WhatsApp", text: "Used if you press a WhatsApp button. The conversation is covered by WhatsApp's own policy." },
         { term: "Google Tag Manager", text: "Used to measure visits and button clicks. Google may store cookies in your browser." },
         { term: "Google Maps", text: "Shows the office map on the homepage and may store Google cookies." },
