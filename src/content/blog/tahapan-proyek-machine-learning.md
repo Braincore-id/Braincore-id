@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/tahapan-proyek-machine-learning.webp"
   alt: "Berapa lama proyek machine learning? Tahapan data, model, dan uji"
+author:
+  name: "Eric Julianto"
+  url: "https://algonacci.github.io/"
+  newTab: true
 variant: "current"
 card:
   image:

@@ -28,7 +28,7 @@ const first = lead && meta(lead);
     </a>
     <div class="col-span-4 md:col-span-5">
       <p class="text-2xs text-brand">
-        {first.current ? <>{t.blog.posted} <time datetime={first.published}>{first.date}</time> {t.blog.by} Braincore.id</> : <>{t.blog.posted} {first.date} {t.blog.by} {first.author.name}</>}
+        {first.current ? <>{t.blog.posted} <time datetime={first.published}>{first.date}</time> {t.blog.by} {first.author.name}</> : <>{t.blog.posted} {first.date} {t.blog.by} {first.author.name}</>}
       </p>
       <Heading class="mt-3 text-title"><a href={first.href} class="hover:text-brand">{first.title}</a></Heading>
       <p class="mt-4 font-serif text-lg leading-relaxed">
@@ -51,7 +51,7 @@ const first = lead && meta(lead);
       return (
         <li class="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-x-5 py-6 sm:grid-cols-[9rem_minmax(0,1fr)_8rem] sm:gap-x-8">
           <p class="col-span-2 text-2xs text-brand sm:col-span-1 sm:pt-1">
-            {m.current ? <>{t.blog.posted} <time datetime={m.published}>{m.date}</time> {t.blog.by} Braincore.id</> : <>{t.blog.posted} {m.date} {t.blog.by} {m.author.name}</>}
+            {m.current ? <>{t.blog.posted} <time datetime={m.published}>{m.date}</time> {t.blog.by} {m.author.name}</> : <>{t.blog.posted} {m.date} {t.blog.by} {m.author.name}</>}
           </p>
           <div class="mt-2 min-w-0 sm:mt-0">
             <Heading class="text-xl leading-snug"><a href={m.href} class="hover:text-brand">{m.title}</a></Heading>

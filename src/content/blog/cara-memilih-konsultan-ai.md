@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/cara-memilih-konsultan-ai.webp"
   alt: "Cara memilih konsultan AI untuk bisnis, dengan daftar evaluasi mitra"
+author:
+  name: "Eric Julianto"
+  url: "https://algonacci.github.io/"
+  newTab: true
 variant: "current"
 card:
   image:

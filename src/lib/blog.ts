@@ -13,7 +13,7 @@ export interface ArticleCard {
   image: { src: string; width: number; height: number };
   published: string;
   current: boolean;
-  author: { name: string; url: string; newTab: boolean };
+  author: { name: string; url?: string; newTab: boolean };
 }
 
 // Newest first; `order` breaks ties between articles published on the same day.

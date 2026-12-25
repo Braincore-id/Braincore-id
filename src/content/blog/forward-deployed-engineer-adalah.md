@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/forward-deployed-engineer-adalah.webp"
   alt: "Apa itu Forward Deployed Engineer? Peran, tugas, dan cara kerjanya"
+author:
+  name: "Eric Julianto"
+  url: "https://algonacci.github.io/"
+  newTab: true
 variant: "current"
 articleContent: true
 card:

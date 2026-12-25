@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/analisis-sentimen-python.webp"
   alt: "Garis mendatar yang diurutkan dari kata berbobot positif ke negatif di kedua sisi sebuah sumbu"
+author:
+  name: "Eric Julianto"
+  url: "https://algonacci.github.io/"
+  newTab: true
 variant: "current"
 articleContent: true
 card:

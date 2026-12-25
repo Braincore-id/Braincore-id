@@ -19,7 +19,7 @@ export interface ArticleView {
   html: string;
   published: string;
   current: boolean;
-  author: { name: string; url: string; newTab: boolean };
+  author: { name: string; url?: string; newTab: boolean };
   organization: boolean;
   titleInBody: boolean;
 }
@@ -94,7 +94,7 @@ const jsonLd = [
         datePublished: data.published,
         dateModified: data.published,
         inLanguage: t.inLanguage,
-        author: { "@id": "https://braincore.id/#organization" },
+        author: data.author.name === "Braincore.id" ? { "@id": "https://braincore.id/#organization" } : { "@type": "Person", name: data.author.name, url: data.author.url },
         publisher: { "@id": "https://braincore.id/#organization" },
       },
       {
@@ -131,7 +131,7 @@ const footer = current ? footers(text[lang].footer, lang).article : undefined;
           <div class="article mt-10" set:html={html} />
           <p class="mt-12 border-t border-rule pt-5 text-[0.95rem] text-brand">
             {t.blog.posted} {current ? <time datetime={data.published}>{date}</time> : date} {t.blog.by}
-            <a href={localize(data.author.url, lang)} target={data.author.newTab ? "_blank" : undefined} class="link">{data.author.name}</a>
+            {data.author.url ? <a href={localize(data.author.url, lang)} target={data.author.newTab ? "_blank" : undefined} class="link">{data.author.name}</a> : data.author.name}
           </p>
         </div>
         {withToc && (

@@ -25,7 +25,7 @@ const blog = defineCollection({
       height: z.number().int().default(630),
     }),
     author: z
-      .object({ name: z.string(), url: z.string(), newTab: z.boolean().default(false) })
+      .object({ name: z.string(), url: z.string().optional(), newTab: z.boolean().default(false) })
       .default({ name: "Braincore.id", url: "/", newTab: false }),
     variant: z.enum(["legacy", "current"]).default("legacy"),
     articleContent: z.boolean().default(false),

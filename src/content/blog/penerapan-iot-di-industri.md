@@ -12,6 +12,8 @@ cover:
 ogImage:
   src: "/static/images/blog/penerapan-iot-di-industri.webp"
   alt: "Membaca data meter air di lapangan, dengan ilustrasi meter air"
+author:
+  name: "Azzar Budiyanto"
 variant: "current"
 card:
   image:

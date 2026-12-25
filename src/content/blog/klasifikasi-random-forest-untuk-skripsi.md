@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/klasifikasi-random-forest-untuk-skripsi.webp"
   alt: "Random Forest untuk klasifikasi skripsi, dengan ilustrasi voting pohon"
+author:
+  name: "Safrizal Ardana Ardiyansa"
+  url: "https://www.linkedin.com/in/safrizal"
+  newTab: true
 variant: "current"
 articleContent: true
 card:

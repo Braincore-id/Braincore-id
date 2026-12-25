@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/rag-ai-dokumen-perusahaan.webp"
   alt: "Tiga halaman dokumen dengan tiga potongan yang tersambung ke jawaban"
+author:
+  name: "Eric Julianto"
+  url: "https://algonacci.github.io/"
+  newTab: true
 variant: "current"
 articleContent: true
 card:

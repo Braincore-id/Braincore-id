@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/forecasting-arima-untuk-skripsi.webp"
   alt: "Forecasting dengan ARIMA untuk skripsi, dengan grafik evaluasi ramalan"
+author:
+  name: "Safrizal Ardana Ardiyansa"
+  url: "https://www.linkedin.com/in/safrizal"
+  newTab: true
 variant: "current"
 articleContent: true
 card:

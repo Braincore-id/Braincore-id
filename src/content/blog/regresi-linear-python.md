@@ -12,6 +12,10 @@ cover:
 ogImage:
   src: "/static/images/blog/regresi-linear-python.webp"
   alt: "Sebaran titik dengan garis regresi dan jarak residual tiap titik"
+author:
+  name: "Dian Alhusari"
+  url: "https://www.linkedin.com/in/dian-alhusari-2500b71b6"
+  newTab: true
 variant: "current"
 articleContent: true
 card:
