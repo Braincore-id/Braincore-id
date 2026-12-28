@@ -1,3 +1,5 @@
+import { track } from "./pageEvents";
+
 // Progressive enhancement only: every link and text stays reachable when this never runs.
 
 function disclosure(button: HTMLElement, panel: HTMLElement, onToggle?: (open: boolean) => void) {
@@ -64,13 +66,22 @@ if (viewer && typeof viewer.showModal === "function") {
   viewer.addEventListener("close", () => opener?.focus());
 }
 
-// Events for GTM; nothing here is needed for the links and the form to work.
-const track = (event: string, detail: Record<string, string>) => {
-  const w = window as unknown as { dataLayer?: object[] };
-  (w.dataLayer ??= []).push({ event, page_path: location.pathname, ...detail });
-};
+// The two older event names stay because GTM triggers may use them; pageEvents.ts adds wa_click and cta_click.
 document.addEventListener("click", (event) => {
   const link = (event.target as Element).closest<HTMLAnchorElement>('a[href*="api.whatsapp.com"]');
   if (link) track("whatsapp_click", { placement: link.closest("section[id]")?.id ?? "footer", link_text: link.textContent!.trim() });
 });
-document.querySelector("[data-contact-form]")?.addEventListener("submit", () => track("contact_form_submit", { placement: "contact" }));
+const SENT_FROM = "contact-form-page";
+document.querySelector("[data-contact-form]")?.addEventListener("submit", () => {
+  track("contact_form_submit", { placement: "contact" });
+  try {
+    sessionStorage.setItem(SENT_FROM, location.pathname);
+  } catch {}
+});
+try {
+  const page_path = sessionStorage.getItem(SENT_FROM);
+  if (page_path) {
+    sessionStorage.removeItem(SENT_FROM);
+    if (/^\/(?:terima-kasih|en\/thank-you)\/?$/.test(location.pathname)) track("form_submit", { page_path, form_name: "contact" });
+  }
+} catch {}
