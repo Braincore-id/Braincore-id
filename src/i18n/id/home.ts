@@ -32,7 +32,7 @@ export const home: HomeText = {
   },
   hero: {
     title: "Konsultan AI Indonesia untuk Bisnis dan Riset",
-    lead: "Kami membantu bisnis dan institusi merancang, membangun, dan menjalankan sistem AI, machine learning, dan IoT sampai dipakai oleh timnya.",
+    lead: "Kami meninjau data Anda, melatih model machine learning, dan memasangnya di server. Untuk proyek IoT, kami juga merakit perangkat dan menghubungkannya ke aplikasi Anda.",
     cta: { label: "Diskusikan proyek", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin mendiskusikan proyek AI untuk perusahaan/institusi saya." },
     secondary: { label: "Lihat portfolio", href: "#portfolio" },
   },
@@ -45,18 +45,18 @@ export const home: HomeText = {
     kicker: "Tentang Braincore.id",
     background: "Latar Belakang",
     paragraphs: [
-      "Braincore.id dibentuk karena kami sadar bahwa implementasi teknologi kecerdasan buatan di Indonesia masih sangat minim meskipun hampir semua orang menggunakan gadget seperti handphone.",
-      "Braincore.id hadir untuk menawarkan solusi berupa jasa konsultasi dan pengerjaan proyek berbasis kecerdasan buatan dalam berbagai bidang khususnya pada bidang edukasi.",
+      "Braincore.id berdiri untuk membantu orang di Indonesia memahami dan menggunakan AI dalam pekerjaan sehari-hari.",
+      "Kami menyediakan konsultasi dan mengembangkan sistem AI untuk berbagai bidang, terutama pendidikan.",
     ],
-    vision: "Visi kami adalah mempersiapkan masyarakat memasuki era revolusi industri digital dan mengenalkan teknologi kecerdasan buatan kepada masyarakat luas. Misi kami adalah:",
+    vision: "Kami ingin lebih banyak orang bisa menggunakan AI secara bertanggung jawab.",
     missions: [
-      "Membuat produk kecerdasan buatan dengan rasa tanggung jawab yang mampu bersaing di dunia teknologi.",
+      "Mengembangkan produk AI dengan mempertimbangkan dampaknya bagi pengguna.",
       "Mengedukasi masyarakat tentang penggunaan teknologi kecerdasan buatan dalam kehidupan sehari-hari.",
     ],
   },
   services: {
     title: "Layanan",
-    text: "Mulai dari salah satu dari tiga layanan ini. Daftar lengkapnya ada di bawah.",
+    text: "Anda bisa mulai dengan konsultasi gratis lewat chat untuk membahas masalah dan data yang tersedia.",
     offers: [
       { title: "Konsultasi AI", text: "Bahas masalah, data, dan rencana kerja sebelum Anda mengeluarkan biaya pengembangan. Mulai gratis lewat chat.", href: "/consultation" },
       { title: "Pembuatan sistem AI", text: "Model machine learning, computer vision, dan NLP, dari pengolahan data sampai terpasang di server.", href: "/jasa-machine-learning" },
