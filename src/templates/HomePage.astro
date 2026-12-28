@@ -41,6 +41,10 @@ const jsonLd = [
           "@id": "https://braincore.id/#organization",
         },
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: h.faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+      },
     ],
   },
 ];
@@ -187,6 +191,45 @@ const paperDate = (date: string) => date.replace(/^[A-Za-z]+/, (month) => t.publ
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section id="kebutuhan" aria-labelledby="needs-title" class="border-t border-rule py-section">
+    <div class="wrap">
+      <div class="grid-12 gap-y-3">
+        <h2 id="needs-title" class="col-span-4 text-title md:col-span-5">{h.needs.title}</h2>
+        <p class="col-span-4 max-w-md md:col-span-5 md:col-start-7 md:pt-2">{h.needs.text}</p>
+      </div>
+      <ul class="rule-list mt-10 border-y border-rule md:mt-14">
+        {h.needs.items.map((item) => (
+          <li class="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[minmax(0,14rem)_1fr_1fr] md:py-7">
+            <h3 class="text-xl leading-snug">{item.who}</h3>
+            <p class="font-serif text-lg leading-relaxed">{item.need}</p>
+            <div>
+              <p class="leading-relaxed text-brand">{item.service}</p>
+              <a href={l(item.link.href)} class="link inline-flex min-h-11 items-center">{item.link.label}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="panduan" aria-labelledby="guide-title" class="bg-mist py-section">
+    <div class="wrap grid-12 gap-y-8">
+      <div class="col-span-4 md:col-span-4">
+        <h2 id="guide-title" class="text-title">{h.guide.title}</h2>
+        <p class="mt-4 max-w-sm">{h.guide.text}</p>
+        <a href={h.guide.article.href} class="link mt-3 inline-flex min-h-11 items-center">{h.guide.article.label}</a>
+      </div>
+      <div class="rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+        {h.guide.criteria.map((item) => (
+          <div class="py-6">
+            <h3 class="text-xl leading-snug">{item.title}</h3>
+            <p class="mt-2 max-w-[58ch] font-serif text-lg leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

@@ -118,6 +118,29 @@ export const home: HomeText = {
       },
     ],
   },
+  needs: {
+    title: "AI consulting for different needs",
+    text: "Find the situation closest to your team's, then start with the service we suggest.",
+    items: [
+      { who: "Startups and product teams", need: "An AI prototype runs on a laptop but is not connected to your app or user data yet.", service: "Our engineers work with your team until the feature ships.", link: { label: "Forward Deployed Engineer", href: "/fde" } },
+      { who: "Companies and public agencies", need: "People still read, count, or check photos and documents by hand, over and over.", service: "A computer vision, machine learning, or NLP project with the scope agreed up front.", link: { label: "Machine learning services", href: "/jasa-machine-learning" } },
+      { who: "Operations and field teams", need: "Data has to come from equipment, sensors, or sites that no system is connected to.", service: "Device assembly, programming, and maintenance.", link: { label: "IoT development services", href: "/jasa-pengembangan-iot" } },
+      { who: "Universities and research teams", need: "A method needs testing, and the results have to stand up to examiners or reviewers.", service: "Joint research, with a list of publications you can check.", link: { label: "Braincore publications", href: "/publication" } },
+      { who: "Small businesses and individuals", need: "You want to find out whether AI suits your problem at all.", service: "Start with a consultation by chat, free of charge.", link: { label: "Consultation options", href: "/consultation" } },
+    ],
+  },
+  guide: {
+    title: "How to choose an AI consultant for your business",
+    text: "Take these five questions to every consultant you talk to, including us.",
+    criteria: [
+      { title: "Where is the data stored, and where does the model run?", text: "Your own server gives you control over the data, but you maintain the hardware. The cloud is quicker to set up, but data leaves the company network. Decide which data may leave before you discuss models." },
+      { title: "How is accuracy measured?", text: "Ask for tests on examples from your own work that were not used to train the model. Agree on which mistakes hurt most, because a single accuracy figure can hide the expensive ones." },
+      { title: "What happens after the demo?", text: "A good demo is not always ready for daily use. Ask how it will be installed in your system, what people see when the model is unsure, and who fixes it when the data changes." },
+      { title: "Who owns the code, the model, and the training data?", text: "Write down in the agreement what gets handed over: source code, model files, labeled data, and instructions for running it." },
+      { title: "What evidence of past work can you check?", text: "Ask for an example with a problem similar to yours. For us, you can start with the portfolio and publications on this page." },
+    ],
+    article: { label: "Read the full guide", href: "/en/blog/how-to-choose-an-ai-consultant" },
+  },
   algoNetwork: {
     title: "Explore the Algo Network units",
     units: {
@@ -202,6 +225,22 @@ export const home: HomeText = {
     text: "Questions people often ask us",
     items: [
       {
+        q: "How long does an AI proof of concept take?",
+        a: "It depends on how ready the data is and how the results will be tested. After we see a sample of your data, we give separate estimates for data checks, model building, testing, and rollout. Projects with clean data and one clear decision to support are usually quicker to evaluate.",
+      },
+      {
+        q: "How is company data kept safe during a consultation?",
+        a: "For early talks, a sample with details masked or made-up data is enough. If the project goes ahead, we first agree on which data is needed, who may access it, and which environment the system will run in.",
+      },
+      {
+        q: "Can AI be connected to our existing internal systems?",
+        a: "Yes. We review the apps, APIs, or prototypes you have to see what can be reused and which integrations are needed. If you need engineers inside your team, we offer the Forward Deployed Engineer service.",
+      },
+      {
+        q: "How much does an AI consultant at Braincore cost?",
+        a: "Consultation by chat is free. A video session for students and individuals is Rp 150,000 per session. Building a machine learning model costs Rp 1,000,000 per project, and deployment costs Rp 1,500,000 per app. Custom company projects are priced once the scope is agreed.",
+      },
+      {
         q: "What services does Braincore offer?",
         a: "Braincore offers AI consulting, AI training, and machine learning services. We focus on three areas: computer vision, natural language processing, and ML deployment.",
       },
@@ -210,16 +249,8 @@ export const home: HomeText = {
         a: "Any kind of business or organization can use Braincore's services, whether it already has experience with AI or is new to it. We are ready to help you develop the potential of AI in your business.",
       },
       {
-        q: "What sets Braincore's AI consulting apart?",
-        a: "Braincore's AI consulting provides AI solutions that fit your business needs and work well, backed by broad experience and knowledge in the field of AI.",
-      },
-      {
         q: "How does Braincore's AI training help?",
         a: "Braincore's AI training helps your employees or team build their skills and knowledge in using AI, so they can contribute more to the growth of your business.",
-      },
-      {
-        q: "What do Braincore's machine learning services focus on?",
-        a: "They focus on three areas: computer vision, natural language processing, and ML deployment, with the goal of helping you make better use of AI in your business.",
       },
     ],
   },

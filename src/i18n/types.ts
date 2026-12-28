@@ -64,6 +64,8 @@ export interface HomeText {
   proof: { title: string; papers: { label: string; note: string }; clients: { label: string; note: string } };
   about: { kicker: string; background: string; paragraphs: [string, string]; vision: string; missions: string[] };
   services: { title: string; text: string; offers: Offer[]; doors: (Offer & { label: string })[]; all: (count: number) => string; groups: ServiceGroup[] };
+  needs: { title: string; text: string; items: { who: string; need: string; service: string; link: NavLink }[] };
+  guide: { title: string; text: string; criteria: { title: string; text: string }[]; article: NavLink };
   algoNetwork: { title: string; units: Record<"orvix" | "omniflow" | "revolta" | "bizzagi" | "megalogic" | "ironline", string> };
   /** `rename` maps a work title or image alt in src/data/home.ts to this language. */
   portfolio: { title: string; rename: Record<string, string> };
@@ -94,6 +96,8 @@ export interface ServiceText {
   intro: { title: string; text: string; statement: string; body: string };
   steps: Step[];
   pricing: { text: string; plans: Plan[]; note: { title: string; text: string } };
+  /** Pages to read before contacting the team. */
+  prepare?: { title: string; links: Offer[] };
 }
 
 export interface FdeText {
@@ -102,7 +106,7 @@ export interface FdeText {
   breadcrumb: NavLink[];
   whatsapp: string;
   hero: { title: string; lead: string; text: string; cta: string };
-  offers: { title: string; intro: string; items: { title: string; text: string; items: string[] }[] };
+  offers: { title: string; intro: string; items: { title: string; text: string; items: string[] }[]; compare: { text: string; link: NavLink } };
   workflow: { title: string; text: string; steps: Step[] };
   projects: { title: string; items: { href: string; title: string; image: string; alt: string; text: string }[] };
   faq: { title: string; items: Faq[] };

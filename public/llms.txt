@@ -11,7 +11,7 @@
 
 ## Halaman penting
 
-- [Beranda](https://braincore.id/)
+- [Beranda](https://braincore.id/): Layanan menurut jenis tim, panduan memilih konsultan AI, dan pertanyaan umum tentang POC, keamanan data, integrasi, dan biaya.
 - [Publikasi dan riset](https://braincore.id/publication)
 - [Water Meter Dashboard](https://braincore.id/portfolio/water-meter-dashboard)
 - [Blog](https://braincore.id/blog)
@@ -69,7 +69,7 @@ Braincore is an AI consultant in Indonesia offering machine learning, computer v
 
 ### Key pages
 
-- [Home](https://braincore.id/en)
+- [Home](https://braincore.id/en): Services by type of team, how to choose an AI consultant, and common questions about proofs of concept, data security, integration, and cost.
 - [Publications and research](https://braincore.id/en/publication)
 - [Water Meter Dashboard](https://braincore.id/en/portfolio/water-meter-dashboard)
 - [Blog](https://braincore.id/en/blog)
