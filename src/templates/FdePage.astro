@@ -4,6 +4,7 @@ import ExternalIcon from "../components/ExternalIcon.astro";
 import LineArt from "../components/LineArt.astro";
 import Workflow from "../components/service/Workflow.astro";
 import { footers } from "../data/footer";
+import { organization } from "../data/organization";
 import { text } from "../i18n";
 import { absolute, localize, type Lang } from "../i18n/routes";
 import { fdeHero } from "../lib/compositions";
@@ -38,6 +39,7 @@ const jsonLd = [
           "@id": "https://braincore.id/#organization",
           name: "Braincore.id",
           url: "https://braincore.id/",
+          sameAs: organization(t.ui.organizationDescription).sameAs,
         },
       },
       {
