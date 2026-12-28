@@ -36,12 +36,12 @@ ARIMA assumes that values are related over time. The model does not automaticall
 
 Install the required packages in your Python environment.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Command to install scikit-learn and statsmodels"><code>python -m pip install scikit-learn statsmodels
+<pre class="article-code" tabindex="0" role="region" aria-label="Command to install scikit-learn and statsmodels"><code class="language-bash">python -m pip install scikit-learn statsmodels
 </code></pre>
 
 The code below resamples the weekly CO2 data to monthly values, interpolates the empty months, and uses the last 24 months as test data. The training data is used to fit the model, and the test data is used only for the final evaluation.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Python code example for ARIMA forecasting"><code>import numpy as np
+<pre class="article-code" tabindex="0" role="region" aria-label="Python code example for ARIMA forecasting"><code class="language-python">import numpy as np
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from statsmodels.datasets import co2
 from statsmodels.tsa.arima.model import ARIMA
