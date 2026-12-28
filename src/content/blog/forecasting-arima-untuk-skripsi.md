@@ -56,12 +56,12 @@ ARIMA mengasumsikan hubungan antarnilai dari waktu ke waktu. Model ini tidak sec
 
 Pasang paket yang diperlukan di lingkungan Python Anda.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Perintah pemasangan scikit-learn dan statsmodels"><code>python -m pip install scikit-learn statsmodels
+<pre class="article-code" tabindex="0" role="region" aria-label="Perintah pemasangan scikit-learn dan statsmodels"><code class="language-bash">python -m pip install scikit-learn statsmodels
 </code></pre>
 
 Kode berikut meresample data CO2 mingguan menjadi bulanan, menginterpolasi bulan yang kosong, lalu memakai 24 bulan terakhir sebagai data uji. Data latih dipakai untuk melatih model dan data uji hanya dipakai untuk evaluasi akhir.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Contoh kode Python forecasting dengan ARIMA"><code>import numpy as np
+<pre class="article-code" tabindex="0" role="region" aria-label="Contoh kode Python forecasting dengan ARIMA"><code class="language-python">import numpy as np
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from statsmodels.datasets import co2
 from statsmodels.tsa.arima.model import ARIMA

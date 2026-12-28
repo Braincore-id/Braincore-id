@@ -61,12 +61,12 @@ Gunakan pembagian berstrata agar proporsi kelas pada data latih dan uji tetap mi
 
 Pasang scikit-learn terlebih dahulu di lingkungan Python Anda.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Perintah pemasangan scikit-learn"><code>python -m pip install scikit-learn
+<pre class="article-code" tabindex="0" role="region" aria-label="Perintah pemasangan scikit-learn"><code class="language-bash">python -m pip install scikit-learn
 </code></pre>
 
 Kode berikut dapat dijalankan dari awal. Data breast cancer bawaan scikit-learn dipakai sebagai contoh karena sudah berlabel dan tersedia setelah paket terpasang. Kelasnya adalah malignant dan benign.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Contoh kode Python klasifikasi Random Forest"><code>from sklearn.datasets import load_breast_cancer
+<pre class="article-code" tabindex="0" role="region" aria-label="Contoh kode Python klasifikasi Random Forest"><code class="language-python">from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,

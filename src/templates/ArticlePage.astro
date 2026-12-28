@@ -1,4 +1,5 @@
 ---
+import { highlightArticle } from "../lib/highlight";
 import Base from "../layouts/Base.astro";
 import { footers } from "../data/footer";
 import { text } from "../i18n";
@@ -128,7 +129,7 @@ const footer = current ? footers(text[lang].footer, lang).article : undefined;
               </ol>
             </nav>
           )}
-          <div class="article mt-10" set:html={html} />
+          <div class="article mt-10" set:html={highlightArticle(html)} />
           <p class="mt-12 border-t border-rule pt-5 text-[0.95rem] text-brand">
             {t.blog.posted} {current ? <time datetime={data.published}>{date}</time> : date} {t.blog.by}
             {data.author.url ? <a href={localize(data.author.url, lang)} target={data.author.newTab ? "_blank" : undefined} class="link">{data.author.name}</a> : data.author.name}

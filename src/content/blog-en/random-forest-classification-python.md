@@ -41,12 +41,12 @@ Use a stratified split so the class proportions in the training and test data st
 
 First, install scikit-learn in your Python environment.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Command to install scikit-learn"><code>python -m pip install scikit-learn
+<pre class="article-code" tabindex="0" role="region" aria-label="Command to install scikit-learn"><code class="language-bash">python -m pip install scikit-learn
 </code></pre>
 
 You can run the code below from start to finish. It uses the breast cancer dataset built into scikit-learn because it is already labeled and available once the package is installed. The classes are malignant and benign.
 
-<pre class="article-code" tabindex="0" role="region" aria-label="Python code example for Random Forest classification"><code>from sklearn.datasets import load_breast_cancer
+<pre class="article-code" tabindex="0" role="region" aria-label="Python code example for Random Forest classification"><code class="language-python">from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
