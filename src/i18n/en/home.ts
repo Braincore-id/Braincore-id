@@ -35,7 +35,7 @@ export const home: HomeText = {
   },
   hero: {
     title: "AI Consulting and Project Development",
-    lead: "We help businesses and institutions design, build, and run AI, machine learning, and IoT systems that their teams actually use.",
+    lead: "We review your data, train machine learning models and deploy them on your servers. For IoT projects, we also assemble devices and connect them to your app.",
     cta: { label: "Discuss your project", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Hello, is this the Braincore.id admin? I would like to discuss an AI project for my company/institution." },
     secondary: { label: "See our work", href: "#portfolio" },
   },
@@ -48,18 +48,18 @@ export const home: HomeText = {
     kicker: "About Braincore.id",
     background: "Background",
     paragraphs: [
-      "We started Braincore.id because we saw how little artificial intelligence was being put to use in Indonesia, even though almost everyone carries a device like a smartphone.",
-      "Braincore.id offers consulting and project development services for AI-based work in many fields, especially education.",
+      "We started Braincore.id to help people in Indonesia understand AI and use it in their daily work.",
+      "We advise teams and build AI systems across several fields, with a focus on education.",
     ],
-    vision: "Our vision is to prepare people for the era of the digital industrial revolution and to introduce artificial intelligence to the wider public. Our mission is to:",
+    vision: "We want more people to be able to use AI responsibly.",
     missions: [
-      "Build AI products responsibly, products that can compete in the technology world.",
+      "Build AI products with their impact on users in mind.",
       "Teach people how artificial intelligence is used in everyday life.",
     ],
   },
   services: {
     title: "Services",
-    text: "Start with one of these three services. The full list is below.",
+    text: "Start with a free chat about the problem you want to solve and the data you have.",
     offers: [
       { title: "AI consulting", text: "Work through the problem, the data, and the plan before you spend on development. Start free by chat.", href: "/consultation" },
       { title: "AI system development", text: "Machine learning, computer vision, and NLP models, from preparing the data to running on a server.", href: "/jasa-machine-learning" },
