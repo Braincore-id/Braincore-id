@@ -47,5 +47,20 @@ const jsonLd = [
   <ServiceIntro {...c.intro} />
   <Workflow steps={c.steps} lang={lang} />
   <Pricing text={c.pricing.text} plans={c.pricing.plans} note={c.pricing.note} lang={lang} />
+  {c.prepare && (
+    <section aria-labelledby="prepare-title" class="border-t border-rule py-section">
+      <div class="wrap grid-12 gap-y-8">
+        <h2 id="prepare-title" class="col-span-4 text-title md:col-span-4">{c.prepare.title}</h2>
+        <ul class="rule-list col-span-4 border-y border-rule md:col-span-7 md:col-start-6">
+          {c.prepare.links.map((link) => (
+            <li class="py-5">
+              <h3 class="text-lg"><a href={localize(link.href, lang)} class="link">{link.title}</a></h3>
+              <p class="mt-1 max-w-[58ch] leading-relaxed text-brand">{link.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
   <ServiceFaq items={c.faq} lang={lang} />
 </Base>

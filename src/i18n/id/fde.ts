@@ -40,6 +40,7 @@ export const fde: FdeText = {
   offers: {
     title: "Apa yang bisa kami bangun?",
     intro: "Bawa alur kerja yang ingin diperbaiki, prototipe yang perlu dirilis, atau sistem yang perlu disambungkan.",
+    compare: { text: "Belum yakin perlu engineer di dalam tim atau cukup konsultasi?", link: { label: "Bandingkan layanan konsultan AI kami", href: "/#kebutuhan" } },
     items: [
       {
         title: "Implementasi AI",

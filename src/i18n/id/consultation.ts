@@ -52,6 +52,15 @@ export const consultation: ServiceText = {
     { title: "Deployment", text: "Proses <i>deployment</i> solusi kecerdasan buatan ke tahap <i>production</i>" },
     { title: "Revisi", text: "Serah terima pengerjaan beserta revisi dan pemeliharaan solusi kecerdasan buatan" },
   ],
+  prepare: {
+    title: "Baca dulu sebelum konsultasi",
+    links: [
+      { title: "Panduan memilih konsultan AI", text: "Lima pertanyaan tentang data, akurasi, dan serah terima untuk dibawa ke sesi pertama.", href: "/#panduan" },
+      { title: "Forward Deployed Engineer", text: "Pilihan untuk tim yang sudah tahu apa yang ingin dibangun dan butuh engineer di dalam timnya.", href: "/fde" },
+      { title: "Contoh proyek: Water Meter Dashboard", text: "Dashboard pembacaan meter air dari gambar yang kami kerjakan untuk ITHB.", href: "/portfolio/water-meter-dashboard" },
+      { title: "Contoh proyek: Monitoring Endapan Tambak Udang", text: "Pemantauan endapan tambak untuk menjadwalkan pembersihan, dikerjakan untuk Indmira.", href: "/portfolio/monitoring-endapan-tambak-udang" },
+    ],
+  },
   pricing: {
     text: "Harga terjangkau dengan isi paket yang jelas. Mulai gratis lewat chat, lanjut ke sesi video atau proyek khusus kalau perlu.",
     plans: [

@@ -31,7 +31,7 @@ export const home: HomeText = {
     },
   },
   hero: {
-    title: "Jasa Konsultasi dan Pengerjaan Proyek AI",
+    title: "Konsultan AI Indonesia untuk Bisnis dan Riset",
     lead: "Kami membantu bisnis dan institusi merancang, membangun, dan menjalankan sistem AI, machine learning, dan IoT sampai dipakai oleh timnya.",
     cta: { label: "Diskusikan proyek", href: "https://api.whatsapp.com/send?phone=6281299851170&text=Halo, dengan Admin Braincore.id? Saya ingin mendiskusikan proyek AI untuk perusahaan/institusi saya." },
     secondary: { label: "Lihat portfolio", href: "#portfolio" },
@@ -114,6 +114,29 @@ export const home: HomeText = {
         ],
       },
     ],
+  },
+  needs: {
+    title: "Konsultan AI untuk kebutuhan yang berbeda",
+    text: "Cari kondisi yang paling mirip dengan tim Anda, lalu mulai dari layanan yang disarankan.",
+    items: [
+      { who: "Startup dan tim produk", need: "Prototipe AI sudah jalan di laptop, tetapi belum tersambung ke aplikasi dan data pengguna.", service: "Engineer kami bekerja bersama tim Anda sampai fitur itu dirilis.", link: { label: "Forward Deployed Engineer", href: "/fde" } },
+      { who: "Perusahaan dan instansi", need: "Ada pekerjaan berulang yang masih dibaca, dihitung, atau diperiksa manual dari foto dan dokumen.", service: "Proyek computer vision, machine learning, atau NLP dengan cakupan yang disepakati di awal.", link: { label: "Jasa Machine Learning", href: "/jasa-machine-learning" } },
+      { who: "Operasional dan lapangan", need: "Data harus diambil dari alat, sensor, atau lokasi yang belum terhubung ke sistem.", service: "Perakitan perangkat, program, dan pemeliharaannya.", link: { label: "Jasa Pengembangan IoT", href: "/jasa-pengembangan-iot" } },
+      { who: "Kampus dan tim riset", need: "Metode perlu diuji dan hasilnya harus bisa dipertanggungjawabkan di depan penguji atau reviewer.", service: "Riset bersama, dengan daftar publikasi yang bisa Anda periksa.", link: { label: "Publikasi Braincore", href: "/publication" } },
+      { who: "UMKM dan individu", need: "Baru ingin tahu apakah masalahnya cocok diselesaikan dengan AI.", service: "Mulai dari konsultasi lewat chat, gratis.", link: { label: "Pilihan konsultasi", href: "/consultation" } },
+    ],
+  },
+  guide: {
+    title: "Panduan memilih konsultan AI untuk bisnis",
+    text: "Bawa lima pertanyaan ini ke setiap calon konsultan, termasuk ke kami.",
+    criteria: [
+      { title: "Di mana data disimpan dan model dijalankan?", text: "Server sendiri memberi kendali atas data, tetapi Anda yang merawat perangkatnya. Cloud lebih cepat disiapkan, tetapi data keluar dari jaringan perusahaan. Tentukan data mana yang boleh keluar sebelum membahas model." },
+      { title: "Bagaimana akurasinya diukur?", text: "Minta pengujian memakai contoh dari pekerjaan Anda yang tidak dipakai saat melatih model. Sepakati juga kesalahan mana yang paling merugikan, karena satu angka akurasi bisa menutupi kesalahan yang mahal." },
+      { title: "Apa yang terjadi setelah demo?", text: "Demo yang bagus belum tentu siap dipakai. Tanyakan cara memasangnya di sistem Anda, apa yang tampil saat model ragu, dan siapa yang memperbaikinya ketika bentuk data berubah." },
+      { title: "Siapa pemilik kode, model, dan data latih?", text: "Tulis di perjanjian apa saja yang diserahkan: kode sumber, file model, data yang sudah dilabeli, dan dokumentasi cara menjalankannya." },
+      { title: "Bukti kerja apa yang bisa diperiksa?", text: "Minta contoh yang masalahnya mirip dengan milik Anda. Dari kami, Anda bisa mulai dari portfolio dan publikasi di halaman ini." },
+    ],
+    article: { label: "Baca panduan lengkapnya", href: "/blog/cara-memilih-konsultan-ai" },
   },
   algoNetwork: {
     title: "Jelajahi unit Algo Network",
@@ -199,6 +222,22 @@ export const home: HomeText = {
     text: "Kumpulan pertanyaan yang sering ditanyakan",
     items: [
       {
+        q: "Berapa lama uji coba (POC) proyek AI?",
+        a: "Tergantung kesiapan data dan cara hasilnya diuji. Setelah melihat contoh data Anda, kami memberi perkiraan terpisah untuk pemeriksaan data, pembuatan model, pengujian, dan penerapan. Proyek dengan data yang rapi dan satu keputusan yang jelas biasanya lebih cepat dinilai.",
+      },
+      {
+        q: "Bagaimana keamanan data perusahaan saat konsultasi?",
+        a: "Untuk pembicaraan awal, cukup kirim contoh data yang sudah disamarkan atau data buatan. Kalau proyek berlanjut, kita sepakati dulu data apa yang diperlukan, siapa yang boleh mengaksesnya, dan di lingkungan mana sistem akan dijalankan.",
+      },
+      {
+        q: "Bisakah AI dihubungkan ke sistem internal yang sudah ada?",
+        a: "Bisa. Kami meninjau aplikasi, API, atau prototipe yang ada untuk menentukan bagian yang bisa dipakai kembali dan integrasi yang diperlukan. Untuk pekerjaan yang membutuhkan engineer di dalam tim Anda, tersedia layanan Forward Deployed Engineer.",
+      },
+      {
+        q: "Berapa biaya konsultan AI di Braincore?",
+        a: "Konsultasi lewat chat gratis. Sesi video untuk pelajar dan individu Rp150.000 per sesi. Pembuatan model machine learning Rp1.000.000 per proyek dan deployment Rp1.500.000 per aplikasi. Proyek khusus perusahaan dihitung setelah cakupannya disepakati.",
+      },
+      {
         q: "Apa saja layanan yang ditawarkan oleh Braincore?",
         a: "Braincore menyediakan layanan konsultasi AI, pelatihan AI, dan jasa machine learning. Kami fokus pada tiga aspek, yaitu computer vision, natural language processing, dan ML deployment.",
       },
@@ -207,16 +246,8 @@ export const home: HomeText = {
         a: "Layanan Braincore dapat digunakan oleh berbagai jenis bisnis atau organisasi, baik yang sudah mempunyai pengalaman dalam penggunaan teknologi AI maupun yang masih awam. Kami siap membantu mengembangkan potensi AI pada bisnis Anda.",
       },
       {
-        q: "Apa keunggulan dari layanan konsultasi AI yang ditawarkan oleh Braincore?",
-        a: "Layanan konsultasi AI yang ditawarkan oleh Braincore memiliki keunggulan dalam menyediakan solusi AI yang tepat dan efektif untuk kebutuhan bisnis Anda, dengan menggabungkan pengalaman dan pengetahuan yang luas dalam bidang AI.",
-      },
-      {
         q: "Apa manfaat dari pelatihan AI yang disediakan oleh Braincore?",
         a: "Pelatihan AI yang disediakan oleh Braincore dapat membantu meningkatkan kemampuan dan pengetahuan karyawan atau tim Anda dalam penggunaan teknologi AI, sehingga dapat memberikan kontribusi yang lebih besar terhadap perkembangan bisnis Anda.",
-      },
-      {
-        q: "Apa yang menjadi fokus dari jasa machine learning yang ditawarkan oleh Braincore?",
-        a: "Fokus dari jasa machine learning yang ditawarkan oleh Braincore adalah pada tiga aspek, yaitu computer vision, natural language processing, dan ML deployment, dengan tujuan membantu mengoptimalkan penggunaan teknologi AI dalam bisnis Anda.",
       },
     ],
   },

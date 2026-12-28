@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
   const english: SitemapEntry[] = [];
   for (const entry of entries) {
     const en = (await pairOf(entry.path))?.en;
-    if (en) english.push({ ...entry, path: en, lastmod: englishLastmod });
+    if (en) english.push({ ...entry, path: en, lastmod: entry.lastmod && entry.lastmod > englishLastmod ? entry.lastmod : englishLastmod });
   }
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...entries, ...english].map(url).join("\n")}\n</urlset>\n`;
   return new Response(body, { headers: { "Content-Type": "application/xml" } });

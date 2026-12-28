@@ -53,6 +53,15 @@ export const consultation: ServiceText = {
     { title: "Deployment", text: "We <i>deploy</i> the AI solution to <i>production</i>" },
     { title: "Revisions", text: "We hand over the work, with revisions and maintenance of the AI solution" },
   ],
+  prepare: {
+    title: "Read this before your consultation",
+    links: [
+      { title: "How to choose an AI consultant", text: "Five questions about data, accuracy, and handover to bring to the first session.", href: "/#panduan" },
+      { title: "Forward Deployed Engineer", text: "For teams that already know what they want to build and need engineers on the inside.", href: "/fde" },
+      { title: "Example project: Water Meter Dashboard", text: "A dashboard that reads water meters from images, built for ITHB.", href: "/portfolio/water-meter-dashboard" },
+      { title: "Example project: Shrimp Pond Sediment Monitoring", text: "Tracks pond sediment to schedule cleaning, built for Indmira.", href: "/portfolio/monitoring-endapan-tambak-udang" },
+    ],
+  },
   pricing: {
     text: "Affordable prices, with what you get spelled out. Start free by chat, then move to a video session or a custom project if you need one.",
     plans: [
