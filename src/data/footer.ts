@@ -7,7 +7,7 @@ export interface FooterLink {
   label: string;
 }
 
-export type SocialNetwork = "instagram" | "linkedin" | "twitter";
+export type SocialNetwork = "instagram" | "tiktok" | "linkedin" | "twitter";
 
 export interface FooterProps {
   lang?: Lang;
@@ -20,6 +20,7 @@ export interface FooterProps {
 
 export const socialLinks: Record<SocialNetwork, { href: string; label: string }> = {
   instagram: { href: "https://www.instagram.com/braincore.id/", label: "Instagram" },
+  tiktok: { href: "https://www.tiktok.com/@braincore.id", label: "TikTok" },
   linkedin: { href: "https://www.linkedin.com/company/braincore-id", label: "LinkedIn" },
   twitter: { href: "https://twitter.com/braincore_id", label: "Twitter" },
 };
@@ -42,7 +43,7 @@ export function footers(text: FooterText, lang: Lang): Record<FooterVariant, Foo
       ...(withRobotics ? [link("/#services", text.services.robotics)] : []),
     ],
   });
-  const social = (socialText = text.socialText, networks: SocialNetwork[] = ["instagram", "linkedin"]) => ({ title: text.socialTitle, text: socialText, networks });
+  const social = (socialText = text.socialText, networks: SocialNetwork[] = ["instagram", "tiktok", "linkedin", "twitter"]) => ({ title: text.socialTitle, text: socialText, networks });
   const research = {
     title: text.shortcuts,
     items: [link("/", text.links.home), link("/#about", text.links.about), link("/publication", text.links.publication), link("/blog", text.links.blog)],
@@ -52,7 +53,7 @@ export function footers(text: FooterText, lang: Lang): Record<FooterVariant, Foo
     default: base,
     home: { ...base, algoNetwork: "home_footer" },
     fde: { ...base, algoNetwork: "fde_footer" },
-    service: { ...base, social: social(undefined, ["instagram", "linkedin", "twitter"]) },
+    service: base,
     article: { ...base, services: ourServices(false), social: social(text.articleSocialText) },
     publication: {
       ...base,

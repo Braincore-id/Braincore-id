@@ -27,6 +27,8 @@ export const organization = (description: string) => ({
   },
   "sameAs": [
     "https://www.instagram.com/braincore.id/",
-    "https://www.linkedin.com/company/braincore-id"
+    "https://www.tiktok.com/@braincore.id",
+    "https://www.linkedin.com/company/braincore-id",
+    "https://twitter.com/braincore_id"
   ]
 });

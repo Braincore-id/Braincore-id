@@ -44,7 +44,7 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
       <ul class="mt-3 flex gap-2">
         {social.networks.map((network) => (
           <li>
-            <a class="inline-flex size-11 items-center justify-center rounded-sm border border-rule-dark text-white transition-colors duration-150 hover:border-haze hover:bg-white/5" href={socialLinks[network].href} aria-label={t.socialLabel(socialLinks[network].label)}>
+            <a class="inline-flex size-11 items-center justify-center rounded-sm border border-rule-dark text-white transition-colors duration-150 hover:border-haze hover:bg-white/5" href={socialLinks[network].href} target="_blank" rel="noopener noreferrer" aria-label={t.socialLabel(socialLinks[network].label)}>
               <SocialIcon network={network} />
             </a>
           </li>
