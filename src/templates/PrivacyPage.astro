@@ -21,6 +21,7 @@ const path = localize("/kebijakan-privasi", lang);
           <h2 class="col-span-4 text-xl md:col-span-4">{section.title}</h2>
           <div class="col-span-4 max-w-[62ch] md:col-span-8">
             {section.paragraphs?.map((paragraph) => <p class="not-first:mt-4">{paragraph}</p>)}
+            {section.optOut && <a class="link mt-4 inline-block" href="https://tools.google.com/dlpage/gaoptout">{section.optOut}</a>}
             {section.items && (
               <dl class="space-y-4">
                 {section.items.map((item) => (

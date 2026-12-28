@@ -72,7 +72,7 @@ const related = [
 ---
 
 
-<Base seo={f.seo} jsonLd={jsonLd} organization={false} viewport="width=device-width, initial-scale=1" analytics="fde" footer={footers(t.footer, lang).fde} current={path} lang={lang} path={path}>
+<Base seo={f.seo} jsonLd={jsonLd} organization={false} viewport="width=device-width, initial-scale=1" footer={footers(t.footer, lang).fde} current={path} lang={lang} path={path}>
   <section aria-labelledby="fde-title" class="on-dark relative isolate overflow-hidden bg-navy text-white [&_h1]:text-display">
     <LineArt art={art.narrow} animate class="block h-auto w-full md:hidden" />
     <div class="wrap grid-12 md:min-h-[38rem] lg:min-h-[42rem]">
@@ -149,6 +149,7 @@ const related = [
     </div>
   </section>
 
+  <p class="wrap pb-8">{lang === "id" ? "Biaya engineer ditentukan per proyek." : "We quote engineering fees per engagement."} <a class="link" href={l("/ketentuan-layanan")}>{lang === "id" ? "Ketentuan layanan" : "Service terms"}</a></p>
   <section aria-labelledby="diskusi-proyek" class="on-dark bg-navy py-section-sm text-white">
     <div class="wrap grid-12 items-end gap-y-8">
       <div class="col-span-4 md:col-span-8">

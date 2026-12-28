@@ -57,6 +57,7 @@ const algoNetworkHref = `https://algonetwork.id/?utm_source=braincore.id&utm_med
       <p class="flex flex-wrap items-center gap-x-6">
         <span>&copy; 2026 <strong class="font-medium text-white">Braincore.id</strong>. {t.rights}</span>
         <a class="link inline-flex min-h-11 items-center" href={localize("/kebijakan-privasi", lang)}>{t.privacy}</a>
+        <a class:list={["link inline-flex min-h-11 items-center"]} href={localize("/ketentuan-layanan", lang)}>{lang === "id" ? "Ketentuan layanan" : "Service terms"}</a>
       </p>
       <a class="inline-flex min-h-11 items-center gap-2.5 text-white hover:text-sky" href={algoNetworkHref}>
         <img src="/static/images/algo-network/algo-network-white.svg" width="20" height="20" alt="" loading="lazy" />

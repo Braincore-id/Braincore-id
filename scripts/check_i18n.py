@@ -224,6 +224,15 @@ def check(base, dist):
     def entries(root):
         return [tuple((child.tag, (child.text or "").strip()) for child in u) for u in ET.parse(root / "sitemap.xml").getroot().iter(f"{ns}url")]
 
+    containers = set()
+    for _, page in new.values():
+        for src in page.scripts:
+            if src.startswith("/") and src not in containers:
+                bundle = dist / src.lstrip("/")
+                if bundle.is_file() and "GTM-WGN3M4N" in bundle.read_text():
+                    containers.add(src)
+        page.analytics.extend(src for src in page.scripts if src in containers)
+
     new_entries = entries(dist)
     base_entries = entries(base) if base else [e for e in new_entries if not is_en(urlsplit(dict(e)[f"{ns}loc"]).path)]
     new_locs = [dict(e)[f"{ns}loc"] for e in new_entries]
@@ -350,13 +359,15 @@ def check(base, dist):
         # EN-07 and EN-08.
         if [(f["method"], f["action"], f["netlify"], f["fields"]) for f in page.forms] != [(f["method"], pairs.get(f["action"], f["action"]), f["netlify"], f["fields"]) for f in new[id_url][1].forms]:
             bad("EN-07", f"{en_url} forms differ from {id_url}")
+        if len(page.analytics) != 1 or page.analytics[0] not in containers:
+            bad("EN-08", f"{en_url} needs exactly one bundled GTM loader")
         if page.analytics != new[id_url][1].analytics:
             bad("EN-08", f"{en_url} analytics differ from {id_url}")
     evidence["EN-04"] = f"{checked_texts} text blocks, attributes, meta and JSON-LD strings scanned on {len(pairs)} English pages, no em dash"
     evidence["EN-05"] = f"number sets match on {len(pairs)} pairs (code blocks excluded; exceptions in i18n-exceptions.json)"
     evidence["EN-07"] = f"forms match on {len(pairs)} pairs"
     with_gtm = sum(1 for en_url in pairs.values() if new[en_url][1].analytics)
-    evidence["EN-08"] = f"GTM and analytics snippets identical on {len(pairs)} pairs ({with_gtm} carry GTM, the rest have none in either language, as in the base build)"
+    evidence["EN-08"] = f"GTM loader matches on {with_gtm} of {len(pairs)} pairs"
     evidence["SEO"] = "lang en, self canonical, og:locale en_US, title <= 60, description 120-160, one h1, unique titles"
     evidence["JSON-LD"] = "same types per pair, FAQPage equals visible questions, Organization equal except description, breadcrumb starts at Home /en"
 

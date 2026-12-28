@@ -20,9 +20,10 @@ export const privacy: PrivacyText = {
     twitter: { card: "summary_large_image", url: "https://braincore.id/kebijakan-privasi", title: "Kebijakan Privasi | Braincore.id", description: "Data apa yang diterima Braincore lewat form kontak dan WhatsApp, dipakai untuk apa, disimpan berapa lama, dan cara meminta datanya dihapus.", image: "https://braincore.id/static/images/banner.webp" },
   },
   title: "Kebijakan Privasi",
-  updated: "Berlaku sejak 24 Desember 2026",
+  updated: "Berlaku sejak 28 Desember 2026",
   intro: "Halaman ini menjelaskan data yang diterima PT Algonacci Sobat Nusantara, pengelola Braincore.id, ketika Anda membuka situs ini atau menghubungi kami.",
   sections: [
+    {"title":"Analitik situs","paragraphs":["Kami memakai Google Analytics melalui Google Tag Manager untuk menghitung kunjungan, klik tombol kontak, dan formulir yang berhasil dikirim. Isi formulir, pesan WhatsApp, dan masukan kalkulator tidak kami kirim ke Google Analytics.","Cookie _ga membantu membedakan kunjungan. Di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss, pengukuran berjalan tanpa cookie analitik. Kami menyimpan data peristiwa selama 14 bulan dan menonaktifkan fitur iklan."],"optOut":"Pasang ekstensi Google untuk menonaktifkan Analytics"},
     {
       title: "Data yang kami terima",
       items: [
@@ -41,7 +42,6 @@ export const privacy: PrivacyText = {
         { term: "Cloudflare", text: "Menyimpan situs ini dan meneruskan kiriman form kontak ke email kami." },
         { term: "Google (Gmail)", text: "Menyimpan email dari form kontak." },
         { term: "WhatsApp", text: "Dipakai kalau Anda menekan tombol WhatsApp. Percakapannya mengikuti kebijakan WhatsApp." },
-        { term: "Google Tag Manager", text: "Dipakai untuk mengukur kunjungan dan klik tombol. Google bisa menyimpan cookie di browser Anda." },
         { term: "Google Maps", text: "Menampilkan peta kantor di beranda dan bisa menyimpan cookie dari Google." },
       ],
     },

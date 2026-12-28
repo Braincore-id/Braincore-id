@@ -44,7 +44,7 @@ def check_destinations(links, destinations, placement):
 def check(base):
     home = ReferralPage(base, "/")
     fde = ReferralPage(base, "/fde")
-    assert home.sections[home.sections.index("services") + 1] == "algo-network-title", "REF-001"
+    assert home.sections[home.sections.index("services-title") + 1] == "algo-network-title", "REF-001"
     check_destinations(home.links["algo-network-title"], [
         ("orvix.id", "/ai-gateway"),
         ("omniflow.id", "/id"),

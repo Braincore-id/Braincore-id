@@ -21,9 +21,10 @@ export const privacy: PrivacyText = {
     twitter: { card: "summary_large_image", url: "https://braincore.id/en/privacy", title: "Privacy Policy | Braincore.id", description: "What data Braincore receives through the contact form and WhatsApp, what it is used for, how long it is kept, and how to ask for it to be deleted.", image: "https://braincore.id/static/images/banner_en.webp" },
   },
   title: "Privacy Policy",
-  updated: "In effect since December 24, 2026",
+  updated: "In effect since December 28, 2026",
   intro: "This page explains what data PT Algonacci Sobat Nusantara, which runs Braincore.id, receives when you open this site or contact us.",
   sections: [
+    {"title":"Site analytics","paragraphs":["We use Google Analytics through Google Tag Manager to count visits, contact button clicks and successful form submissions. We do not send form contents, WhatsApp messages or calculator inputs to Google Analytics.","The _ga cookie helps distinguish visits. We measure visits without analytics cookies in the European Economic Area, the UK and Switzerland. We keep event data for 14 months and turn off advertising features."],"optOut":"Install the Google Analytics opt-out browser add-on"},
     {
       title: "Data we receive",
       items: [
@@ -42,7 +43,6 @@ export const privacy: PrivacyText = {
         { term: "Cloudflare", text: "Hosts this site and forwards contact form submissions to our email." },
         { term: "Google (Gmail)", text: "Stores the emails from the contact form." },
         { term: "WhatsApp", text: "Used if you press a WhatsApp button. The conversation is covered by WhatsApp's own policy." },
-        { term: "Google Tag Manager", text: "Used to measure visits and button clicks. Google may store cookies in your browser." },
         { term: "Google Maps", text: "Shows the office map on the homepage and may store Google cookies." },
       ],
     },

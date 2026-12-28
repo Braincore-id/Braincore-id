@@ -16,11 +16,12 @@ export const pages: SitemapEntry[] = [
   { path: "/", ...consultant, priority: "1.00" },
   { path: "/consultation", ...consultant, priority: "0.9" },
   { path: "/fde", ...consultant, priority: "0.8" },
-  { path: "/jasa-machine-learning", ...revamp, priority: "0.8" },
-  { path: "/jasa-pengembangan-iot", ...revamp, priority: "0.8" },
+  { path: "/jasa-machine-learning", ...consultant, priority: "0.8" },
+  { path: "/jasa-pengembangan-iot", ...consultant, priority: "0.8" },
   { path: "/publication", lastmod: "2026-07-12T12:00:00+00:00", changefreq: "weekly", priority: "0.9" },
   { path: "/affiliate", lastmod: "2026-07-12T12:00:00+00:00", changefreq: "weekly", priority: "0.8" },
-  { path: "/kebijakan-privasi", lastmod: revamp.lastmod, changefreq: "yearly", priority: "0.3" },
+  { path: "/ketentuan-layanan", lastmod: consultant.lastmod, changefreq: "yearly", priority: "0.3" },
+  { path: "/kebijakan-privasi", lastmod: consultant.lastmod, changefreq: "yearly", priority: "0.3" },
 ];
 
 export const blogIndex: SitemapEntry = { path: "/blog", lastmod: "2026-12-24T00:00:00+00:00", changefreq: "daily", priority: "0.8" };
