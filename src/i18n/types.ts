@@ -137,7 +137,7 @@ export interface PrivacyText {
   title: string;
   updated: string;
   intro: string;
-  sections: { title: string; paragraphs?: string[]; items?: { term: string; text: string }[] }[];
+  sections: { title: string; optOut?: string; paragraphs?: string[]; items?: { term: string; text: string }[] }[];
   contact: { title: string; text: string };
 }
 

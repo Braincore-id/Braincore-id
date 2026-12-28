@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Projects from "../components/service/Projects.astro";
 import Pricing from "../components/service/Pricing.astro";
 import ServiceFaq from "../components/service/ServiceFaq.astro";
 import ServiceHero from "../components/service/ServiceHero.astro";
@@ -47,6 +48,7 @@ const jsonLd = [
   <ServiceIntro {...c.intro} />
   <Workflow steps={c.steps} lang={lang} />
   <Pricing text={c.pricing.text} plans={c.pricing.plans} note={c.pricing.note} lang={lang} />
+  <Projects lang={lang} page={page} />
   {c.prepare && (
     <section aria-labelledby="prepare-title" class="border-t border-rule py-section">
       <div class="wrap grid-12 gap-y-8">

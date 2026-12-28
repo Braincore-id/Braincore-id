@@ -1,3 +1,4 @@
+import "./pageSetup";
 import { track } from "./pageEvents";
 
 // Progressive enhancement only: every link and text stays reachable when this never runs.
@@ -66,14 +67,8 @@ if (viewer && typeof viewer.showModal === "function") {
   viewer.addEventListener("close", () => opener?.focus());
 }
 
-// The two older event names stay because GTM triggers may use them; pageEvents.ts adds wa_click and cta_click.
-document.addEventListener("click", (event) => {
-  const link = (event.target as Element).closest<HTMLAnchorElement>('a[href*="api.whatsapp.com"]');
-  if (link) track("whatsapp_click", { placement: link.closest("section[id]")?.id ?? "footer", link_text: link.textContent!.trim() });
-});
 const SENT_FROM = "contact-form-page";
 document.querySelector("[data-contact-form]")?.addEventListener("submit", () => {
-  track("contact_form_submit", { placement: "contact" });
   try {
     sessionStorage.setItem(SENT_FROM, location.pathname);
   } catch {}

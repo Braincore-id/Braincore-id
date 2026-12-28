@@ -1,0 +1,28 @@
+---
+import { localize, type Lang } from "../../i18n/routes";
+import projects from "../../i18n/projects";
+
+const { lang, page } = Astro.props as { lang: Lang; page: string };
+const offers = projects.filter(item => item.page === page);
+const id = lang === "id";
+---
+
+<section class="border-t border-rule py-section-sm">
+  <div class="wrap grid-12 gap-y-8">
+    <div class="col-span-4">
+      <h2 class="text-title">{id ? "Anggaran proyek bisnis" : "Business project budgets"}</h2>
+      <a class="link mt-4 inline-block" href={localize("/ketentuan-layanan", lang)}>{id ? "Ketentuan layanan" : "Service terms"}</a>
+    </div>
+    <dl class="col-span-4 md:col-span-7 md:col-start-6">
+      {offers.map(item => (
+        <div class="border-b border-rule py-5 first:pt-0">
+          <dt class="text-lg font-medium">{item[lang].name}</dt>
+          <dd class="mt-1">
+            <strong>{id ? "Mulai dari" : "From"} Rp{item.price.toLocaleString(id ? "id-ID" : "en-US")}</strong>
+            <p class="mt-2">{item[lang].scope}</p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

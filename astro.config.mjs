@@ -25,5 +25,5 @@ export default defineConfig({
   // Straight quotes and "--" stay as written in the original articles.
   markdown: { syntaxHighlight: false, processor: satteri({ features: { smartPunctuation: false } }) },
   integrations: [publishRepoDocs],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });
