@@ -14,7 +14,7 @@ ogImage:
   alt: "Membaca data meter air di lapangan, dengan ilustrasi meter air"
 author:
   name: "Azzar Budiyanto"
-  url: "https://www.linkedin.com/in/azzar-budiyanto"
+  url: "https://glassgallery.my.id"
   newTab: true
 variant: "current"
 card:

@@ -14,7 +14,7 @@ ogImage:
   alt: "Kurva suhu sehari dengan satu lonjakan sesaat dan satu bagian yang bertahan di atas batas"
 author:
   name: "Azzar Budiyanto"
-  url: "https://www.linkedin.com/in/azzar-budiyanto"
+  url: "https://glassgallery.my.id"
   newTab: true
 variant: "current"
 articleContent: true
